@@ -61,7 +61,8 @@ header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdro
 .hbar{display:flex;align-items:center;gap:20px;height:76px}
 .logo img{height:48px;width:auto}
 nav.main{display:flex;gap:26px;margin-left:auto}
-nav.main a{text-decoration:none;font-weight:600;font-size:.95rem;color:#3a4558}
+nav.main a{text-decoration:none;font-weight:600;font-size:.95rem;color:#3a4558;white-space:nowrap}
+@media (max-width:1240px){nav.main{gap:18px}nav.main a[href="#nasil"]{display:none}}
 nav.main a:hover{color:var(--gold-text)}
 .lang{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .lang button{border:0;background:#fff;font:inherit;font-weight:700;font-size:.8rem;padding:8px 10px;cursor:pointer;color:var(--muted)}
@@ -124,7 +125,8 @@ nav.main a:hover{color:var(--gold-text)}
 @media (max-width:560px){.steps{grid-template-columns:1fr}}
 
 .fair{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.fair div{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px 18px}
+.fair div,.fair a{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:16px 18px;text-decoration:none;display:block}
+.fair a:hover{border-color:var(--navy);border-top-color:var(--gold);box-shadow:0 8px 20px -14px rgba(31,56,88,.6)}
 .fair b{display:block;color:var(--navy)}
 .fair span{font-size:.88rem;color:var(--muted)}
 @media (max-width:980px){.fair{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -182,6 +184,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
     <a class="logo" href="#top" aria-label="GUSTOVA Turizm ana sayfa"><img src="/img/gustova-logo.svg" alt="GUSTOVA Turizm" width="174" height="48"></a>
     <nav class="main" aria-label="Ana menü">
       <a href="/ozel-umre" data-tr="Özel Umre" data-en="Private Umrah">Özel Umre</a>
+      <a href="/fuar-otelleri" data-tr="Fuar Otelleri" data-en="Trade Fair Hotels">Fuar Otelleri</a>
       <a href="#hizmetler" data-tr="Hizmetler" data-en="Services">Hizmetler</a>
       <a href="#kurumsal" data-tr="Kurumsal" data-en="Corporate">Kurumsal</a>
       <a href="#nasil" data-tr="Nasıl çalışır" data-en="How it works">Nasıl çalışır</a>
@@ -199,6 +202,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
   </div>
   <div id="mnav">
     <a href="/ozel-umre" data-tr="Özel Umre" data-en="Private Umrah">Özel Umre</a>
+      <a href="/fuar-otelleri" data-tr="Fuar Otelleri" data-en="Trade Fair Hotels">Fuar Otelleri</a>
       <a href="#hizmetler" data-tr="Hizmetler" data-en="Services">Hizmetler</a>
     <a href="#kurumsal" data-tr="Kurumsal" data-en="Corporate">Kurumsal</a>
     <a href="#nasil" data-tr="Nasıl çalışır" data-en="How it works">Nasıl çalışır</a>
@@ -315,14 +319,19 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
     <div class="head" style="margin-bottom:28px">
       <span class="eyebrow" data-tr="Fuar takvimi" data-en="Trade fair calendar">Fuar takvimi</span>
       <h2 data-tr="2027'nin ilk fuarları" data-en="The first fairs of 2027">2027'nin ilk fuarları</h2>
-      <p class="lead" data-tr="Fuar haftalarında oteller erken doluyor. Ekibinizin uçak, otel ve transferini şimdiden planlayalım." data-en="Hotels fill up early in fair weeks. Let's plan your team's flights, hotels and transfers now.">Fuar haftalarında oteller erken doluyor. Ekibinizin uçak, otel ve transferini şimdiden planlayalım.</p>
+      <p class="lead" data-tr="Fuar haftalarında oteller erken doluyor. Fuar alanına yakın otellerde acente fiyatı; fatura firmanıza, teşvik başvurusunda kullanılabilir." data-en="Hotels fill up early in fair weeks. Agency rates at hotels near the fairground; invoiced to your company.">Fuar haftalarında oteller erken doluyor. Fuar alanına yakın otellerde acente fiyatı; fatura firmanıza, teşvik başvurusunda kullanılabilir.</p>
     </div>
     <div class="fair">
-      <div><b>Heimtextil</b><span data-tr="Frankfurt · 12–15 Ocak" data-en="Frankfurt · 12–15 Jan">Frankfurt · 12–15 Ocak</span></div>
-      <div><b>FITUR</b><span data-tr="Madrid · 20–22 Ocak" data-en="Madrid · 20–22 Jan">Madrid · 20–22 Ocak</span></div>
-      <div><b>Texworld · Première Vision</b><span data-tr="Paris · 25–28 Ocak" data-en="Paris · 25–28 Jan">Paris · 25–28 Ocak</span></div>
-      <div><b>MICAM · Lineapelle</b><span data-tr="Milano · 21–25 Şubat" data-en="Milan · 21–25 Feb">Milano · 21–25 Şubat</span></div>
+      <a href="/fuar-otelleri/heimtextil"><b>Heimtextil</b><span data-tr="Frankfurt · 12–15 Ocak" data-en="Frankfurt · 12–15 Jan">Frankfurt · 12–15 Ocak</span></a>
+      <a href="/fuar-otelleri/bau"><b>BAU</b><span data-tr="München · 11–15 Ocak" data-en="Munich · 11–15 Jan">München · 11–15 Ocak</span></a>
+      <a href="/fuar-otelleri/pv"><b>Première Vision</b><span data-tr="Paris · 26–28 Ocak" data-en="Paris · 26–28 Jan">Paris · 26–28 Ocak</span></a>
+      <a href="/fuar-otelleri/ambiente"><b>Ambiente</b><span data-tr="Frankfurt · 29 Ocak – 2 Şubat" data-en="Frankfurt · 29 Jan – 2 Feb">Frankfurt · 29 Ocak – 2 Şubat</span></a>
+      <a href="/fuar-otelleri/ism"><b>ISM</b><span data-tr="Köln · 31 Ocak – 3 Şubat" data-en="Cologne · 31 Jan – 3 Feb">Köln · 31 Ocak – 3 Şubat</span></a>
+      <a href="/fuar-otelleri/spielwarenmesse"><b>Spielwarenmesse</b><span data-tr="Nürnberg · 2–6 Şubat" data-en="Nuremberg · 2–6 Feb">Nürnberg · 2–6 Şubat</span></a>
+      <a href="/fuar-otelleri/biofach"><b>BIOFACH</b><span data-tr="Nürnberg · 16–19 Şubat" data-en="Nuremberg · 16–19 Feb">Nürnberg · 16–19 Şubat</span></a>
+      <a href="/fuar-otelleri/lineapelle"><b>Lineapelle</b><span data-tr="Milano · 23–25 Şubat" data-en="Milan · 23–25 Feb">Milano · 23–25 Şubat</span></a>
     </div>
+    <p style="margin-top:22px"><a class="btn btn-p" href="/fuar-otelleri" data-tr="Fuar oteli teklifi al" data-en="Get a fair hotel quote">Fuar oteli teklifi al</a></p>
     <p class="fnote" style="margin-top:14px" data-tr="Tarihler değişebilir; seyahatten önce fuarın resmî sitesinden kontrol edin." data-en="Dates may change; check the fair's official site before travelling.">Tarihler değişebilir; seyahatten önce fuarın resmî sitesinden kontrol edin.</p>
   </div>
 </section>
@@ -410,6 +419,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
         <ul>
           <li><a href="#hizmetler" data-tr="Otel ve uçak" data-en="Hotels &amp; flights">Otel ve uçak</a></li>
           <li><a href="#hizmetler" data-tr="Umre ve Hac" data-en="Umrah &amp; Hajj">Umre ve Hac</a></li>
+          <li><a href="/fuar-otelleri" data-tr="Fuar otelleri" data-en="Trade fair hotels">Fuar otelleri</a></li>
           <li><a href="https://www.jerseytravelagency.com/vize-danismanligi" target="_blank" rel="noopener" data-tr="Vize danışmanlığı" data-en="Visa consultancy">Vize danışmanlığı</a></li>
           <li><a href="#kurumsal" data-tr="Kurumsal seyahat" data-en="Corporate travel">Kurumsal seyahat</a></li>
           <li><a href="https://www.jerseytravelagency.com/londra-vip-hizmetleri" target="_blank" rel="noopener" data-tr="Londra VIP" data-en="London VIP">Londra VIP</a></li>
