@@ -39,6 +39,10 @@ border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:5
 select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%235f5b53' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:40px}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:3px solid #e8d6a8;border-color:var(--gold)}
+.kid{margin-top:12px;padding:14px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft)}
+.kid b{display:block;margin-bottom:8px;font-size:16px}
+.kid .opts{margin-top:10px}
+.kid .opts label{background:#fff}
 .bud{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
@@ -96,9 +100,10 @@ footer a{color:var(--ink)}
     <div class="two">
       <div><label class="t" id="l-yet">Yetişkin</label>
         <div class="step" aria-labelledby="l-yet"><button type="button" data-k="yet" data-d="-1" aria-label="Azalt">−</button><output id="yet">2</output><button type="button" data-k="yet" data-d="1" aria-label="Artır">+</button></div></div>
-      <div><label class="t" id="l-coc">Çocuk</label>
+      <div><label class="t" id="l-coc">Çocuk (0-17)</label>
         <div class="step" aria-labelledby="l-coc"><button type="button" data-k="coc" data-d="-1" aria-label="Azalt">−</button><output id="coc">0</output><button type="button" data-k="coc" data-d="1" aria-label="Artır">+</button></div></div>
     </div>
+    <div id="kids"></div>
     <div class="two" style="margin-top:12px">
       <div><label class="t" id="l-odas">Kaç oda?</label>
         <div class="step" aria-labelledby="l-odas"><button type="button" data-k="odas" data-d="-1" aria-label="Azalt">−</button><output id="odas">1</output><button type="button" data-k="odas" data-d="1" aria-label="Artır">+</button></div></div>
@@ -196,10 +201,22 @@ const cnt={yet:2,coc:0,odas:1,mek:4,med:2},min={yet:1,coc:0,odas:1,mek:1,med:0};
 $('tarih').min=new Date().toISOString().slice(0,10);
 const fmt=d=>{if(!d)return 'Belli değil';const[y,m,g]=d.split('-');return `${g}.${m}.${y}`};
 const r=n=>document.querySelector(`input[name=${n}]:checked`)?.value||'-';
+const yasOpt=v=>['<option value="">Yaş seçin</option>'].concat(Array.from({length:18},(_,i)=>`<option value="${i}"${String(i)===v?' selected':''}>${i===0?'1 yaşından küçük':i+' yaş'}</option>`)).join('');
+const kidState=[];
+const drawKids=()=>{
+  while(kidState.length<cnt.coc)kidState.push({yas:'',yatak:'aynı yatak'});kidState.length=cnt.coc;
+  $('kids').innerHTML=kidState.map((k,i)=>`<div class="kid"><b>${i+1}. çocuk</b>
+   <label class="t" for="ky${i}" style="position:absolute;left:-9999px">${i+1}. çocuğun yaşı</label>
+   <select id="ky${i}" data-i="${i}" class="ky">${yasOpt(k.yas)}</select>
+   <div class="opts"><label><input type="radio" name="kb${i}" data-i="${i}" value="aynı yatak"${k.yatak==='aynı yatak'?' checked':''}> Bizimle aynı yatakta</label>
+   <label><input type="radio" name="kb${i}" data-i="${i}" value="ayrı yatak"${k.yatak==='ayrı yatak'?' checked':''}> Ayrı yatak</label></div></div>`).join('');};
+$('kids').addEventListener('change',e=>{const i=+e.target.dataset.i;if(isNaN(i))return;
+  if(e.target.classList.contains('ky'))kidState[i].yas=e.target.value;else kidState[i].yatak=e.target.value;upd();});
+const kidTxt=()=>kidState.map(k=>`${k.yas===''?'yaş belirtilmedi':k.yas==='0'?'1 yaş altı':k.yas+' yaş'} – ${k.yatak}`).join(', ');
 const butce=()=>{const v=$('butce').value.trim();return v?`yaklaşık ${v} ${$('pb').value} (${r('btip')})`:''};
 const build=()=>{
   const dahil=[...document.querySelectorAll('input[name=dahil]:checked')].map(i=>i.value);
-  let kisi=`${cnt.yet} yetişkin`;if(cnt.coc)kisi+=`, ${cnt.coc} çocuk`;const gece=`${cnt.mek} gece Mekke`+(cnt.med?` + ${cnt.med} gece Medine`:' (Medine yok)');
+  let kisi=`${cnt.yet} yetişkin`;if(cnt.coc)kisi+=`, ${cnt.coc} çocuk (${kidTxt()})`;const gece=`${cnt.mek} gece Mekke`+(cnt.med?` + ${cnt.med} gece Medine`:' (Medine yok)');
   const L=['Merhaba, özel umre için teklif almak istiyorum.','',
   `Ad Soyad: ${$('ad').value.trim()}`,`Telefon: ${$('tel').value.trim()}`,`Kişi: ${kisi}`,
   `Gidiş: ${fmt($('tarih').value)}`,`Oda sayısı: ${cnt.odas}`,`Konaklama: ${gece}`,`Otel: ${r('otl')}`,`Mekke oda: ${r('oda')}`,`Yemek: ${r('yem')}`,
@@ -208,7 +225,7 @@ const build=()=>{
   return L.join('\n');};
 const upd=()=>{$('waFb').href=`https://wa.me/${WA}?text=${encodeURIComponent(build())}`};
 document.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',()=>{
-  const k=b.dataset.k;cnt[k]=Math.min(20,Math.max(min[k],cnt[k]+ +b.dataset.d));$(k).textContent=cnt[k];$('topgece').textContent=`Toplam ${cnt.mek+cnt.med} gece`;upd();}));
+  const k=b.dataset.k;cnt[k]=Math.min(20,Math.max(min[k],cnt[k]+ +b.dataset.d));$(k).textContent=cnt[k];if(k==='coc')drawKids();$('topgece').textContent=`Toplam ${cnt.mek+cnt.med} gece`;upd();}));
 $('frm').addEventListener('input',upd);$('frm').addEventListener('change',upd);upd();
 const check=()=>{let ok=true;for(const k of['ad','tel']){const v=$(k).value.trim(),bad=k==='tel'?v.replace(/\D/g,'').length<10:v.length<2;
   $('w-'+k).classList.toggle('bad',bad);if(bad&&ok){ok=false;$(k).focus();$(k).scrollIntoView({block:'center'});}}return ok;};
@@ -218,7 +235,7 @@ $('frm').addEventListener('submit',e=>{e.preventDefault();if(busy||!check())retu
   const dahil=[...document.querySelectorAll('input[name=dahil]:checked')].map(i=>i.value);
   const iso=$('tarih').value;
   const body={ad:$('ad').value.trim(),tel:$('tel').value.trim(),program:`${cnt.mek} gece Mekke`+(cnt.med?` + ${cnt.med} gece Medine`:' (Medine yok)'),oda_sayisi:String(cnt.odas),
-    gidis:iso?fmt(iso):'Belli değil',tarih_iso:iso,kisi:String(cnt.yet),cocuk:cnt.coc?String(cnt.coc):'',
+    gidis:iso?fmt(iso):'Belli değil',tarih_iso:iso,kisi:String(cnt.yet),cocuk:cnt.coc?`${cnt.coc} (${kidTxt()})`:'',
     oda:r('oda'),otel:r('otl'),yemek:r('yem'),ek:dahil.length?'Pakette: '+dahil.join(', '):'Sadece otel',not:[butce()?'Bütçe: '+butce():'',$('not').value.trim()].filter(Boolean).join(' | '),
     kaynak:'Kısa teklif formu (gustovaturizm.com/teklif)',web:$('web').value,sure:Date.now()-t0};
   fetch('/api/talep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
