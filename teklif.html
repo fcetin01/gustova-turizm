@@ -116,12 +116,27 @@ footer a{color:var(--ink)}
     </div>
     <div class="hint" id="topgece">Toplam 6 gece</div>
 
+    <h2>Otel</h2>
+    <div class="opts">
+      <label><input type="radio" name="otl" value="Ekonomik – servisli"> Ekonomik<br>servisli</label>
+      <label><input type="radio" name="otl" value="Ekonomik – Harem'e yürüme mesafesi"> Ekonomik<br>yürüme mesafesi</label>
+      <label><input type="radio" name="otl" value="Harem'e yakın (4-5 yıldız)" checked> Harem'e yakın<br>4-5 yıldız</label>
+      <label><input type="radio" name="otl" value="Lüks – Kâbe'ye sıfır"> Lüks<br>Kâbe'ye sıfır</label>
+    </div>
+
     <h2>Mekke'de oda</h2>
     <div class="opts">
       <label><input type="radio" name="oda" value="Kâbe manzaralı" checked> Kâbe manzaralı</label>
       <label><input type="radio" name="oda" value="Harem manzaralı"> Harem manzaralı</label>
       <label><input type="radio" name="oda" value="Standart oda"> Standart oda</label>
       <label><input type="radio" name="oda" value="Suit"> Suit</label>
+    </div>
+
+        <h2>Yemek</h2>
+    <div class="opts">
+      <label><input type="radio" name="yem" value="Sadece oda"> Sadece oda</label>
+      <label><input type="radio" name="yem" value="Oda kahvaltı" checked> Oda kahvaltı</label>
+      <label><input type="radio" name="yem" value="Sabah-akşam yemekli"> Sabah-akşam yemekli</label>
     </div>
 
     <h2>Paketinizde neler olsun?</h2>
@@ -170,7 +185,7 @@ const build=()=>{
   let kisi=`${cnt.yet} yetişkin`;if(cnt.coc)kisi+=`, ${cnt.coc} çocuk`;const gece=`${cnt.mek} gece Mekke`+(cnt.med?` + ${cnt.med} gece Medine`:' (Medine yok)');
   const L=['Merhaba, özel umre için teklif almak istiyorum.','',
   `Ad Soyad: ${$('ad').value.trim()}`,`Telefon: ${$('tel').value.trim()}`,`Kişi: ${kisi}`,
-  `Gidiş: ${fmt($('tarih').value)}`,`Oda sayısı: ${cnt.odas}`,`Konaklama: ${gece}`,`Mekke oda: ${r('oda')}`,
+  `Gidiş: ${fmt($('tarih').value)}`,`Oda sayısı: ${cnt.odas}`,`Konaklama: ${gece}`,`Otel: ${r('otl')}`,`Mekke oda: ${r('oda')}`,`Yemek: ${r('yem')}`,
   `Pakette: ${dahil.length?dahil.join(', '):'Sadece otel'}`];
   const n=$('not').value.trim();if(n)L.push(`Not: ${n}`);
   return L.join('\n');};
@@ -187,7 +202,7 @@ $('frm').addEventListener('submit',e=>{e.preventDefault();if(busy||!check())retu
   const iso=$('tarih').value;
   const body={ad:$('ad').value.trim(),tel:$('tel').value.trim(),program:`${cnt.mek} gece Mekke`+(cnt.med?` + ${cnt.med} gece Medine`:' (Medine yok)'),oda_sayisi:String(cnt.odas),
     gidis:iso?fmt(iso):'Belli değil',tarih_iso:iso,kisi:String(cnt.yet),cocuk:cnt.coc?String(cnt.coc):'',
-    oda:r('oda'),ek:dahil.length?'Pakette: '+dahil.join(', '):'Sadece otel',not:$('not').value.trim(),
+    oda:r('oda'),otel:r('otl'),yemek:r('yem'),ek:dahil.length?'Pakette: '+dahil.join(', '):'Sadece otel',not:$('not').value.trim(),
     kaynak:'Kısa teklif formu (gustovaturizm.com/teklif)',web:$('web').value,sure:Date.now()-t0};
   fetch('/api/talep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
    .then(x=>{if(!x.ok)throw 0;return x.json()}).then(j=>{if(!j.ok)throw 0;
