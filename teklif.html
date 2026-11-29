@@ -39,6 +39,7 @@ border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:5
 select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%235f5b53' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:40px}
 textarea{min-height:96px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:3px solid #e8d6a8;border-color:var(--gold)}
+.bud{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .step{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .step button{width:52px;min-height:54px;border:0;background:var(--soft);font:600 24px Inter,sans-serif;color:var(--ink);cursor:pointer}
@@ -143,8 +144,23 @@ footer a{color:var(--ink)}
     <div class="opts">
       <label><input type="checkbox" name="dahil" value="Uçak bileti" checked> Uçak bileti</label>
       <label><input type="checkbox" name="dahil" value="Vize" checked> Vize</label>
-      <label><input type="checkbox" name="dahil" value="GMC transfer" checked> GMC transfer</label>
+      <label><input type="checkbox" name="dahil" value="Transfer" checked> Transfer</label>
       <label><input type="checkbox" name="dahil" value="Rehber"> Rehber</label>
+    </div>
+
+    <h2>Yaklaşık bütçeniz (isteğe bağlı)</h2>
+    <div class="f">
+      <div class="bud">
+        <label class="t" for="butce" style="position:absolute;left:-9999px">Bütçe tutarı</label>
+        <input type="text" id="butce" inputmode="numeric" placeholder="Örn. 2.500">
+        <label class="t" for="pb" style="position:absolute;left:-9999px">Para birimi</label>
+        <select id="pb"><option value="USD">Dolar ($)</option><option value="TL">TL (₺)</option><option value="SAR">Riyal (SAR)</option></select>
+      </div>
+      <div class="opts" style="margin-top:10px">
+        <label><input type="radio" name="btip" value="kişi başı" checked> Kişi başı</label>
+        <label><input type="radio" name="btip" value="toplam"> Toplam</label>
+      </div>
+      <div class="hint">Bütçenizi yazarsanız teklifi ona göre hazırlarız.</div>
     </div>
 
     <h2>Notunuz (isteğe bağlı)</h2>
@@ -180,6 +196,7 @@ const cnt={yet:2,coc:0,odas:1,mek:4,med:2},min={yet:1,coc:0,odas:1,mek:1,med:0};
 $('tarih').min=new Date().toISOString().slice(0,10);
 const fmt=d=>{if(!d)return 'Belli değil';const[y,m,g]=d.split('-');return `${g}.${m}.${y}`};
 const r=n=>document.querySelector(`input[name=${n}]:checked`)?.value||'-';
+const butce=()=>{const v=$('butce').value.trim();return v?`yaklaşık ${v} ${$('pb').value} (${r('btip')})`:''};
 const build=()=>{
   const dahil=[...document.querySelectorAll('input[name=dahil]:checked')].map(i=>i.value);
   let kisi=`${cnt.yet} yetişkin`;if(cnt.coc)kisi+=`, ${cnt.coc} çocuk`;const gece=`${cnt.mek} gece Mekke`+(cnt.med?` + ${cnt.med} gece Medine`:' (Medine yok)');
@@ -187,7 +204,7 @@ const build=()=>{
   `Ad Soyad: ${$('ad').value.trim()}`,`Telefon: ${$('tel').value.trim()}`,`Kişi: ${kisi}`,
   `Gidiş: ${fmt($('tarih').value)}`,`Oda sayısı: ${cnt.odas}`,`Konaklama: ${gece}`,`Otel: ${r('otl')}`,`Mekke oda: ${r('oda')}`,`Yemek: ${r('yem')}`,
   `Pakette: ${dahil.length?dahil.join(', '):'Sadece otel'}`];
-  const n=$('not').value.trim();if(n)L.push(`Not: ${n}`);
+  const bt=butce();if(bt)L.push(`Bütçe: ${bt}`);const n=$('not').value.trim();if(n)L.push(`Not: ${n}`);
   return L.join('\n');};
 const upd=()=>{$('waFb').href=`https://wa.me/${WA}?text=${encodeURIComponent(build())}`};
 document.querySelectorAll('.step button').forEach(b=>b.addEventListener('click',()=>{
@@ -202,7 +219,7 @@ $('frm').addEventListener('submit',e=>{e.preventDefault();if(busy||!check())retu
   const iso=$('tarih').value;
   const body={ad:$('ad').value.trim(),tel:$('tel').value.trim(),program:`${cnt.mek} gece Mekke`+(cnt.med?` + ${cnt.med} gece Medine`:' (Medine yok)'),oda_sayisi:String(cnt.odas),
     gidis:iso?fmt(iso):'Belli değil',tarih_iso:iso,kisi:String(cnt.yet),cocuk:cnt.coc?String(cnt.coc):'',
-    oda:r('oda'),otel:r('otl'),yemek:r('yem'),ek:dahil.length?'Pakette: '+dahil.join(', '):'Sadece otel',not:$('not').value.trim(),
+    oda:r('oda'),otel:r('otl'),yemek:r('yem'),ek:dahil.length?'Pakette: '+dahil.join(', '):'Sadece otel',not:[butce()?'Bütçe: '+butce():'',$('not').value.trim()].filter(Boolean).join(' | '),
     kaynak:'Kısa teklif formu (gustovaturizm.com/teklif)',web:$('web').value,sure:Date.now()-t0};
   fetch('/api/talep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
    .then(x=>{if(!x.ok)throw 0;return x.json()}).then(j=>{if(!j.ok)throw 0;
