@@ -7,6 +7,7 @@
 const ALANLAR = [
   ["ad", "Ad soyad"],
   ["tel", "Telefon"],
+  ["wa_izin", "WhatsApp izni"],
   ["program", "Program"],
   ["gidis", "Gidiş"],
   ["tarih_iso", "Gidiş tarihi (ISO)"],

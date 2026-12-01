@@ -71,6 +71,9 @@ font:700 19px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 1
 .trust li::before{content:"✓ ";color:var(--wa);font-weight:700}
 footer{text-align:center;font-size:14px;color:var(--mute);margin-top:26px;line-height:1.7}
 footer a{color:var(--ink)}
+.izin{display:flex;gap:12px;align-items:flex-start;margin:18px 0 4px;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px;line-height:1.45;cursor:pointer}
+.izin input{accent-color:var(--gold);width:22px;height:22px;margin:1px 0 0;flex:none}
+.izin:has(input:checked){border-color:var(--gold);background:var(--soft)}
 @media(max-width:380px){.opts{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -174,6 +177,7 @@ footer a{color:var(--ink)}
       <textarea id="not" placeholder="Hangi şehirden uçacaksınız, özel bir isteğiniz var mı?"></textarea>
     </div>
 
+    <label class="izin"><input type="checkbox" id="izin"> <span>Teklifin WhatsApp'tan gönderilmesine izin veriyorum. (<a href="/gizlilik" target="_blank" rel="noopener">KVKK</a>)</span></label>
     <button class="send" type="submit" id="send">Teklif İste</button>
     <p class="note">Bilgileriniz doğrudan bize ulaşır, size WhatsApp'tan dönüyoruz.</p>
     <p class="err" id="sendErr" style="text-align:center">Gönderilemedi. <a id="waFb" href="https://wa.me/908503024913" target="_blank" rel="noopener">WhatsApp'tan gönderin</a>.</p>
@@ -241,7 +245,7 @@ $('frm').addEventListener('submit',e=>{e.preventDefault();if(busy||!check())retu
   const body={ad:$('ad').value.trim(),tel:$('tel').value.trim(),program:`${cnt.mek} gece Mekke`+(cnt.med?` + ${cnt.med} gece Medine`:' (Medine yok)'),oda_sayisi:String(cnt.odas),
     gidis:iso?fmt(iso):'Belli değil',tarih_iso:iso,kisi:String(cnt.yet),cocuk:cnt.coc?`${cnt.coc} (${kidTxt()})`:'',
     oda:r('oda'),otel:r('otl'),yemek:r('yem'),ek:dahil.length?'Pakette: '+dahil.join(', '):'Sadece otel',not:[butce()?'Bütçe: '+butce():'',$('not').value.trim()].filter(Boolean).join(' | '),
-    kaynak:'Kısa teklif formu (gustovaturizm.com/teklif)',web:$('web').value,sure:Date.now()-t0};
+    wa_izin:$('izin').checked?'Evet':'Hayır',kaynak:'Kısa teklif formu (gustovaturizm.com/teklif)',web:$('web').value,sure:Date.now()-t0};
   fetch('/api/talep',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
    .then(x=>{if(!x.ok)throw 0;return x.json()}).then(j=>{if(!j.ok)throw 0;
      try{window.gtag&&gtag('event','conversion',{send_to:'AW-16980571317/xH0xCMSw8bwdELXp-6A_'});window.fbq&&fbq('track','Lead')}catch(_){}
