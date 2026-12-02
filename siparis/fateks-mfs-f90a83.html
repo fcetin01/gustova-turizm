@@ -59,6 +59,11 @@ form textarea{resize:vertical}
 footer{margin-top:34px;text-align:center;color:var(--gri);font-size:14.5px}
 footer a{color:var(--lac)}
 @media (max-width:520px){h1{font-size:25px}.row span{flex-basis:100%}.top .t b{font-size:26px}}
+.ilet{display:grid;gap:8px;font-size:15.5px}
+.ilet a{color:var(--lac);font-weight:700;text-decoration:none}
+.ilet .k{color:var(--gri);font-size:14px;display:inline-block;min-width:120px}
+.baski{display:none}
+@media print{body{background:#fff}#talep form,#talep .not,.row button{display:none}.baski{display:block}.btn{border:1px solid var(--alt)}section{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -117,6 +122,7 @@ footer a{color:var(--lac)}
       <li>Açıklama alanına "Fateks – Munich Fabric Start" yazın, kart bilgilerini girip bankanızın SMS şifresiyle onaylayın.</li>
     </ol>
     <a class="btn off" id="kart" href="#" target="_blank" rel="noopener">Ödeme bağlantısı hazırlanıyor</a>
+    <p class="not baski">Kart ödeme bağlantısı: https://qnb.mn/x/AA7XLQkAA</p>
   </div>
 
   <div class="card" style="margin-top:14px">
@@ -125,7 +131,7 @@ footer a{color:var(--lac)}
     <div class="row"><span>QNB · TL hesabı</span><code>TR73 0011 1000 0000 0163 9866 18</code><button type="button" data-c="TR730011100000000163986618">Kopyala</button></div>
     <div class="row"><span>Tutar</span><code>28.340 TL</code><button type="button" data-c="28340">Kopyala</button></div>
     <div class="row"><span>Açıklama</span><code>Fateks – Munich Fabric Start</code><button type="button" data-c="Fateks – Munich Fabric Start">Kopyala</button></div>
-    <p class="not">Dekontu fatih@jerseytravelagency.com adresine ya da WhatsApp'tan iletebilirsiniz.</p>
+    <p class="not">Dekontu fatih@jerseytravelagency.com adresine ya da WhatsApp'tan (0532 309 60 01) iletebilirsiniz.</p>
   </div>
 </section>
 
@@ -143,6 +149,7 @@ footer a{color:var(--lac)}
   <h2>Not / değişiklik talebi</h2>
   <div class="card">
     <p class="not" style="margin-top:0">Tarih, oda, kişi değişikliği, ek oda ya da başka bir isteğiniz varsa yazın; size dönelim.</p>
+    <p class="baski" style="margin:0">Tarih, oda, kişi değişikliği ya da ek oda için Fatih Çetin'e yazın: <b>0532 309 60 01</b> (telefon / WhatsApp) · <b>fatih@jerseytravelagency.com</b></p>
     <form id="tf" novalidate>
       <label>Talep türü
         <select name="tur">
@@ -154,7 +161,7 @@ footer a{color:var(--lac)}
           <option>Diğer</option>
         </select>
       </label>
-      <label>Mesajınız *<textarea name="mesaj" rows="4" required maxlength="1500" placeholder="Örn. 1 tek kişilik oda daha, 19–22 Ocak"></textarea></label>
+      <label>Mesajınız *<textarea name="mesaj" rows="4" required maxlength="1500" placeholder="Örn. Zübeyde Hanım bir gece daha kalacak."></textarea></label>
       <div class="iki">
         <label>Adınız *<input name="ad" required maxlength="100" autocomplete="name"></label>
         <label>Telefon veya e-posta *<input name="iletisim" required maxlength="120" autocomplete="email"></label>
@@ -166,9 +173,19 @@ footer a{color:var(--lac)}
   </div>
 </section>
 
+<section id="iletisim">
+  <h2>İletişim</h2>
+  <div class="card ilet">
+    <div><span class="k">Yetkili</span><b>Fatih Çetin</b> · GUSTOVA Turizm</div>
+    <div><span class="k">Cep / WhatsApp</span><a href="tel:+905323096001">0532 309 60 01</a> · <a href="https://wa.me/905323096001">WhatsApp'tan yaz</a></div>
+    <div><span class="k">E-posta</span><a href="mailto:fatih@jerseytravelagency.com">fatih@jerseytravelagency.com</a></div>
+    <div><span class="k">Ofis</span><a href="tel:+908503024913">0850 302 49 13</a></div>
+  </div>
+</section>
+
 <footer>
-  <p><b>GUSTOVA Turizm</b> · TÜRSAB A Grubu · Belge No 18492<br>
-  Sorularınız için WhatsApp: <a href="https://wa.me/908503024913">0850 302 49 13</a> · <a href="mailto:fatih@jerseytravelagency.com">fatih@jerseytravelagency.com</a></p>
+  <p><b>GUSTOVA Turizm Tic. Ltd. Şti.</b> · TÜRSAB A Grubu · Belge No 18492<br>
+  Fatih Çetin · <a href="tel:+905323096001">0532 309 60 01</a> · <a href="mailto:fatih@jerseytravelagency.com">fatih@jerseytravelagency.com</a></p>
 </footer>
 </main>
 <script>
@@ -184,8 +201,8 @@ tf.addEventListener('submit',function(e){
   var btn=tf.querySelector('button[type=submit]');btn.disabled=true;ts.textContent='Gönderiliyor…';
   fetch('/api/siparis-not',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
     .then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.ok}})})
-    .then(function(x){if(x.ok){tf.reset();ts.textContent='Talebiniz bize ulaştı, en kısa sürede dönüyoruz.';}else{ts.textContent='Gönderilemedi. Lütfen WhatsApp ya da e-postayla yazın.';}btn.disabled=false;})
-    .catch(function(){ts.textContent='Gönderilemedi. Lütfen WhatsApp ya da e-postayla yazın.';btn.disabled=false;});
+    .then(function(x){if(x.ok){tf.reset();ts.textContent='Talebiniz bize ulaştı, en kısa sürede dönüyoruz.';}else{ts.textContent='Gönderilemedi. Lütfen 0532 309 60 01 ya da e-postayla yazın.';}btn.disabled=false;})
+    .catch(function(){ts.textContent='Gönderilemedi. Lütfen 0532 309 60 01 ya da e-postayla yazın.';btn.disabled=false;});
 });
 document.querySelectorAll('button[data-c]').forEach(function(x){x.addEventListener('click',function(){
   var v=x.getAttribute('data-c');
