@@ -50,6 +50,12 @@ h2{font-size:21px;color:var(--lac);margin:0 0 12px;font-weight:800}
 .row button{border:1px solid var(--cizgi);background:#fff;border-radius:9px;padding:6px 12px;font:600 14px Inter,sans-serif;color:var(--lac);cursor:pointer}
 .fatura{font-size:15px;color:#323a4b}
 .fatura b{color:var(--lac)}
+.uyari{margin-top:12px;background:#fff8e6;border-left:3px solid var(--alt);border-radius:8px;padding:10px 14px;font-size:15px;color:#6d5310}
+form label{display:block;font-size:14px;color:var(--gri);font-weight:600;margin-top:12px}
+form input,form select,form textarea{display:block;width:100%;margin-top:5px;border:1px solid var(--cizgi);border-radius:10px;padding:11px 12px;font:16px Inter,system-ui,sans-serif;color:var(--yazi);background:#fff}
+form textarea{resize:vertical}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:520px){.iki{grid-template-columns:1fr}}
 footer{margin-top:34px;text-align:center;color:var(--gri);font-size:14.5px}
 footer a{color:var(--lac)}
 @media (max-width:520px){h1{font-size:25px}.row span{flex-basis:100%}.top .t b{font-size:26px}}
@@ -98,7 +104,8 @@ footer a{color:var(--lac)}
     <div class="l"><span>Euro karşılığı</span><span>513 €</span></div>
     <div class="av">Online fiyatlara göre avantajınız: 904 TL</div>
   </div>
-  <p class="not">TL tutar, TCMB 02.12.2026 Euro döviz satış kuru (55,2432) ile hesaplandı. Online fiyatlar 02.12.2026'da aynı otel, aynı tarih ve tek kişi için bakıldı; vergiler dahildir. Otelin kendi aldığı şehir vergisi (varsa) hariçtir. Fiyat ödeme alındığında kesinleşir.</p>
+  <p class="not">TL tutar, TCMB 02.12.2026 Euro döviz satış kuru (55,2432) ile hesaplandı. Online fiyatlar 02.12.2026'da aynı otel, aynı tarih ve tek kişi için bakıldı; vergiler dahildir. Otelin kendi aldığı şehir vergisi (varsa) hariçtir.</p>
+  <div class="uyari"><b>Önemli:</b> Otel rezervasyonu ödeme alındıktan sonra yapılır. Verilen fiyatlar anlıktır; ödeme gelene kadar otel fiyatı değişirse sizi bilgilendirip güncel fiyatı iletiriz.</div>
 </section>
 
 <section id="odeme">
@@ -128,7 +135,34 @@ footer a{color:var(--lac)}
     <b>Fateks Kumaş Tekstil Konf. San. Tic. A.Ş.</b><br>
     Meriç Mah. 5620 Sok. No:8 Çamdibi / İzmir<br>
     Ege V.D. · Vergi No 3850205512
-    <p class="not" style="margin-bottom:0">Ödemeden sonra faturanız kesilir; otel onay koduyla hazırlanan voucher'lar e-postayla gönderilir.</p>
+    <p class="not" style="margin-bottom:0">Ödemeden sonra otel rezervasyonu yapılır ve faturanız kesilir; otel onay koduyla hazırlanan voucher'lar e-postayla gönderilir.</p>
+  </div>
+</section>
+
+<section id="talep">
+  <h2>Not / değişiklik talebi</h2>
+  <div class="card">
+    <p class="not" style="margin-top:0">Tarih, oda, kişi değişikliği, ek oda ya da başka bir isteğiniz varsa yazın; size dönelim.</p>
+    <form id="tf" novalidate>
+      <label>Talep türü
+        <select name="tur">
+          <option>Not</option>
+          <option>Tarih değişikliği</option>
+          <option>Oda / kişi değişikliği</option>
+          <option>Ek oda</option>
+          <option>Fatura bilgisi düzeltme</option>
+          <option>Diğer</option>
+        </select>
+      </label>
+      <label>Mesajınız *<textarea name="mesaj" rows="4" required maxlength="1500" placeholder="Örn. 1 tek kişilik oda daha, 19–22 Ocak"></textarea></label>
+      <div class="iki">
+        <label>Adınız *<input name="ad" required maxlength="100" autocomplete="name"></label>
+        <label>Telefon veya e-posta *<input name="iletisim" required maxlength="120" autocomplete="email"></label>
+      </div>
+      <input name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="btn" type="submit" style="width:100%;border:0;cursor:pointer;font-family:inherit">Talebi gönder</button>
+      <p class="not" id="tsonuc" role="status"></p>
+    </form>
   </div>
 </section>
 
@@ -141,6 +175,18 @@ footer a{color:var(--lac)}
 var LINK='https://qnb.mn/x/AA7XLQkAA'; /* QNB LinkPOS: 28.340 TL, tek kullanımlık */
 var b=document.getElementById('kart');
 if(LINK){b.href=LINK;b.textContent='28.340 TL · Kartla güvenli öde';b.classList.remove('off');}
+var t0=Date.now(),tf=document.getElementById('tf'),ts=document.getElementById('tsonuc');
+tf.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d={};new FormData(tf).forEach(function(v,k){d[k]=v});
+  if(!d.mesaj.trim()||!d.ad.trim()||!d.iletisim.trim()){ts.textContent='Lütfen mesaj, ad ve iletişim bilgisini doldurun.';return;}
+  d.siparis='Fateks – Munich Fabric Start (fateks-mfs-f90a83)';d.sure=Date.now()-t0;
+  var btn=tf.querySelector('button[type=submit]');btn.disabled=true;ts.textContent='Gönderiliyor…';
+  fetch('/api/siparis-not',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.ok}})})
+    .then(function(x){if(x.ok){tf.reset();ts.textContent='Talebiniz bize ulaştı, en kısa sürede dönüyoruz.';}else{ts.textContent='Gönderilemedi. Lütfen WhatsApp ya da e-postayla yazın.';}btn.disabled=false;})
+    .catch(function(){ts.textContent='Gönderilemedi. Lütfen WhatsApp ya da e-postayla yazın.';btn.disabled=false;});
+});
 document.querySelectorAll('button[data-c]').forEach(function(x){x.addEventListener('click',function(){
   var v=x.getAttribute('data-c');
   (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){x.textContent='Kopyalandı';setTimeout(function(){x.textContent='Kopyala'},1500)}).catch(function(){prompt('Kopyalayın:',v)});
