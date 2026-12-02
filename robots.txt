@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /kopya
+Disallow: /siparis
 
 Sitemap: https://www.gustovaturizm.com/sitemap.xml
