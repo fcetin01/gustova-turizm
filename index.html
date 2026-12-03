@@ -208,9 +208,24 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 .jt-bar b{color:var(--gold-soft)}
 .jt-bar button{background:none;border:0;color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;padding:4px 8px;opacity:.8}
 .jt-bar button:hover{opacity:1}
+.refs .rmq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.refs .rtrack{display:flex;align-items:center;gap:64px;width:max-content;padding-right:64px;animation:refkay 38s linear infinite}
+.refs .rmq:hover .rtrack{animation-play-state:paused}
+.refs .rtrack > span{flex:0 0 auto}
+@keyframes refkay{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.refs .rtrack{animation:none;flex-wrap:wrap;justify-content:center;width:auto;padding:0;gap:22px 44px}.refs .rdup{display:none!important}}
+.sirket{background:#fff;border-top:1px solid var(--line)}
+.sirket table{width:100%;border-collapse:collapse;font-size:.98rem;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.sirket th,.sirket td{text-align:left;padding:13px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.sirket tr:last-child th,.sirket tr:last-child td{border-bottom:0}
+.sirket th{width:34%;color:var(--muted);font-weight:600}
+.sirket td{color:var(--text);font-weight:600}
+@media (max-width:640px){.sirket th,.sirket td{display:block;width:auto;padding:4px 16px}.sirket th{padding-top:12px;border-bottom:0}.sirket td{padding-bottom:12px}}
 </style>
 </head>
 <body>
+<div class="tursab-serit" style="background:#F3EBD3;color:#1F3858;border-bottom:1px solid #E2D3A6;text-align:center;font-size:13.5px;line-height:1.45;font-weight:600;padding:7px 14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8C7426" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:6px"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-tr="TÜRSAB A Grubu seyahat acentesi · Belge No 18492" data-en="TÜRSAB Class A licensed travel agency · Licence No 18492">TÜRSAB A Grubu seyahat acentesi · Belge No 18492</span> · <a href="https://www.tursab.org.tr/acenta-arama" target="_blank" rel="noopener" style="color:#1F3858;text-decoration:underline" data-tr="TÜRSAB'da doğrulayın" data-en="Verify at TÜRSAB">TÜRSAB'da doğrulayın</a></div>
+
 
 <div class="jt-bar" id="jtbar" role="note">
   <div class="wrap">
@@ -285,7 +300,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 <section class="refs" aria-label="Çalıştığımız kurumlar" style="padding:30px 0">
   <div class="wrap">
     <p class="rt" data-tr="Çalıştığımız kurumlar" data-en="Organisations we work with">Çalıştığımız kurumlar</p>
-    <div class="rrow">
+    <div class="rmq"><div class="rtrack">
       <span class="w-tei"><img src="/img/referans/tei.png" alt="TEI — TUSAŞ Motor Sanayii" loading="lazy"></span>
       <span class="w-dii"><img src="/img/referans/dii.svg" alt="DII Defence International Industry" loading="lazy"></span>
       <span class="w-tet"><img src="/img/referans/tet.svg" alt="TET Investment" loading="lazy"></span>
@@ -294,7 +309,16 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
       <span class="w-nef"><img src="/img/referans/nef.png" alt="NEF Clothing Company" loading="lazy"></span>
       <span class="w-jpf"><img src="/img/referans/jpf.png" alt="Jersey Print Factory" loading="lazy"></span>
       <span class="w-gaye"><img src="/img/referans/gaye.png" alt="Gaye Vakfı" loading="lazy"></span>
-    </div>
+      <span class="rdup" aria-hidden="true" style="display:contents">
+      <span class="w-tei"><img src="/img/referans/tei.png" alt="" data-alt="TEI — TUSAŞ Motor Sanayii" loading="lazy"></span>
+      <span class="w-dii"><img src="/img/referans/dii.svg" alt="" data-alt="DII Defence International Industry" loading="lazy"></span>
+      <span class="w-tet"><img src="/img/referans/tet.svg" alt="" data-alt="TET Investment" loading="lazy"></span>
+      <span class="w-ckd"><img src="/img/referans/ckd.png" alt="" data-alt="CKD Aviation" loading="lazy"></span>
+      <span class="w-novo"><img src="/img/referans/novo.png" alt="" data-alt="NOVO Fabrics" loading="lazy"></span>
+      <span class="w-nef"><img src="/img/referans/nef.png" alt="" data-alt="NEF Clothing Company" loading="lazy"></span>
+      <span class="w-jpf"><img src="/img/referans/jpf.png" alt="" data-alt="Jersey Print Factory" loading="lazy"></span>
+      <span class="w-gaye"><img src="/img/referans/gaye.png" alt="" data-alt="Gaye Vakfı" loading="lazy"></span>
+    </span></div></div>
   </div>
 </section>
 
@@ -490,6 +514,26 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
   </div>
 </section>
 
+<section class="sirket" id="sirket">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow" data-tr="Şirket bilgileri" data-en="Company details">Şirket bilgileri</span>
+      <h2 data-tr="Resmî kayıtlı, belgeli acente" data-en="Officially registered, licensed agency">Resmî kayıtlı, belgeli acente</h2>
+      <p class="lead" data-tr="Jersey Travel Agency, GUSTOVA Turizm Ticaret Ltd. Şti.'nin TÜRSAB belgeli seyahat acentesidir. Bilgilerimizi resmî kayıtlardan doğrulayabilirsiniz." data-en="Jersey Travel Agency is the TÜRSAB-licensed travel agency of GUSTOVA Turizm Ticaret Ltd. Şti. You can verify our details in official records.">Jersey Travel Agency, GUSTOVA Turizm Ticaret Ltd. Şti.'nin TÜRSAB belgeli seyahat acentesidir. Bilgilerimizi resmî kayıtlardan doğrulayabilirsiniz.</p>
+    </div>
+    <table>
+      <tr><th data-tr="Ticari unvan" data-en="Legal name">Ticari unvan</th><td>GUSTOVA Turizm Ticaret Ltd. Şti.</td></tr>
+      <tr><th data-tr="Acente adı" data-en="Agency name">Acente adı</th><td>Jersey Travel Agency</td></tr>
+      <tr><th data-tr="TÜRSAB belgesi" data-en="TÜRSAB licence">TÜRSAB belgesi</th><td><span data-tr="A Grubu · Belge No 18492" data-en="Class A · Licence No 18492">A Grubu · Belge No 18492</span> · <a href="https://www.tursab.org.tr/acenta-arama" target="_blank" rel="noopener" data-tr="Doğrula" data-en="Verify">Doğrula</a></td></tr>
+      <tr><th data-tr="Vergi dairesi / no" data-en="Tax office / no">Vergi dairesi / no</th><td>Esenyurt V.D. · 4121218415</td></tr>
+      <tr><th data-tr="Ticaret sicil no" data-en="Trade registry no">Ticaret sicil no</th><td>1070599</td></tr>
+      <tr><th>MERSİS no</th><td>0412121841500001</td></tr>
+      <tr><th data-tr="Kayıtlı adres" data-en="Registered address">Kayıtlı adres</th><td>Akçaburgaz Mah. 3126. Sk. No: 10-1, 34518 Esenyurt / İstanbul</td></tr>
+      <tr><th data-tr="İletişim" data-en="Contact">İletişim</th><td><a href="mailto:info@gustovaturizm.com">info@gustovaturizm.com</a> · <a href="tel:+905323096001">0532 309 60 01</a></td></tr>
+    </table>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -517,6 +561,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
           <li><span data-tr="Telefon" data-en="Phone">Telefon</span>: <a href="tel:+905323096001">0532 309 60 01</a></li>
           <li><a href="mailto:info@gustovaturizm.com">info@gustovaturizm.com</a></li>
           <li><a href="https://maps.app.goo.gl/d3n36A5npjnmEuAZ7" target="_blank" rel="noopener">DMN Plaza Kat 3, Akçaburgaz Mah., Esenyurt / İstanbul</a></li>
+          <li><a href="#sirket" data-tr="Şirket bilgileri" data-en="Company details">Şirket bilgileri</a></li>
           <li><a href="/gizlilik" data-tr="Gizlilik ve KVKK" data-en="Privacy &amp; KVKK">Gizlilik ve KVKK</a></li>
         </ul>
       </div>
