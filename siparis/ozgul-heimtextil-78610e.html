@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sipariş · Munich Fabric Start · GUSTOVA Turizm</title>
+<link rel="icon" href="/img/gustova-simge.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--lac:#1F3858;--alt:#B5993E;--alt2:#f6efdc;--zemin:#fbfaf6;--kart:#fff;--yazi:#1b2233;--gri:#5f6878;--cizgi:#e7e2d6;--yesil:#137a3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:16.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 56px}
+header.hero{background:linear-gradient(180deg,#fffdf8 0%,#f8f1e1 100%);color:var(--lac);padding:26px 16px 30px;text-align:center;border-bottom:1px solid var(--cizgi)}
+header.hero img{height:44px;margin-bottom:16px}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--alt);font-weight:700}
+h1{font-size:30px;line-height:1.15;margin:8px 0 8px;font-weight:800;color:var(--lac)}
+.hero p{margin:0 auto;max-width:520px;color:var(--gri)}
+section{margin-top:26px}
+h2{font-size:21px;color:var(--lac);margin:0 0 12px;font-weight:800}
+.card{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(31,56,88,.05)}
+.otel h3{margin:0 0 4px;font-size:19px;color:var(--lac)}
+.otel p{margin:0;color:var(--gri);font-size:15px}
+.oda{border-top:1px solid var(--cizgi);margin-top:14px;padding-top:14px}
+.oda b{color:var(--lac)}
+.oda .alt{color:var(--gri);font-size:14.5px}
+.kiyas{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin-top:10px;font-size:15px}
+.kiyas .r{color:var(--gri)}
+.kiyas .r s{color:#9aa1ad}
+.kiyas .biz{font-weight:800;color:var(--lac);font-size:17px}
+.kiyas .av{color:var(--yesil);font-weight:700}
+.top{background:var(--lac);color:#fff;border-radius:18px;padding:20px}
+.top .l{display:flex;justify-content:space-between;gap:12px;font-size:15px;opacity:.9;margin:3px 0}
+.top .l s{opacity:.75}
+.top .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25)}
+.top .t b{font-size:30px;font-weight:800}
+.top .t span{font-size:15px;opacity:.9}
+.top .av{margin-top:8px;color:#c8f0d4;font-weight:700;font-size:15px}
+.not{font-size:14px;color:var(--gri);margin-top:10px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--alt);color:#fff;font-weight:700;font-size:17.5px;padding:15px 16px;border-radius:13px;margin-top:14px}
+.btn.off{background:#c9c3b3;pointer-events:none}
+.steps{margin:0;padding-left:20px;color:#323a4b;font-size:15.5px}
+.steps li{margin:4px 0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--cizgi);padding:10px 0}
+.row:first-of-type{border-top:0}
+.row span{flex:0 0 120px;color:var(--gri);font-size:14px}
+.row code{flex:1;font:600 15px/1.4 ui-monospace,Menlo,monospace;color:var(--lac);word-break:break-all}
+.row button{border:1px solid var(--cizgi);background:#fff;border-radius:9px;padding:6px 12px;font:600 14px Inter,sans-serif;color:var(--lac);cursor:pointer}
+.fatura{font-size:15px;color:#323a4b}
+.fatura b{color:var(--lac)}
+.uyari{margin-top:12px;background:#fff8e6;border-left:3px solid var(--alt);border-radius:8px;padding:10px 14px;font-size:15px;color:#6d5310}
+form label{display:block;font-size:14px;color:var(--gri);font-weight:600;margin-top:12px}
+form input,form select,form textarea{display:block;width:100%;margin-top:5px;border:1px solid var(--cizgi);border-radius:10px;padding:11px 12px;font:16px Inter,system-ui,sans-serif;color:var(--yazi);background:#fff}
+form textarea{resize:vertical}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:520px){.iki{grid-template-columns:1fr}}
+footer{margin-top:34px;text-align:center;color:var(--gri);font-size:14.5px}
+footer a{color:var(--lac)}
+@media (max-width:520px){h1{font-size:25px}.row span{flex-basis:100%}.top .t b{font-size:26px}}
+.ilet{display:grid;gap:8px;font-size:15.5px}
+.ilet a{color:var(--lac);font-weight:700;text-decoration:none}
+.ilet .k{color:var(--gri);font-size:14px;display:inline-block;min-width:120px}
+.baski{display:none}
+@media print{body{background:#fff}#talep form,#talep .not,#ff,.row button{display:none}.baski{display:block}.btn{border:1px solid var(--alt)}section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="/img/gustova-logo.svg" alt="GUSTOVA Turizm">
+  <div class="eyebrow">Heimtextil Frankfurt · 12–15 Ocak 2027</div>
+  <h1>Konaklama siparişiniz</h1>
+  <p>Özgül Ambalaj · 4 kişi · 2 çift kişilik oda · kahvaltı dahil</p>
+</header>
+<main class="wrap">
+
+<section>
+  <h2>Otel ve odalar</h2>
+  <div class="card otel">
+    <h3>Leonardo Royal Hotel Frankfurt ★★★★</h3>
+    <p>Frankfurt Sachsenhausen · fuara ~20 dk · Comfort çift kişilik / iki yataklı oda · kahvaltı dahil · iade edilmez</p>
+
+    <div class="oda">
+      <b>1. oda · 2 kişi</b> <span class="alt">· 10 Ocak giriş – 16 Ocak çıkış (6 gece)</span>
+      <div class="kiyas">
+        <span class="r">Booking.com</span><span class="r"><s>871 €</s></span>
+        <span class="biz">Bizim fiyat</span><span class="biz">769 € · 43.278 TL</span>
+      </div>
+    </div>
+
+    <div class="oda">
+      <b>2. oda · 2 kişi</b> <span class="alt">· 11 Ocak giriş – 16 Ocak çıkış (5 gece)</span>
+      <div class="kiyas">
+        <span class="r">Booking.com</span><span class="r"><s>749 €</s></span>
+        <span class="biz">Bizim fiyat</span><span class="biz">655 € · 36.862 TL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="top">
+    <div class="l"><span>Booking.com toplamı</span><s>1.620 € · 91.170 TL</s></div>
+    <div class="t"><span>Ödenecek toplam</span><b>80.140 TL</b></div>
+    <div class="l"><span>Euro karşılığı</span><span>1.424 €</span></div>
+    <div class="av">Online fiyatlara göre avantajınız: 11.030 TL</div>
+  </div>
+  <p class="not">TL tutar, TCMB 03.12.2026 Euro döviz satış kuru (56,2777) ile hesaplandı. Online fiyatlar 03.12.2026'da aynı otel, aynı tarih ve aynı oda tipi ve 2 kişi için bakıldı; vergiler dahildir. Otelin kendi aldığı şehir vergisi (varsa) hariçtir.</p>
+  <div class="uyari"><b>Önemli:</b> Otel rezervasyonu ödeme alındıktan sonra yapılır. Verilen fiyatlar anlıktır; ödeme gelene kadar otel fiyatı değişirse sizi bilgilendirip güncel fiyatı iletiriz.</div>
+</section>
+
+<section id="odeme">
+  <h2>Ödeme</h2>
+  <div class="card">
+    <h3 style="margin:0 0 6px;color:var(--lac);font-size:18px">Kredi kartı ile</h3>
+    <ol class="steps">
+      <li>Aşağıdaki düğmeye dokunun; QNB'nin güvenli ödeme sayfası açılır.</li>
+      <li>Açıklama alanına "Özgül Ambalaj – Heimtextil" yazın, kart bilgilerini girip bankanızın SMS şifresiyle onaylayın.</li>
+    </ol>
+    <a class="btn off" id="kart" href="#" target="_blank" rel="noopener">Ödeme bağlantısı hazırlanıyor</a>
+    <p class="not baski">Kart ödeme bağlantısı: ayrıca iletilecektir</p>
+  </div>
+
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin:0 0 6px;color:var(--lac);font-size:18px">EFT / havale ile</h3>
+    <div class="row"><span>Hesap adı</span><code>Gustova Turizm Tic. Ltd. Şti.</code><button type="button" data-c="Gustova Turizm Tic. Ltd. Şti.">Kopyala</button></div>
+    <div class="row"><span>QNB · TL hesabı</span><code>TR73 0011 1000 0000 0163 9866 18</code><button type="button" data-c="TR730011100000000163986618">Kopyala</button></div>
+    <div class="row"><span>Tutar</span><code>80.140 TL</code><button type="button" data-c="80140">Kopyala</button></div>
+    <div class="row"><span>Açıklama</span><code>Özgül Ambalaj – Heimtextil</code><button type="button" data-c="Özgül Ambalaj – Heimtextil">Kopyala</button></div>
+    <p class="not">Dekontu fatih@jerseytravelagency.com adresine ya da WhatsApp'tan (0850 302 49 13) iletebilirsiniz.</p>
+  </div>
+</section>
+
+<section id="fatura">
+  <h2>Fatura ve misafir bilgileri</h2>
+  <div class="card fatura">
+    <p class="not" style="margin-top:0">Fatura bilgilerinizi kontrol edin; eksik ya da yanlış olanı düzeltip gönderin. Rezervasyon için misafirlerin pasaporttaki ad soyadını da yazın.</p>
+    <div class="baski"><b>Bildiğimiz fatura bilgileri:</b><ul><li>Özgül Ambalaj</li><li>Safa Mah. Yenidoğan, Atatürk Cd. No:389/A, 34791 Sancaktepe / İstanbul</li><li>Vergi dairesi ve vergi no: lütfen formdan iletin</li></ul>Eksik bilgileri ve misafir adlarını e-postayla iletebilirsiniz.</div>
+    <form id="ff" novalidate>
+      <label>Firma ünvanı (tam) *<input name="unvan" maxlength="200" required value="Özgül Ambalaj" placeholder="Örn. ... San. ve Tic. Ltd. Şti."></label>
+      <div class="iki">
+        <label>Vergi dairesi *<input name="vd" maxlength="200" required value="" placeholder=""></label>
+        <label>Vergi no *<input name="vkn" maxlength="200" required value="" placeholder="10 hane"></label>
+      </div>
+      <label>Fatura adresi *<textarea name="adres" rows="3" maxlength="400" required placeholder="">Safa Mah. Yenidoğan, Atatürk Cd. No:389/A, 34791 Sancaktepe / İstanbul</textarea></label>
+      <label>Fatura gönderilecek e-posta<input name="efatura" maxlength="200" value="" placeholder="muhasebe@..."></label>
+      <label>Misafir adları<textarea name="misafir" rows="3" maxlength="400" placeholder="Pasaporttaki gibi ad soyad, oda oda. Örn.
+1. oda · 2 kişi · 10 Ocak giriş – 16 Ocak çıkış (6 gece): ...
+2. oda · 2 kişi · 11 Ocak giriş – 16 Ocak çıkış (5 gece): ..."></textarea></label>
+      <div class="iki">
+        <label>Adınız *<input name="ad" required maxlength="100" autocomplete="name"></label>
+        <label>Telefon veya e-posta *<input name="iletisim" required maxlength="120" autocomplete="email"></label>
+      </div>
+      <input name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="btn" type="submit" style="width:100%;border:0;cursor:pointer;font-family:inherit">Bilgileri gönder</button>
+      <p class="not" id="fsonuc" role="status"></p>
+    </form>
+    <p class="not" style="margin-bottom:0">Ödemeden sonra otel rezervasyonu yapılır ve faturanız kesilir; otel onay koduyla hazırlanan voucher'lar e-postayla gönderilir.</p>
+  </div>
+</section>
+<script>
+(function(){
+var f=document.getElementById('ff'),s=document.getElementById('fsonuc'),t0=Date.now();
+f.addEventListener('submit',function(ev){
+  ev.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
+  if(!d.unvan||!d.vd||!d.vkn||!d.adres||!d.ad||!d.iletisim){s.textContent='Lütfen yıldızlı alanları doldurun.';return;}
+  var m='Ünvan: '+d.unvan+'
+Vergi dairesi: '+d.vd+'
+Vergi no: '+d.vkn+'
+Adres: '+d.adres+(d.efatura?'
+Fatura e-posta: '+d.efatura:'')+(d.misafir?'
+
+Misafirler:
+'+d.misafir:'');
+  var b=f.querySelector('button[type=submit]');b.disabled=true;s.textContent='Gönderiliyor…';
+  fetch('/api/siparis-not',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tur:'Fatura ve misafir bilgileri',mesaj:m,ad:d.ad,iletisim:d.iletisim,web:d.web,siparis:'Özgül Ambalaj – Heimtextil (ozgul-heimtextil-78610e)',sure:Date.now()-t0})})
+   .then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
+   .then(function(ok){s.textContent=ok?'Bilgileriniz bize ulaştı, teşekkürler. Düzeltme gerekirse formu yeniden gönderebilirsiniz.':'Gönderilemedi. Lütfen fatih@jerseytravelagency.com adresine yazın.';b.disabled=false;})
+   .catch(function(){s.textContent='Gönderilemedi. Lütfen fatih@jerseytravelagency.com adresine yazın.';b.disabled=false;});
+});
+})();
+</script>
+
+<section id="talep">
+  <h2>Not / değişiklik talebi</h2>
+  <div class="card">
+    <p class="not" style="margin-top:0">Tarih, oda, kişi değişikliği, ek oda ya da başka bir isteğiniz varsa yazın; size dönelim.</p>
+    <p class="baski" style="margin:0">Tarih, oda, kişi değişikliği ya da ek oda için Fatih Çetin'e yazın: cep <b>0532 309 60 01</b> · WhatsApp <b>0850 302 49 13</b> · <b>fatih@jerseytravelagency.com</b></p>
+    <form id="tf" novalidate>
+      <label>Talep türü
+        <select name="tur">
+          <option>Not</option>
+          <option>Tarih değişikliği</option>
+          <option>Oda / kişi değişikliği</option>
+          <option>Ek oda</option>
+          <option>Fatura bilgisi düzeltme</option>
+          <option>Diğer</option>
+        </select>
+      </label>
+      <label>Mesajınız *<textarea name="mesaj" rows="4" required maxlength="1500" placeholder="Örn. 2. odaya bir gece daha ekleyebilir miyiz?"></textarea></label>
+      <div class="iki">
+        <label>Adınız *<input name="ad" required maxlength="100" autocomplete="name"></label>
+        <label>Telefon veya e-posta *<input name="iletisim" required maxlength="120" autocomplete="email"></label>
+      </div>
+      <input name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="btn" type="submit" style="width:100%;border:0;cursor:pointer;font-family:inherit">Talebi gönder</button>
+      <p class="not" id="tsonuc" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="iletisim">
+  <h2>İletişim</h2>
+  <div class="card ilet">
+    <div><span class="k">Yetkili</span><b>Fatih Çetin</b> · GUSTOVA Turizm</div>
+    <div><span class="k">Cep</span><a href="tel:+905323096001">0532 309 60 01</a></div>
+    <div><span class="k">E-posta</span><a href="mailto:fatih@jerseytravelagency.com">fatih@jerseytravelagency.com</a></div>
+    <div><span class="k">Ofis WhatsApp</span><a href="https://wa.me/908503024913">0850 302 49 13</a></div>
+  </div>
+</section>
+
+<footer>
+  <p><b>GUSTOVA Turizm Tic. Ltd. Şti.</b> · TÜRSAB A Grubu · Belge No 18492<br>
+  Fatih Çetin · <a href="tel:+905323096001">0532 309 60 01</a> · <a href="mailto:fatih@jerseytravelagency.com">fatih@jerseytravelagency.com</a></p>
+</footer>
+</main>
+<script>
+var LINK=''; /* QNB LinkPOS: 80.140 TL, tek kullanımlık */
+var b=document.getElementById('kart');
+if(LINK){b.href=LINK;b.textContent='80.140 TL · Kartla güvenli öde';b.classList.remove('off');}
+var t0=Date.now(),tf=document.getElementById('tf'),ts=document.getElementById('tsonuc');
+tf.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d={};new FormData(tf).forEach(function(v,k){d[k]=v});
+  if(!d.mesaj.trim()||!d.ad.trim()||!d.iletisim.trim()){ts.textContent='Lütfen mesaj, ad ve iletişim bilgisini doldurun.';return;}
+  d.siparis='Özgül Ambalaj – Heimtextil (ozgul-heimtextil-78610e)';d.sure=Date.now()-t0;
+  var btn=tf.querySelector('button[type=submit]');btn.disabled=true;ts.textContent='Gönderiliyor…';
+  fetch('/api/siparis-not',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.ok}})})
+    .then(function(x){if(x.ok){tf.reset();ts.textContent='Talebiniz bize ulaştı, en kısa sürede dönüyoruz.';}else{ts.textContent='Gönderilemedi. Lütfen 0532 309 60 01 ya da e-postayla yazın.';}btn.disabled=false;})
+    .catch(function(){ts.textContent='Gönderilemedi. Lütfen 0532 309 60 01 ya da e-postayla yazın.';btn.disabled=false;});
+});
+document.querySelectorAll('button[data-c]').forEach(function(x){x.addEventListener('click',function(){
+  var v=x.getAttribute('data-c');
+  (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){x.textContent='Kopyalandı';setTimeout(function(){x.textContent='Kopyala'},1500)}).catch(function(){prompt('Kopyalayın:',v)});
+});});
+</script>
+</body>
+</html>
