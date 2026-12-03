@@ -63,7 +63,36 @@ footer a{color:var(--lac)}
 .ilet a{color:var(--lac);font-weight:700;text-decoration:none}
 .ilet .k{color:var(--gri);font-size:14px;display:inline-block;min-width:120px}
 .baski{display:none}
-@media print{body{background:#fff}#talep form,#talep .not,#ff,#kf,.row button{display:none}.baski{display:block}.btn{border:1px solid var(--alt)}section{break-inside:avoid}}
+/* Baskı / PDF: A4'te en çok 2 sayfa (Fatih 03.12) */
+@page{size:A4;margin:9mm 11mm}
+@media print{
+body{background:#fff;font-size:10.5px;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:none;padding:0}
+header.hero{padding:6px 0 8px;background:#fff}
+header.hero img{height:24px;margin-bottom:3px}
+.eyebrow{font-size:9px}
+h1{font-size:17px;margin:2px 0}
+.hero p{font-size:10.5px}
+section{margin-top:9px;break-inside:auto}
+h2{font-size:12.5px;margin:0 0 4px}
+.card{padding:7px 11px;border-radius:7px;box-shadow:none;break-inside:avoid}
+.otel h3{font-size:12px}.otel p{font-size:10px}
+.oda{margin-top:5px;padding-top:5px}.oda .alt{font-size:10px}
+.kiyas{margin-top:3px;gap:1px 10px;font-size:10.5px}.kiyas .biz{font-size:11.5px}
+.top{padding:8px 12px;border-radius:7px;break-inside:avoid}
+.top .l{font-size:10.5px;margin:1px 0}
+.top .t{margin-top:5px;padding-top:5px}.top .t b{font-size:17px}.top .t span{font-size:10.5px}
+.top .av{margin-top:3px;font-size:10.5px}
+.not{font-size:9.5px;margin-top:4px}
+.uyari{margin-top:5px;padding:4px 8px;font-size:9.5px}
+.row{padding:3px 0}.row span{flex:0 0 95px;font-size:9.5px}.row code{font-size:10.5px}
+.fatura{font-size:10.5px}.fatura ul{margin:2px 0;padding-left:16px}
+.ilet{grid-template-columns:1fr 1fr;gap:2px 14px;font-size:10.5px}.ilet .k{min-width:80px;font-size:9.5px}
+footer{margin-top:8px;font-size:9.5px}
+#talep,#odurum,#ff,#kf,.btn,.steps,.row button,#fatura>.card>.not:first-child{display:none !important}
+.baski{display:block}
+#odeme .card h3,#fatura h2{font-size:11.5px !important}
+}
 </style>
 </head>
 <body>
