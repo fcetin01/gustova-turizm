@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Sipariş · Munich Fabric Start · GUSTOVA Turizm</title>
+<title>Sipariş · Heimtextil Frankfurt · 12–15 Ocak 2027 · GUSTOVA Turizm</title>
 <link rel="icon" href="/img/gustova-simge.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -112,15 +112,30 @@ footer a{color:var(--lac)}
 
 <section id="odeme">
   <h2>Ödeme</h2>
+  <div id="odurum" class="uyari" style="display:none"></div>
   <div class="card">
     <h3 style="margin:0 0 6px;color:var(--lac);font-size:18px">Kredi kartı ile</h3>
-    <ol class="steps">
-      <li>Aşağıdaki düğmeye dokunun; QNB'nin güvenli ödeme sayfası açılır.</li>
-      <li>Açıklama alanına "Özgül Ambalaj – Heimtextil" yazın, kart bilgilerini girip bankanızın SMS şifresiyle onaylayın.</li>
-    </ol>
-    <a class="btn off" id="kart" href="#" target="_blank" rel="noopener">Ödeme bağlantısı hazırlanıyor</a>
-    <p class="not baski">Kart ödeme bağlantısı: ayrıca iletilecektir</p>
+    <p class="not" style="margin-top:0">Kart bilgileriniz QNB'nin 3D Secure sistemine iletilir, bizde saklanmaz. Bankanızın SMS şifresiyle onaylarsınız; tek çekim, TL.</p>
+    <form id="kf" method="post" action="/api/siparis-ode" autocomplete="on">
+      <input type="hidden" name="slug" value="ozgul-heimtextil-78610e">
+      <label>Kart üzerindeki ad soyad *<input name="ad" required maxlength="50" autocomplete="cc-name"></label>
+      <label>Kart numarası *<input name="pan" required inputmode="numeric" maxlength="23" autocomplete="cc-number" placeholder="0000 0000 0000 0000"></label>
+      <div class="iki">
+        <label>Son kullanma (AA/YY) *<input name="skt" required inputmode="numeric" maxlength="5" autocomplete="cc-exp" placeholder="AA/YY"></label>
+        <label>CVV *<input name="cvv" required inputmode="numeric" maxlength="4" autocomplete="cc-csc" placeholder="000"></label>
+      </div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" name="onay" value="1" required style="width:auto;margin-top:3px"> 83.347 TL'nin kartımdan çekilmesini onaylıyorum. Otel rezervasyonu ödeme alındıktan sonra yapılır.</label>
+      <input name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="btn" type="submit" style="width:100%;border:0;cursor:pointer;font-family:inherit">83.347 TL · Kartla güvenli öde</button>
+    </form>
+    <p class="not baski">Kartla ödeme: sipariş sayfasındaki güvenli ödeme formundan (gustovaturizm.com/siparis/ozgul-heimtextil-78610e).</p>
+    <p class="not" style="margin-bottom:0">Kart ekstrenizde işyeri adı <b>OTELGUSTO</b> olarak görünür.</p>
   </div>
+<script>
+(function(){var f=document.getElementById('kf');var sk=f.skt;
+sk.addEventListener('input',function(){var d=sk.value.replace(/\D/g,'').slice(0,4);sk.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d;});
+f.addEventListener('submit',function(){var b=f.querySelector('button[type=submit]');setTimeout(function(){b.disabled=true;b.textContent='Bankaya yönlendiriliyor…';},0);});})();
+</script>
 
   <div class="card" style="margin-top:14px">
     <h3 style="margin:0 0 6px;color:var(--lac);font-size:18px">EFT / havale ile</h3>
@@ -165,14 +180,7 @@ var f=document.getElementById('ff'),s=document.getElementById('fsonuc'),t0=Date.
 f.addEventListener('submit',function(ev){
   ev.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
   if(!d.unvan||!d.vd||!d.vkn||!d.adres||!d.ad||!d.iletisim){s.textContent='Lütfen yıldızlı alanları doldurun.';return;}
-  var m='Ünvan: '+d.unvan+'
-Vergi dairesi: '+d.vd+'
-Vergi no: '+d.vkn+'
-Adres: '+d.adres+(d.efatura?'
-Fatura e-posta: '+d.efatura:'')+(d.misafir?'
-
-Misafirler:
-'+d.misafir:'');
+  var m='Ünvan: '+d.unvan+'\nVergi dairesi: '+d.vd+'\nVergi no: '+d.vkn+'\nAdres: '+d.adres+(d.efatura?'\nFatura e-posta: '+d.efatura:'')+(d.misafir?'\n\nMisafirler:\n'+d.misafir:'');
   var b=f.querySelector('button[type=submit]');b.disabled=true;s.textContent='Gönderiliyor…';
   fetch('/api/siparis-not',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tur:'Fatura ve misafir bilgileri',mesaj:m,ad:d.ad,iletisim:d.iletisim,web:d.web,siparis:'Özgül Ambalaj – Heimtextil (ozgul-heimtextil-78610e)',sure:Date.now()-t0})})
    .then(function(r){return r.json().then(function(j){return r.ok&&j.ok})})
@@ -228,7 +236,7 @@ Misafirler:
 <script>
 var LINK=''; /* QNB LinkPOS: 83.347 TL, tek kullanımlık */
 var b=document.getElementById('kart');
-if(LINK){b.href=LINK;b.textContent='83.347 TL · Kartla güvenli öde';b.classList.remove('off');}
+if(LINK&&b){b.href=LINK;b.textContent='83.347 TL · Kartla güvenli öde';b.classList.remove('off');}
 var t0=Date.now(),tf=document.getElementById('tf'),ts=document.getElementById('tsonuc');
 tf.addEventListener('submit',function(e){
   e.preventDefault();
@@ -245,6 +253,13 @@ document.querySelectorAll('button[data-c]').forEach(function(x){x.addEventListen
   var v=x.getAttribute('data-c');
   (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){x.textContent='Kopyalandı';setTimeout(function(){x.textContent='Kopyala'},1500)}).catch(function(){prompt('Kopyalayın:',v)});
 });});
+(function(){var k=(location.search.match(/odeme=(\w+)/)||[])[1];if(!k)return;
+var m={ok:'<b>Ödemeniz alındı, teşekkür ederiz.</b> Otel rezervasyonunu yapıp onayı e-postayla göndereceğiz.',
+red:'<b>Ödeme tamamlanamadı.</b> Kartınızdan tutar çekilmedi. Bilgileri kontrol edip yeniden deneyebilir ya da EFT ile ödeyebilirsiniz.',
+kart:'<b>Kart bilgileri eksik ya da hatalı.</b> Lütfen kontrol edip yeniden deneyin.',
+banka:'<b>Bankaya şu an ulaşılamadı.</b> Kartınızdan tutar çekilmedi; biraz sonra yeniden deneyin ya da EFT ile ödeyin.',
+kapali:'<b>Kartla ödeme bu sipariş için şu an açık değil.</b> EFT ile ödeyebilir ya da bize yazabilirsiniz.'};
+var d=document.getElementById('odurum');if(d&&m[k]){d.innerHTML=m[k];d.style.display='block';if(k==='ok'){d.style.borderColor='#15803d';var kf=document.getElementById('kf');if(kf)kf.style.display='none';}}})();
 </script>
 </body>
 </html>

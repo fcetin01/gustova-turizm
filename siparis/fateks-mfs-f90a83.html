@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Sipariş · Munich Fabric Start · GUSTOVA Turizm</title>
+<title>Sipariş · Munich Fabric Start · 20–22 Ocak 2027 · GUSTOVA Turizm</title>
 <link rel="icon" href="/img/gustova-simge.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
@@ -63,7 +63,7 @@ footer a{color:var(--lac)}
 .ilet a{color:var(--lac);font-weight:700;text-decoration:none}
 .ilet .k{color:var(--gri);font-size:14px;display:inline-block;min-width:120px}
 .baski{display:none}
-@media print{body{background:#fff}#talep form,#talep .not,.row button{display:none}.baski{display:block}.btn{border:1px solid var(--alt)}section{break-inside:avoid}}
+@media print{body{background:#fff}#talep form,#talep .not,#ff,.row button{display:none}.baski{display:block}.btn{border:1px solid var(--alt)}section{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -115,6 +115,7 @@ footer a{color:var(--lac)}
 
 <section id="odeme">
   <h2>Ödeme</h2>
+  <div id="odurum" class="uyari" style="display:none"></div>
   <div class="card">
     <h3 style="margin:0 0 6px;color:var(--lac);font-size:18px">Kredi kartı ile</h3>
     <ol class="steps">
@@ -191,7 +192,7 @@ footer a{color:var(--lac)}
 <script>
 var LINK='https://qnb.mn/x/AA7XLQkAA'; /* QNB LinkPOS: 28.340 TL, tek kullanımlık */
 var b=document.getElementById('kart');
-if(LINK){b.href=LINK;b.textContent='28.340 TL · Kartla güvenli öde';b.classList.remove('off');}
+if(LINK&&b){b.href=LINK;b.textContent='28.340 TL · Kartla güvenli öde';b.classList.remove('off');}
 var t0=Date.now(),tf=document.getElementById('tf'),ts=document.getElementById('tsonuc');
 tf.addEventListener('submit',function(e){
   e.preventDefault();
@@ -208,6 +209,13 @@ document.querySelectorAll('button[data-c]').forEach(function(x){x.addEventListen
   var v=x.getAttribute('data-c');
   (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){x.textContent='Kopyalandı';setTimeout(function(){x.textContent='Kopyala'},1500)}).catch(function(){prompt('Kopyalayın:',v)});
 });});
+(function(){var k=(location.search.match(/odeme=(\w+)/)||[])[1];if(!k)return;
+var m={ok:'<b>Ödemeniz alındı, teşekkür ederiz.</b> Otel rezervasyonunu yapıp onayı e-postayla göndereceğiz.',
+red:'<b>Ödeme tamamlanamadı.</b> Kartınızdan tutar çekilmedi. Bilgileri kontrol edip yeniden deneyebilir ya da EFT ile ödeyebilirsiniz.',
+kart:'<b>Kart bilgileri eksik ya da hatalı.</b> Lütfen kontrol edip yeniden deneyin.',
+banka:'<b>Bankaya şu an ulaşılamadı.</b> Kartınızdan tutar çekilmedi; biraz sonra yeniden deneyin ya da EFT ile ödeyin.',
+kapali:'<b>Kartla ödeme bu sipariş için şu an açık değil.</b> EFT ile ödeyebilir ya da bize yazabilirsiniz.'};
+var d=document.getElementById('odurum');if(d&&m[k]){d.innerHTML=m[k];d.style.display='block';if(k==='ok'){d.style.borderColor='#15803d';var kf=document.getElementById('kf');if(kf)kf.style.display='none';}}})();
 </script>
 </body>
 </html>
