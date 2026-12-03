@@ -115,27 +115,13 @@ footer a{color:var(--lac)}
   <div id="odurum" class="uyari" style="display:none"></div>
   <div class="card">
     <h3 style="margin:0 0 6px;color:var(--lac);font-size:18px">Kredi kartı ile</h3>
-    <p class="not" style="margin-top:0">Kart bilgileriniz QNB'nin 3D Secure sistemine iletilir, bizde saklanmaz. Bankanızın SMS şifresiyle onaylarsınız; tek çekim, TL.</p>
-    <form id="kf" method="post" action="/api/siparis-ode" autocomplete="on">
-      <input type="hidden" name="slug" value="ozgul-heimtextil-78610e">
-      <label>Kart üzerindeki ad soyad *<input name="ad" required maxlength="50" autocomplete="cc-name"></label>
-      <label>Kart numarası *<input name="pan" required inputmode="numeric" maxlength="23" autocomplete="cc-number" placeholder="0000 0000 0000 0000"></label>
-      <div class="iki">
-        <label>Son kullanma (AA/YY) *<input name="skt" required inputmode="numeric" maxlength="5" autocomplete="cc-exp" placeholder="AA/YY"></label>
-        <label>CVV *<input name="cvv" required inputmode="numeric" maxlength="4" autocomplete="cc-csc" placeholder="000"></label>
-      </div>
-      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" name="onay" value="1" required style="width:auto;margin-top:3px"> 83.347 TL'nin kartımdan çekilmesini onaylıyorum. Otel rezervasyonu ödeme alındıktan sonra yapılır.</label>
-      <input name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-      <button class="btn" type="submit" style="width:100%;border:0;cursor:pointer;font-family:inherit">83.347 TL · Kartla güvenli öde</button>
-    </form>
-    <p class="not baski">Kartla ödeme: sipariş sayfasındaki güvenli ödeme formundan (gustovaturizm.com/siparis/ozgul-heimtextil-78610e).</p>
-    <p class="not" style="margin-bottom:0">Kart ekstrenizde işyeri adı <b>OTELGUSTO</b> olarak görünür.</p>
+    <ol class="steps">
+      <li>Aşağıdaki düğmeye dokunun; QNB'nin güvenli ödeme sayfası açılır.</li>
+      <li>Açıklama alanına "Özgül Ambalaj – Heimtextil" yazın, kart bilgilerini girip bankanızın SMS şifresiyle onaylayın.</li>
+    </ol>
+    <a class="btn off" id="kart" href="#" target="_blank" rel="noopener">Ödeme bağlantısı hazırlanıyor</a>
+    <p class="not baski">Kart ödeme bağlantısı: https://qnb.mn/x/TE7XXzpPP</p>
   </div>
-<script>
-(function(){var f=document.getElementById('kf');var sk=f.skt;
-sk.addEventListener('input',function(){var d=sk.value.replace(/\D/g,'').slice(0,4);sk.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d;});
-f.addEventListener('submit',function(){var b=f.querySelector('button[type=submit]');setTimeout(function(){b.disabled=true;b.textContent='Bankaya yönlendiriliyor…';},0);});})();
-</script>
 
   <div class="card" style="margin-top:14px">
     <h3 style="margin:0 0 6px;color:var(--lac);font-size:18px">EFT / havale ile</h3>
@@ -234,7 +220,7 @@ f.addEventListener('submit',function(ev){
 </footer>
 </main>
 <script>
-var LINK=''; /* QNB LinkPOS: 83.347 TL, tek kullanımlık */
+var LINK='https://qnb.mn/x/TE7XXzpPP'; /* QNB LinkPOS: 83.347 TL, tek kullanımlık */
 var b=document.getElementById('kart');
 if(LINK&&b){b.href=LINK;b.textContent='83.347 TL · Kartla güvenli öde';b.classList.remove('off');}
 var t0=Date.now(),tf=document.getElementById('tf'),ts=document.getElementById('tsonuc');

@@ -4,6 +4,6 @@ module.exports = {
   "ozgul-heimtextil-78610e": {
     "tutar_tl": 83347,
     "aciklama": "Özgül Ambalaj – Heimtextil",
-    "aktif": true
+    "aktif": false
   }
 };
