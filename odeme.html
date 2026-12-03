@@ -21,22 +21,24 @@ h1{font-size:26px;line-height:1.2;margin:0 0 6px;font-weight:800;color:var(--lac
 .hero p{margin:0 auto;max-width:440px;color:var(--gri);font-size:16px}
 section{margin-top:22px}
 h2{font-size:20px;color:var(--lac);margin:0 0 12px;font-weight:800}
-.card{background:var(--kart);border:1.5px solid var(--cizgi);border-radius:18px;padding:18px 16px 14px;margin-bottom:18px}
-.hb{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card{background:var(--kart);border:1px solid var(--cizgi);border-radius:20px;padding:20px 18px 16px;margin-bottom:22px;box-shadow:0 2px 10px rgba(31,56,88,.05)}
+.hb{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .pb{flex:0 0 auto;background:var(--alt2);color:var(--lac);border:1.5px solid var(--alt);font-weight:800;font-size:15px;letter-spacing:.05em;border-radius:9px;padding:3px 11px}
 .hb h3{margin:0;font-size:19px;color:var(--lac);line-height:1.25;font-weight:700}
-.ibanbox{background:var(--alt2);border-radius:14px;padding:12px 12px 12px}
-.ibanbox .ust{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.ibanbox{background:var(--alt2);border-radius:14px;padding:14px 14px 16px;margin-bottom:4px}
+.ibanbox .ust{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .ibanbox .k{color:var(--gri);font-size:14px;font-weight:600}
 .ibanbox .no{display:block;font-weight:700;font-size:clamp(15px,4.3vw,20px);letter-spacing:0;color:var(--lac);font-variant-numeric:tabular-nums;white-space:nowrap;user-select:all;-webkit-user-select:all}
-button.kp{border:1.5px solid var(--lac);background:#fff;border-radius:11px;padding:8px 14px;min-height:42px;font:700 15px Inter,system-ui,sans-serif;color:var(--lac);cursor:pointer;-webkit-tap-highlight-color:transparent}
+button.kp{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(31,56,88,.18);background:#fff;border-radius:999px;padding:6px 13px 6px 11px;min-height:34px;font:600 14px Inter,system-ui,sans-serif;color:var(--lac);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,border-color .15s}
+button.kp svg{width:15px;height:15px;flex:0 0 auto}
+button.kp:active{background:var(--alt2)}
 button.kp.ok{background:var(--yesil)!important;border-color:var(--yesil)!important;color:#fff!important}
-.f{display:flex;align-items:center;gap:12px;border-top:1px solid var(--cizgi);padding:11px 2px}
-.ibanbox+.f{border-top:0;margin-top:4px}
+.f{display:flex;align-items:center;gap:14px;border-top:1px solid var(--cizgi);padding:14px 4px}
+.ibanbox+.f{border-top:0;padding-top:12px}
 .f div{flex:1;min-width:0}
-.f .k{display:block;color:var(--gri);font-size:14px;font-weight:600}
+.f .k{display:block;color:var(--gri);font-size:13.5px;font-weight:600;margin-bottom:2px}
 .f .v{display:block;font-weight:600;color:var(--yazi);font-size:17px;overflow-wrap:anywhere}
-button.hepsi{display:block;width:100%;margin-top:6px;border:1.5px dashed var(--cizgi);background:#fff;border-radius:11px;padding:11px;font:600 15px Inter,system-ui,sans-serif;color:var(--lac);cursor:pointer}
+button.hepsi{display:block;width:100%;margin-top:10px;border:0;background:var(--alt2);border-radius:12px;padding:13px;font:600 15px Inter,system-ui,sans-serif;color:var(--lac);cursor:pointer}
 button.hepsi.ok{background:#e9f6ed;border-color:var(--yesil);color:var(--yesil)}
 .ilet{display:grid;gap:10px}
 .ilet a{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--lac);background:#fff;border:1.5px solid var(--cizgi);border-radius:14px;padding:12px 14px;font-weight:700;font-size:17px}
@@ -46,7 +48,7 @@ button.hepsi.ok{background:#e9f6ed;border-color:var(--yesil);color:var(--yesil)}
 footer{margin-top:28px;text-align:center;color:var(--gri);font-size:14px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--lac);color:#fff;padding:11px 16px;border-radius:12px;font-weight:600;font-size:15px;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media (max-width:420px){.wrap{padding:0 12px 40px}.card{padding:16px 12px 12px}.ibanbox{padding:12px 10px}}
+@media (max-width:420px){.wrap{padding:0 12px 40px}.card{padding:18px 12px 14px}.ibanbox{padding:14px 10px 16px}}
 @media print{button.kp,button.hepsi,.toast{display:none}.card{break-inside:avoid}}
 </style>
 </head>
@@ -85,10 +87,11 @@ var HESAPLAR = [
   {pb:'EUR', ad:'Euro hesabı',        banka:'QNB Bank A.Ş.', iban:'TR95 0011 1000 0000 0163 9866 10', swift:'FNNBTRISXXX', sube:''}
 ];
 
+var IKON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function satir(k,v,kopya){
   return '<div class="f"><div><span class="k">'+k+'</span><span class="v">'+esc(v)+'</span></div>'+
-    (kopya?'<button type="button" class="kp" data-c="'+esc(kopya)+'">Kopyala</button>':'')+'</div>';
+    (kopya?'<button type="button" class="kp" data-c="'+esc(kopya)+'">'+IKON+'Kopyala</button>':'')+'</div>';
 }
 function metin(h){
   var t=[h.pb+' hesabı','Banka: '+h.banka,'Alıcı: '+UNVAN,'IBAN: '+h.iban];
@@ -100,7 +103,7 @@ var html='';
 HESAPLAR.forEach(function(h,i){
   html+='<div class="card"><div class="hb"><span class="pb">'+h.pb+'</span><h3>'+esc(h.ad)+'</h3></div>'+
     '<div class="ibanbox"><div class="ust"><span class="k">IBAN</span>'+
-    '<button type="button" class="kp" data-c="'+h.iban.replace(/\s/g,'')+'" aria-label="IBAN\'ı kopyala">Kopyala</button></div>'+
+    '<button type="button" class="kp" data-c="'+h.iban.replace(/\s/g,'')+'" aria-label="IBAN\'ı kopyala">'+IKON+'Kopyala</button></div>'+
     '<span class="no">'+esc(h.iban)+'</span></div>'+
     satir('Hesap sahibi (unvan)',UNVAN,UNVAN)+
     satir('Banka',h.banka)+
@@ -126,11 +129,11 @@ function eski(t){
 document.addEventListener('click',function(e){
   var b=e.target.closest('button.kp,button.hepsi');if(!b)return;
   var t=b.classList.contains('hepsi')?metin(HESAPLAR[+b.dataset.i]):b.dataset.c;
-  var eskiYazi=b.textContent;
+  var eskiYazi=b.innerHTML;
   kopyala(t).then(function(){
-    b.classList.add('ok');b.textContent='Kopyalandı ✓';
+    b.classList.add('ok');b.textContent=b.classList.contains('hepsi')?'Kopyalandı ✓':'✓ Kopyalandı';
     goster(b.classList.contains('hepsi')?'Hesap bilgileri kopyalandı':'Kopyalandı: '+t);
-    setTimeout(function(){b.classList.remove('ok');b.textContent=eskiYazi},1600);
+    setTimeout(function(){b.classList.remove('ok');b.innerHTML=eskiYazi},1600);
   }).catch(function(){goster('Kopyalanamadı — metne uzun basıp kopyalayın')});
 });
 </script>
