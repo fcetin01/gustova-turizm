@@ -5,10 +5,5 @@ module.exports = {
     "tutar_tl": 83347,
     "aciklama": "Özgül Ambalaj – Heimtextil",
     "aktif": false
-  },
-  "kart-deneme-0bc744": {
-    "tutar_tl": 1,
-    "aciklama": "Kart deneme 1 TL",
-    "aktif": true
   }
 };
