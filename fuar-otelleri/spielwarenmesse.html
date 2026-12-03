@@ -117,6 +117,9 @@ form.f{background:#fff;border:1px solid var(--line);border-radius:26px;padding:3
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(181,153,62,.28);background:#fff}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:22px}
 @media (max-width:600px){.frow{grid-template-columns:1fr}form.f{padding:24px 16px;border-radius:20px;gap:26px}}
+.izin{display:flex;gap:12px;align-items:flex-start;margin:6px 0 14px;padding:14px 16px;border:2px solid #D3D9E2;border-radius:16px;background:#FBFAF6;font-size:1rem;line-height:1.45;cursor:pointer;color:var(--navy)}
+.izin input{accent-color:var(--navy);width:22px;height:22px;margin:1px 0 0;flex:none}
+.izin:has(input:checked){border-color:var(--navy)}
 .chips{display:flex;flex-wrap:wrap;gap:12px}
 .chips label{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chips input{position:absolute;opacity:0;pointer-events:none}
@@ -201,6 +204,9 @@ footer .fl{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 .cerez .hayir{background:#fff;color:var(--navy)}
 @media (max-width:600px){.cerez{left:10px;right:10px;bottom:84px}}
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "GUSTOVA Turizm", "item": "https://www.gustovaturizm.com/"}, {"@type": "ListItem", "position": 2, "name": "Fuar otelleri", "item": "https://www.gustovaturizm.com/fuar-otelleri"}, {"@type": "ListItem", "position": 3, "name": "Spielwarenmesse 2027", "item": "https://www.gustovaturizm.com/fuar-otelleri/spielwarenmesse"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "Spielwarenmesse 2027", "startDate": "2027-02-02", "endDate": "2027-02-06", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "eventStatus": "https://schema.org/EventScheduled", "location": {"@type": "Place", "name": "Messezentrum Nürnberg", "address": {"@type": "PostalAddress", "addressLocality": "Nürnberg", "addressCountry": "DE"}}, "description": "Spielwarenmesse oyuncak ve hobi fuarı. GUSTOVA Turizm fuar alanına yakın otellerde acente fiyatıyla konaklama sunar.", "url": "https://www.gustovaturizm.com/fuar-otelleri/spielwarenmesse"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Spielwarenmesse 2027 ne zaman ve nerede?", "acceptedAnswer": {"@type": "Answer", "text": "Spielwarenmesse 2027, 2–6 Şubat 2027 tarihlerinde Messezentrum Nürnberg, Nürnberg adresinde yapılıyor. Tarihleri seyahatten önce fuarın resmî sitesinden kontrol edin."}}, {"@type": "Question", "name": "Spielwarenmesse için hangi bölgede kalmalıyım?", "acceptedAnswer": {"@type": "Answer", "text": "Şehir merkezinden U1 metrosuyla Messe durağına ~15 dakika. Merkez ve komşu Fürth otelleri sık tercih ediliyor."}}, {"@type": "Question", "name": "Spielwarenmesse fuar haftasında otel fiyatları ne kadar?", "acceptedAnswer": {"@type": "Answer", "text": "Örneğin B&B Hotel Nürnberg-City için 6 gece · 2 kişi · 1 oda · şehir merkezi konaklama online sitelerde 2.322 €, bizde 1.997 €. Fiyatlar tarihe ve doluluğa göre değişir; kendi tarihleriniz için formu doldurun, aynı gün teklif iletelim."}}, {"@type": "Question", "name": "Fatura firmamıza kesilir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Evet. Tüm odalar firmanızın unvanıyla tek faturada; fuar katılım desteği başvurusunda konaklama gideri belgesi olarak kullanılabilir."}}, {"@type": "Question", "name": "Ödeme nasıl yapılır?", "acceptedAnswer": {"@type": "Answer", "text": "Size özel sipariş sayfasından kredi kartıyla (QNB 3D Secure) ya da EFT ile. Ödemeden sonra otel onaylı voucher gönderilir."}}]}</script>
 <style>
 .hero-f{background:var(--navy);color:#fff;padding:64px 0 56px}
 .hero-f h1{color:#fff;font-size:clamp(2rem,4.6vw,3.1rem);line-height:1.15;margin:0 0 16px}
@@ -241,6 +247,16 @@ footer .fl{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 .hata{background:#FDECEC;border:1px solid #F3B4B4;color:#8A1C1C;border-radius:12px;padding:12px 16px;font-weight:600}
 .tamam{background:#E7F4EA;border:2px solid #86C79A;border-radius:18px;padding:22px;font-size:1.1rem}
 @media (max-width:760px){.uc,.fz{grid-template-columns:1fr}.hero-f{padding:44px 0 40px}}
+.otab{width:100%;border-collapse:collapse;background:#fff;border:1px solid #ebe6d8;border-radius:16px;overflow:hidden}
+.otab th,.otab td{padding:12px 14px;text-align:left;border-bottom:1px solid #f0ece0;vertical-align:top}
+.otab th{background:var(--paper);font-size:.85rem;color:var(--muted);font-weight:700}
+.otab td.n{white-space:nowrap;text-align:right}.otab .on{color:var(--muted);text-decoration:line-through}
+.otab .bz{font-weight:800;color:var(--navy)}.otab .av{color:#166534;font-weight:800}
+.otab small{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+@media (max-width:640px){.otab thead{display:none}.otab tr{display:block;border-bottom:1px solid #f0ece0;padding:10px 4px}.otab td{display:block;border:0;padding:3px 10px;text-align:left!important}}
+.sss details{background:#fff;border:1px solid #ebe6d8;border-radius:14px;padding:16px 20px;margin-bottom:10px}
+.sss summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.sss details p{margin:10px 0 0}
 </style>
 </head>
 <body data-fuar="spielwarenmesse">
@@ -287,6 +303,15 @@ footer .fl{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 
 <section>
   <div class="wrap">
+    <div class="head"><h2>Spielwarenmesse 2027: fuar alanına yakın otellerden örnek fiyatlar</h2>
+      <p class="lead">Aynı odanın online sitelerdeki fiyatı ile bizim fiyatımız. Fiyatlar toplam konaklama tutarıdır; tarihe ve doluluğa göre değişir (1 Aralık 2026 itibarıyla).</p></div>
+    <table class="otab"><thead><tr><th>Otel</th><th style="text-align:right">Online sitelerde</th><th style="text-align:right">GUSTOVA</th><th style="text-align:right">Avantaj</th></tr></thead><tbody><tr><td><b>B&amp;B Hotel Nürnberg-City</b><small>6 gece · 2 kişi · 1 oda · şehir merkezi</small></td><td class="n"><span class="on">2.322 €</span></td><td class="n"><span class="bz">1.997 €</span></td><td class="n"><span class="av">325 €</span></td></tr><tr><td><b>Hotel Schneider Nürnberg</b><small>6 gece · 2 kişi · 1 oda</small></td><td class="n"><span class="on">1.029 €</span></td><td class="n"><span class="bz">982 €</span></td><td class="n"><span class="av">47 €</span></td></tr><tr><td><b>Mövenpick Hotel Nürnberg Airport</b><small>6 gece · 2 kişi · kahvaltı dahil · iptal edilebilir</small></td><td class="n"><span class="on">2.083 €</span></td><td class="n"><span class="bz">1.992 €</span></td><td class="n"><span class="av">91 €</span></td></tr><tr><td><b>INVITE Hotel Nürnberg City</b><small>6 gece · 2 kişi · kahvaltı dahil</small></td><td class="n"><span class="on">2.471 €</span></td><td class="n"><span class="bz">2.381 €</span></td><td class="n"><span class="av">90 €</span></td></tr></tbody></table>
+    <p class="kucuk" style="margin-top:12px">Listede olmayan bir otel için de acente fiyatı veriyoruz; formda not olarak yazmanız yeterli.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
     <div class="tesvik">
       <h2>Faturanız teşvik başvurusuna hazır</h2>
       <p>Fuar konaklamanızı TÜRSAB A grubu acentesi GUSTOVA Turizm olarak firmanıza faturalandırıyoruz.</p>
@@ -300,6 +325,12 @@ footer .fl{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
   </div>
 </section>
 
+<section>
+  <div class="wrap">
+    <div class="head"><h2>Sık sorulanlar</h2></div>
+    <div class="sss"><details><summary>Spielwarenmesse 2027 ne zaman ve nerede?</summary><p>Spielwarenmesse 2027, 2–6 Şubat 2027 tarihlerinde Messezentrum Nürnberg, Nürnberg adresinde yapılıyor. Tarihleri seyahatten önce fuarın resmî sitesinden kontrol edin.</p></details><details><summary>Spielwarenmesse için hangi bölgede kalmalıyım?</summary><p>Şehir merkezinden U1 metrosuyla Messe durağına ~15 dakika. Merkez ve komşu Fürth otelleri sık tercih ediliyor.</p></details><details><summary>Spielwarenmesse fuar haftasında otel fiyatları ne kadar?</summary><p>Örneğin B&amp;B Hotel Nürnberg-City için 6 gece · 2 kişi · 1 oda · şehir merkezi konaklama online sitelerde 2.322 €, bizde 1.997 €. Fiyatlar tarihe ve doluluğa göre değişir; kendi tarihleriniz için formu doldurun, aynı gün teklif iletelim.</p></details><details><summary>Fatura firmamıza kesilir mi?</summary><p>Evet. Tüm odalar firmanızın unvanıyla tek faturada; fuar katılım desteği başvurusunda konaklama gideri belgesi olarak kullanılabilir.</p></details><details><summary>Ödeme nasıl yapılır?</summary><p>Size özel sipariş sayfasından kredi kartıyla (QNB 3D Secure) ya da EFT ile. Ödemeden sonra otel onaylı voucher gönderilir.</p></details></div>
+  </div>
+</section>
 
 <section id="form">
   <div class="wrap">
@@ -311,7 +342,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
     <form class="f" id="ff" novalidate>
       <input type="text" name="web" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="field"><span class="lb">Hangi fuar?</span>
-        <div class="chips" role="radiogroup"><label><input type="radio" name="fuar" value="BAU" data-kod="bau"><span>BAU</span></label><label><input type="radio" name="fuar" value="Heimtextil" data-kod="heimtextil"><span>Heimtextil</span></label><label><input type="radio" name="fuar" value="Première Vision" data-kod="pv"><span>Première Vision</span></label><label><input type="radio" name="fuar" value="Ambiente" data-kod="ambiente"><span>Ambiente</span></label><label><input type="radio" name="fuar" value="ISM" data-kod="ism"><span>ISM</span></label><label><input type="radio" name="fuar" value="Spielwarenmesse" data-kod="spielwarenmesse"><span>Spielwarenmesse</span></label><label><input type="radio" name="fuar" value="BIOFACH" data-kod="biofach"><span>BIOFACH</span></label><label><input type="radio" name="fuar" value="Lineapelle" data-kod="lineapelle"><span>Lineapelle</span></label><label><input type="radio" name="fuar" value="diger" data-kod="diger"><span>Başka fuar</span></label></div>
+        <div class="chips" role="radiogroup"><label><input type="radio" name="fuar" value="BAU" data-kod="bau"><span>BAU</span></label><label><input type="radio" name="fuar" value="Heimtextil" data-kod="heimtextil"><span>Heimtextil</span></label><label><input type="radio" name="fuar" value="Première Vision" data-kod="pv"><span>Première Vision</span></label><label><input type="radio" name="fuar" value="Ambiente" data-kod="ambiente"><span>Ambiente</span></label><label><input type="radio" name="fuar" value="ISM" data-kod="ism"><span>ISM</span></label><label><input type="radio" name="fuar" value="Spielwarenmesse" data-kod="spielwarenmesse"><span>Spielwarenmesse</span></label><label><input type="radio" name="fuar" value="BIOFACH" data-kod="biofach"><span>BIOFACH</span></label><label><input type="radio" name="fuar" value="Lineapelle" data-kod="lineapelle"><span>Lineapelle</span></label><label><input type="radio" name="fuar" value="ISH" data-kod="ish"><span>ISH</span></label><label><input type="radio" name="fuar" value="Hispack" data-kod="hispack"><span>Hispack</span></label><label><input type="radio" name="fuar" value="diger" data-kod="diger"><span>Başka fuar</span></label></div>
         <input id="fuarAd" class="sehir" type="text" maxlength="80" placeholder="Fuarın adı ve şehri" aria-label="Fuar adı" hidden>
       </div>
       <div class="frow">
@@ -353,7 +384,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 <section>
   <div class="wrap">
     <div class="head"><h2>Diğer fuarlar</h2></div>
-    <div class="diger"><a href="/fuar-otelleri">Tüm fuarlar</a><a href="/fuar-otelleri/bau">BAU · München</a><a href="/fuar-otelleri/heimtextil">Heimtextil · Frankfurt</a><a href="/fuar-otelleri/pv">Première Vision · Paris</a><a href="/fuar-otelleri/ambiente">Ambiente · Frankfurt</a><a href="/fuar-otelleri/ism">ISM · Köln</a><a href="/fuar-otelleri/biofach">BIOFACH · Nürnberg</a><a href="/fuar-otelleri/lineapelle">Lineapelle · Milano</a></div>
+    <div class="diger"><a href="/fuar-otelleri">Tüm fuarlar</a><a href="/fuar-otelleri/bau">BAU · München</a><a href="/fuar-otelleri/heimtextil">Heimtextil · Frankfurt</a><a href="/fuar-otelleri/pv">Première Vision · Paris</a><a href="/fuar-otelleri/ambiente">Ambiente · Frankfurt</a><a href="/fuar-otelleri/ism">ISM · Köln</a><a href="/fuar-otelleri/biofach">BIOFACH · Nürnberg</a><a href="/fuar-otelleri/lineapelle">Lineapelle · Milano</a><a href="/fuar-otelleri/ish">ISH · Frankfurt</a><a href="/fuar-otelleri/hispack">Hispack · Barselona</a></div>
   </div>
 </section>
 </main>
