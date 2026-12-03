@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sipariş · Kart ödemesi denemesi · GUSTOVA Turizm</title>
+<link rel="icon" href="/img/gustova-simge.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--lac:#1F3858;--alt:#B5993E;--alt2:#f6efdc;--zemin:#fbfaf6;--kart:#fff;--yazi:#1b2233;--gri:#5f6878;--cizgi:#e7e2d6;--yesil:#137a3b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--zemin);color:var(--yazi);font:16.5px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 56px}
+header.hero{background:linear-gradient(180deg,#fffdf8 0%,#f8f1e1 100%);color:var(--lac);padding:26px 16px 30px;text-align:center;border-bottom:1px solid var(--cizgi)}
+header.hero img{height:44px;margin-bottom:16px}
+.eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--alt);font-weight:700}
+h1{font-size:30px;line-height:1.15;margin:8px 0 8px;font-weight:800;color:var(--lac)}
+.hero p{margin:0 auto;max-width:520px;color:var(--gri)}
+section{margin-top:26px}
+h2{font-size:21px;color:var(--lac);margin:0 0 12px;font-weight:800}
+.card{background:var(--kart);border:1px solid var(--cizgi);border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(31,56,88,.05)}
+.otel h3{margin:0 0 4px;font-size:19px;color:var(--lac)}
+.otel p{margin:0;color:var(--gri);font-size:15px}
+.oda{border-top:1px solid var(--cizgi);margin-top:14px;padding-top:14px}
+.oda b{color:var(--lac)}
+.oda .alt{color:var(--gri);font-size:14.5px}
+.kiyas{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin-top:10px;font-size:15px}
+.kiyas .r{color:var(--gri)}
+.kiyas .r s{color:#9aa1ad}
+.kiyas .biz{font-weight:800;color:var(--lac);font-size:17px}
+.kiyas .av{color:var(--yesil);font-weight:700}
+.top{background:var(--lac);color:#fff;border-radius:18px;padding:20px}
+.top .l{display:flex;justify-content:space-between;gap:12px;font-size:15px;opacity:.9;margin:3px 0}
+.top .l s{opacity:.75}
+.top .t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.25)}
+.top .t b{font-size:30px;font-weight:800}
+.top .t span{font-size:15px;opacity:.9}
+.top .av{margin-top:8px;color:#c8f0d4;font-weight:700;font-size:15px}
+.not{font-size:14px;color:var(--gri);margin-top:10px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--alt);color:#fff;font-weight:700;font-size:17.5px;padding:15px 16px;border-radius:13px;margin-top:14px}
+.btn.off{background:#c9c3b3;pointer-events:none}
+.steps{margin:0;padding-left:20px;color:#323a4b;font-size:15.5px}
+.steps li{margin:4px 0}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--cizgi);padding:10px 0}
+.row:first-of-type{border-top:0}
+.row span{flex:0 0 120px;color:var(--gri);font-size:14px}
+.row code{flex:1;font:600 15px/1.4 ui-monospace,Menlo,monospace;color:var(--lac);word-break:break-all}
+.row button{border:1px solid var(--cizgi);background:#fff;border-radius:9px;padding:6px 12px;font:600 14px Inter,sans-serif;color:var(--lac);cursor:pointer}
+.fatura{font-size:15px;color:#323a4b}
+.fatura b{color:var(--lac)}
+.uyari{margin-top:12px;background:#fff8e6;border-left:3px solid var(--alt);border-radius:8px;padding:10px 14px;font-size:15px;color:#6d5310}
+form label{display:block;font-size:14px;color:var(--gri);font-weight:600;margin-top:12px}
+form input,form select,form textarea{display:block;width:100%;margin-top:5px;border:1px solid var(--cizgi);border-radius:10px;padding:11px 12px;font:16px Inter,system-ui,sans-serif;color:var(--yazi);background:#fff}
+form textarea{resize:vertical}
+.iki{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media (max-width:520px){.iki{grid-template-columns:1fr}}
+footer{margin-top:34px;text-align:center;color:var(--gri);font-size:14.5px}
+footer a{color:var(--lac)}
+@media (max-width:520px){h1{font-size:25px}.row span{flex-basis:100%}.top .t b{font-size:26px}}
+.ilet{display:grid;gap:8px;font-size:15.5px}
+.ilet a{color:var(--lac);font-weight:700;text-decoration:none}
+.ilet .k{color:var(--gri);font-size:14px;display:inline-block;min-width:120px}
+.baski{display:none}
+/* Baskı / PDF: A4'te en çok 2 sayfa (Fatih 03.12) */
+@page{size:A4;margin:9mm 11mm}
+@media print{
+body{background:#fff;font-size:10.5px;line-height:1.38;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wrap{max-width:none;padding:0}
+header.hero{padding:6px 0 8px;background:#fff}
+header.hero img{height:24px;margin-bottom:3px}
+.eyebrow{font-size:9px}
+h1{font-size:17px;margin:2px 0}
+.hero p{font-size:10.5px}
+section{margin-top:9px;break-inside:auto}
+h2{font-size:12.5px;margin:0 0 4px}
+.card{padding:7px 11px;border-radius:7px;box-shadow:none;break-inside:avoid}
+.otel h3{font-size:12px}.otel p{font-size:10px}
+.oda{margin-top:5px;padding-top:5px}.oda .alt{font-size:10px}
+.kiyas{margin-top:3px;gap:1px 10px;font-size:10.5px}.kiyas .biz{font-size:11.5px}
+.top{padding:8px 12px;border-radius:7px;break-inside:avoid}
+.top .l{font-size:10.5px;margin:1px 0}
+.top .t{margin-top:5px;padding-top:5px}.top .t b{font-size:17px}.top .t span{font-size:10.5px}
+.top .av{margin-top:3px;font-size:10.5px}
+.not{font-size:9.5px;margin-top:4px}
+.uyari{margin-top:5px;padding:4px 8px;font-size:9.5px}
+.row{padding:3px 0}.row span{flex:0 0 95px;font-size:9.5px}.row code{font-size:10.5px}
+.fatura{font-size:10.5px}.fatura ul{margin:2px 0;padding-left:16px}
+.ilet{grid-template-columns:1fr 1fr;gap:2px 14px;font-size:10.5px}.ilet .k{min-width:80px;font-size:9.5px}
+footer{margin-top:8px;font-size:9.5px}
+#talep,#odurum,#ff,#kf,.btn,.steps,.row button,#fatura>.card>.not:first-child{display:none !important}
+.baski{display:block}
+#odeme .card h3,#fatura h2{font-size:11.5px !important}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img src="/img/gustova-logo.svg" alt="GUSTOVA Turizm">
+  <div class="eyebrow">Kart ödemesi denemesi</div>
+  <h1>Konaklama siparişiniz</h1>
+  <p>GUSTOVA iç deneme · 1 TL</p>
+</header>
+<main class="wrap">
+
+<section>
+  <h2>Otel ve odalar</h2>
+  <div class="card otel">
+    <h3>Deneme</h3>
+    <p>Canlı kart ödemesi denemesi — işlem sonrası panelden iptal edilecek</p>
+
+    <div class="oda">
+      <b>1 kişi</b> <span class="alt">· —</span>
+      <div class="kiyas">
+        <span class="biz">Bizim fiyat</span><span class="biz">1 € · 1 TL</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="top">
+
+    <div class="t"><span>Ödenecek toplam</span><b>1 TL</b></div>
+    <div class="l"><span>Euro karşılığı</span><span>1 €</span></div>
+
+  </div>
+  <p class="not">TL tutar, TCMB 03.12.2026 Euro döviz satış kuru (1,0000) ile hesaplandı. Online fiyatlar 03.12.2026'da aynı otel, aynı tarih ve aynı kişi sayısı için bakıldı; vergiler dahildir. Otelin kendi aldığı şehir vergisi (varsa) hariçtir.</p>
+  <div class="uyari"><b>Önemli:</b> Otel rezervasyonu ödeme alındıktan sonra yapılır. Verilen fiyatlar anlıktır; ödeme gelene kadar otel fiyatı değişirse sizi bilgilendirip güncel fiyatı iletiriz.</div>
+</section>
+
+<section id="odeme">
+  <h2>Ödeme</h2>
+  <div id="odurum" class="uyari" style="display:none"></div>
+  <div class="card">
+    <h3 style="margin:0 0 6px;color:var(--lac);font-size:18px">Kredi kartı ile</h3>
+    <p class="not" style="margin-top:0">Kart bilgileriniz QNB'nin 3D Secure sistemine iletilir, bizde saklanmaz. Bankanızın SMS şifresiyle onaylarsınız; tek çekim, TL.</p>
+    <form id="kf" method="post" action="/api/siparis-ode" autocomplete="on">
+      <input type="hidden" name="slug" value="kart-deneme-0bc744">
+      <label>Kart üzerindeki ad soyad *<input name="ad" required maxlength="50" autocomplete="cc-name"></label>
+      <label>Kart numarası *<input name="pan" required inputmode="numeric" maxlength="23" autocomplete="cc-number" placeholder="0000 0000 0000 0000"></label>
+      <div class="iki">
+        <label>Son kullanma (AA/YY) *<input name="skt" required inputmode="numeric" maxlength="5" autocomplete="cc-exp" placeholder="AA/YY"></label>
+        <label>CVV *<input name="cvv" required inputmode="numeric" maxlength="4" autocomplete="cc-csc" placeholder="000"></label>
+      </div>
+      <label style="display:flex;gap:8px;align-items:flex-start;font-weight:500"><input type="checkbox" name="onay" value="1" required style="width:auto;margin-top:3px"> 1 TL'nin kartımdan çekilmesini onaylıyorum. Otel rezervasyonu ödeme alındıktan sonra yapılır.</label>
+      <input name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="btn" type="submit" style="width:100%;border:0;cursor:pointer;font-family:inherit">1 TL · Kartla güvenli öde</button>
+    </form>
+    <p class="not baski">Kartla ödeme: sipariş sayfasındaki güvenli ödeme formundan (gustovaturizm.com/siparis/kart-deneme-0bc744).</p>
+    <p class="not" style="margin-bottom:0">Kart ekstrenizde işyeri adı <b>OTELGUSTO</b> olarak görünür.</p>
+  </div>
+<script>
+(function(){var f=document.getElementById('kf');var sk=f.skt;
+sk.addEventListener('input',function(){var d=sk.value.replace(/\D/g,'').slice(0,4);sk.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d;});
+f.addEventListener('submit',function(){var b=f.querySelector('button[type=submit]');setTimeout(function(){b.disabled=true;b.textContent='Bankaya yönlendiriliyor…';},0);});})();
+</script>
+
+  <div class="card" style="margin-top:14px">
+    <h3 style="margin:0 0 6px;color:var(--lac);font-size:18px">EFT / havale ile</h3>
+    <div class="row"><span>Hesap adı</span><code>Gustova Turizm Tic. Ltd. Şti.</code><button type="button" data-c="Gustova Turizm Tic. Ltd. Şti.">Kopyala</button></div>
+    <div class="row"><span>QNB · TL hesabı</span><code>TR73 0011 1000 0000 0163 9866 18</code><button type="button" data-c="TR730011100000000163986618">Kopyala</button></div>
+    <div class="row"><span>Tutar</span><code>1 TL</code><button type="button" data-c="1">Kopyala</button></div>
+    <div class="row"><span>Açıklama</span><code>Kart deneme 1 TL</code><button type="button" data-c="Kart deneme 1 TL">Kopyala</button></div>
+    <p class="not">Dekontu fatih@jerseytravelagency.com adresine ya da WhatsApp'tan (0850 302 49 13) iletebilirsiniz.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Fatura bilgileri</h2>
+  <div class="card fatura">
+    <b>GUSTOVA Turizm</b><br>
+    İç deneme<br>
+    —
+    <p class="not" style="margin-bottom:0">Ödemeden sonra otel rezervasyonu yapılır ve faturanız kesilir; otel onay koduyla hazırlanan voucher'lar e-postayla gönderilir.</p>
+  </div>
+</section>
+
+<section id="talep">
+  <h2>Not / değişiklik talebi</h2>
+  <div class="card">
+    <p class="not" style="margin-top:0">Tarih, oda, kişi değişikliği, ek oda ya da başka bir isteğiniz varsa yazın; size dönelim.</p>
+    <p class="baski" style="margin:0">Tarih, oda, kişi değişikliği ya da ek oda için Fatih Çetin'e yazın: cep <b>0532 309 60 01</b> · WhatsApp <b>0850 302 49 13</b> · <b>fatih@jerseytravelagency.com</b></p>
+    <form id="tf" novalidate>
+      <label>Talep türü
+        <select name="tur">
+          <option>Not</option>
+          <option>Tarih değişikliği</option>
+          <option>Oda / kişi değişikliği</option>
+          <option>Ek oda</option>
+          <option>Fatura bilgisi düzeltme</option>
+          <option>Diğer</option>
+        </select>
+      </label>
+      <label>Mesajınız *<textarea name="mesaj" rows="4" required maxlength="1500" placeholder="Örn. bir oda daha ekleyebilir miyiz?"></textarea></label>
+      <div class="iki">
+        <label>Adınız *<input name="ad" required maxlength="100" autocomplete="name"></label>
+        <label>Telefon veya e-posta *<input name="iletisim" required maxlength="120" autocomplete="email"></label>
+      </div>
+      <input name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="btn" type="submit" style="width:100%;border:0;cursor:pointer;font-family:inherit">Talebi gönder</button>
+      <p class="not" id="tsonuc" role="status"></p>
+    </form>
+  </div>
+</section>
+
+<section id="iletisim">
+  <h2>İletişim</h2>
+  <div class="card ilet">
+    <div><span class="k">Yetkili</span><b>Fatih Çetin</b> · GUSTOVA Turizm</div>
+    <div><span class="k">Cep</span><a href="tel:+905323096001">0532 309 60 01</a></div>
+    <div><span class="k">E-posta</span><a href="mailto:fatih@jerseytravelagency.com">fatih@jerseytravelagency.com</a></div>
+    <div><span class="k">Ofis WhatsApp</span><a href="https://wa.me/908503024913">0850 302 49 13</a></div>
+  </div>
+</section>
+
+<footer>
+  <p><b>GUSTOVA Turizm Tic. Ltd. Şti.</b> · TÜRSAB A Grubu · Belge No 18492<br>
+  Fatih Çetin · <a href="tel:+905323096001">0532 309 60 01</a> · <a href="mailto:fatih@jerseytravelagency.com">fatih@jerseytravelagency.com</a></p>
+</footer>
+</main>
+<script>
+var LINK=''; /* QNB LinkPOS: 1 TL, tek kullanımlık */
+var b=document.getElementById('kart');
+if(LINK&&b){b.href=LINK;b.textContent='1 TL · Kartla güvenli öde';b.classList.remove('off');}
+var t0=Date.now(),tf=document.getElementById('tf'),ts=document.getElementById('tsonuc');
+tf.addEventListener('submit',function(e){
+  e.preventDefault();
+  var d={};new FormData(tf).forEach(function(v,k){d[k]=v});
+  if(!d.mesaj.trim()||!d.ad.trim()||!d.iletisim.trim()){ts.textContent='Lütfen mesaj, ad ve iletişim bilgisini doldurun.';return;}
+  d.siparis='Kart deneme 1 TL (kart-deneme-0bc744)';d.sure=Date.now()-t0;
+  var btn=tf.querySelector('button[type=submit]');btn.disabled=true;ts.textContent='Gönderiliyor…';
+  fetch('/api/siparis-not',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok&&j.ok}})})
+    .then(function(x){if(x.ok){tf.reset();ts.textContent='Talebiniz bize ulaştı, en kısa sürede dönüyoruz.';}else{ts.textContent='Gönderilemedi. Lütfen 0532 309 60 01 ya da e-postayla yazın.';}btn.disabled=false;})
+    .catch(function(){ts.textContent='Gönderilemedi. Lütfen 0532 309 60 01 ya da e-postayla yazın.';btn.disabled=false;});
+});
+document.querySelectorAll('button[data-c]').forEach(function(x){x.addEventListener('click',function(){
+  var v=x.getAttribute('data-c');
+  (navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){x.textContent='Kopyalandı';setTimeout(function(){x.textContent='Kopyala'},1500)}).catch(function(){prompt('Kopyalayın:',v)});
+});});
+(function(){var k=(location.search.match(/odeme=(\w+)/)||[])[1];if(!k)return;
+var m={ok:'<b>Ödemeniz alındı, teşekkür ederiz.</b> Otel rezervasyonunu yapıp onayı e-postayla göndereceğiz.',
+red:'<b>Ödeme tamamlanamadı.</b> Kartınızdan tutar çekilmedi. Bilgileri kontrol edip yeniden deneyebilir ya da EFT ile ödeyebilirsiniz.',
+kart:'<b>Kart bilgileri eksik ya da hatalı.</b> Lütfen kontrol edip yeniden deneyin.',
+banka:'<b>Bankaya şu an ulaşılamadı.</b> Kartınızdan tutar çekilmedi; biraz sonra yeniden deneyin ya da EFT ile ödeyin.',
+kapali:'<b>Kartla ödeme bu sipariş için şu an açık değil.</b> EFT ile ödeyebilir ya da bize yazabilirsiniz.'};
+var d=document.getElementById('odurum');if(d&&m[k]){d.innerHTML=m[k];d.style.display='block';if(k==='ok'){d.style.borderColor='#15803d';var kf=document.getElementById('kf');if(kf)kf.style.display='none';}}})();
+</script>
+</body>
+</html>
