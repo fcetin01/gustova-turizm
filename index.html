@@ -201,9 +201,23 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 .sss summary::after{content:"+";color:var(--gold-text);font-size:1.3rem;line-height:1}
 .sss details[open] summary::after{content:"–"}
 .sss details p{margin:10px 0 0;color:#4A5568}
+.jt-bar{display:none;background:var(--navy);color:#fff;font-size:.95rem;line-height:1.5}
+.jt-bar.on{display:block}
+.jt-bar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.jt-bar p{flex:1}
+.jt-bar b{color:var(--gold-soft)}
+.jt-bar button{background:none;border:0;color:#fff;font-size:1.4rem;line-height:1;cursor:pointer;padding:4px 8px;opacity:.8}
+.jt-bar button:hover{opacity:1}
 </style>
 </head>
 <body>
+
+<div class="jt-bar" id="jtbar" role="note">
+  <div class="wrap">
+    <p><b data-tr="Jersey Travel Agency, GUSTOVA Turizm'in seyahat acentesidir." data-en="Jersey Travel Agency is the travel agency of GUSTOVA Turizm.">Jersey Travel Agency, GUSTOVA Turizm'in seyahat acentesidir.</b> <span data-tr="TÜRSAB A Grubu, Belge No 18492. Size bu adresten hizmet vermeye devam ediyoruz." data-en="TÜRSAB Class A, Licence No 18492. We continue to serve you here.">TÜRSAB A Grubu, Belge No 18492. Size bu adresten hizmet vermeye devam ediyoruz.</span></p>
+    <button type="button" id="jtx" aria-label="Kapat">&times;</button>
+  </div>
+</div>
 
 <header>
   <div class="wrap hbar">
@@ -547,6 +561,18 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
   var saved = null;
   try{ saved = localStorage.getItem("gst_lang"); }catch(e){}
   setLang(saved === "en" ? "en" : "tr");
+
+  (function(){
+    var bar = document.getElementById("jtbar"), u = new URL(location.href), k = "gst_jt";
+    if(u.searchParams.get("kaynak") === "jersey"){
+      try{ sessionStorage.setItem(k, "1"); }catch(e){}
+      u.searchParams.delete("kaynak");
+      history.replaceState(null, "", u.pathname + u.search + u.hash);
+    }
+    var on = false; try{ on = sessionStorage.getItem(k) === "1"; }catch(e){}
+    if(on) bar.classList.add("on");
+    document.getElementById("jtx").onclick = function(){ bar.classList.remove("on"); try{ sessionStorage.setItem(k, "0"); }catch(e){} };
+  })();
 
   var mt = document.getElementById("mt"), mn = document.getElementById("mnav");
   mt.onclick = function(){ var o = mn.classList.toggle("open"); mt.setAttribute("aria-expanded", o ? "true" : "false"); };
