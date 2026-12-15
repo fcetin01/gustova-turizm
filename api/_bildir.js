@@ -9,7 +9,7 @@ async function telegram(metin) {
   }).catch((e) => console.error("Telegram", e && e.message))));
 }
 
-async function eposta(konu, metin) {
+async function eposta(konu, metin, html) {
   const key = process.env.RESEND_API_KEY;
   if (!key) return;
   const to = (process.env.FORM_TO || "info@gustovaturizm.com").split(",").map((s) => s.trim()).filter(Boolean);
@@ -17,10 +17,10 @@ async function eposta(konu, metin) {
   try {
     const r = await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to, subject: konu.slice(0, 200), text: metin }),
+      body: JSON.stringify({ from, to, subject: konu.slice(0, 200), text: metin, ...(html ? { html } : {}) }),
     });
     if (!r.ok) console.error("Resend", r.status);
   } catch (e) { console.error("Resend", e && e.message); }
 }
 
-module.exports = async function bildir(konu, metin) { await Promise.all([eposta(konu, metin), telegram(konu + "\n\n" + metin)]); };
+module.exports = async function bildir(konu, metin, html) { await Promise.all([eposta(konu, metin, html), telegram(konu + "\n\n" + metin)]); };

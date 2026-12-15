@@ -33,9 +33,22 @@ async function handler(req, res, deps = {}) {
     "Banka kodu: " + (v.kod || "-") + (v.mesaj ? " · " + v.mesaj : ""),
     v.imzaOk ? "" : "UYARI: banka imzası doğrulanamadı — POS panelinden kontrol edin.",
     tutarOk ? "" : "UYARI: dönen tutar siparişle uyuşmuyor — POS panelinden kontrol edin.",
-  ].filter(Boolean).join("\n")
-    + (ok && s && s.ic ? "\n\n════ İÇ BİLGİ — ALIM FÖYÜ (müşteriye iletmeyin) ════\n" + icBilgi(env, s.ic) : "");
-  await bil((ok ? "💳 Kart ödemesi ALINDI — " : "⚠️ Kart ödemesi olmadı — ") + (s ? s.aciklama : v.orderId), satirlar);
+  ].filter(Boolean).join("\n");
+  // İç föy: şifreli JSON {metin, html} (eski kayıtlarda düz metin). Yalnız başarılı ödemede eklenir.
+  let metin = satirlar, html;
+  if (ok && s && s.ic) {
+    const coz = icBilgi(env, s.ic);
+    let f = null; try { f = JSON.parse(coz); } catch (e) {}
+    metin += "\n\n════ İÇ BİLGİ — ALIM FÖYÜ (müşteriye iletmeyin) ════\n" + (f ? f.metin : coz);
+    if (f && f.html) {
+      const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      const odeme = '<div style="background:#dcfce7;border:1px solid #86efac;border-radius:8px;padding:12px 16px;margin:0 0 18px;font-size:14px;color:#14532d">'
+        + '<b style="font-size:15px">💳 Kart ödemesi alındı: ' + esc(tl(s.tutar_tl)) + ' TL</b><br>'
+        + esc("Banka sipariş no " + v.orderId + " · onay kodu " + (v.authCode || "-")) + '</div>';
+      html = f.html.replace("{{ODEME}}", odeme);
+    }
+  }
+  await bil((ok ? "💳 Kart ödemesi ALINDI — " : "⚠️ Kart ödemesi olmadı — ") + (s ? s.aciklama : v.orderId), metin, html);
 
   res.statusCode = 303;
   res.setHeader("Location", slug ? "/siparis/" + encodeURIComponent(slug) + "?odeme=" + (ok ? "ok" : "red") + "#odeme" : "/");

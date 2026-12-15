@@ -96,3 +96,17 @@ test("sonuç: başarılı ödemede şifreli iç föy çözülüp bildirime eklen
   await cagir(sonuc, bankaDonusu({ ProcReturnCode: "05", "3DStatus": "0" }), { env: { ...ENV, SIPARIS_IC_ANAHTAR: hex }, siparisler: liste, bildir: async (k, m) => { red = m; } });
   assert.doesNotMatch(red, /İÇ BİLGİ/);
 });
+
+test("sonuç: JSON föy → e-postaya HTML (ödeme kutusuyla), Telegram'a metin", async () => {
+  const crypto = require("crypto");
+  const hex = crypto.randomBytes(32).toString("hex"), iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv("aes-256-gcm", Buffer.from(hex, "hex"), iv);
+  const ct = Buffer.concat([c.update(JSON.stringify({ metin: "ALIŞ düz", html: "<div>{{ODEME}}<b>föy</b></div>" })), c.final()]);
+  const liste = { "ozgul-heimtextil-78610e": { ...LISTE["ozgul-heimtextil-78610e"], ic: Buffer.concat([iv, c.getAuthTag(), ct]).toString("base64") } };
+  let m = "", h = "";
+  await cagir(sonuc, bankaDonusu(), { env: { ...ENV, SIPARIS_IC_ANAHTAR: hex }, siparisler: liste, bildir: async (k, mm, hh) => { m = mm; h = hh; } });
+  assert.match(m, /ALIŞ düz/);
+  assert.match(h, /Kart ödemesi alındı: 83\.347,00 TL/);
+  assert.match(h, /<b>föy<\/b>/);
+  assert.doesNotMatch(h, /\{\{ODEME\}\}/);
+});
