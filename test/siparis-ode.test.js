@@ -79,3 +79,20 @@ test("dönüş: sahte imza, ret kodu, farklı tutar → red", async () => {
     assert.match(mesajlar[0], /olmadı/);
   }
 });
+
+test("sonuç: başarılı ödemede şifreli iç föy çözülüp bildirime eklenir, anahtarsız uyarı yazar", async () => {
+  const crypto = require("crypto");
+  const hex = crypto.randomBytes(32).toString("hex"), iv = crypto.randomBytes(12);
+  const c = crypto.createCipheriv("aes-256-gcm", Buffer.from(hex, "hex"), iv);
+  const ct = Buffer.concat([c.update("ALIŞ: 725.34 $"), c.final()]);
+  const blob = Buffer.concat([iv, c.getAuthTag(), ct]).toString("base64");
+  const liste = { "ozgul-heimtextil-78610e": { ...LISTE["ozgul-heimtextil-78610e"], ic: blob } };
+  for (const [env, bek] of [[{ ...ENV, SIPARIS_IC_ANAHTAR: hex }, /İÇ BİLGİ[\s\S]*ALIŞ: 725\.34 \$/], [ENV, /SIPARIS_IC_ANAHTAR eksik/]]) {
+    let giden = "";
+    await cagir(sonuc, bankaDonusu(), { env, siparisler: liste, bildir: async (k, m) => { giden = m; } });
+    assert.match(giden, bek);
+  }
+  let red = "";
+  await cagir(sonuc, bankaDonusu({ ProcReturnCode: "05", "3DStatus": "0" }), { env: { ...ENV, SIPARIS_IC_ANAHTAR: hex }, siparisler: liste, bildir: async (k, m) => { red = m; } });
+  assert.doesNotMatch(red, /İÇ BİLGİ/);
+});
