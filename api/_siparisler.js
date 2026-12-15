@@ -2,8 +2,8 @@
 // Tutar yalnız buradan okunur — sayfadan / tarayıcıdan gelen tutara güvenilmez.
 module.exports = {
   "ozgul-heimtextil-78610e": {
-    "tutar_tl": 83347,
+    "tutar_tl": 79100,
     "aciklama": "Özgül Ambalaj – Heimtextil",
-    "aktif": false
+    "aktif": true
   }
 };

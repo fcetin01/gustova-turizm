@@ -38,6 +38,17 @@ h2{font-size:21px;color:var(--lac);margin:0 0 12px;font-weight:800}
 .top .t b{font-size:30px;font-weight:800}
 .top .t span{font-size:15px;opacity:.9}
 .top .av{margin-top:8px;color:#c8f0d4;font-weight:700;font-size:15px}
+.guven{margin-top:14px;padding:12px 14px;border:1px solid #E3E8EF;border-radius:12px;background:#F7F9FC}
+.guven .g-ust{display:flex;align-items:center;gap:6px;font-size:13.5px;color:#1F7A4D;font-weight:600}
+.guven .g-ust b{color:#5C0F8B}
+.guven .g-logo{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.guven .lg{display:inline-flex;align-items:center;justify-content:center;height:26px;padding:0 9px;border:1px solid #DDE3EA;border-radius:6px;background:#fff;font:800 12px/1 Arial,Helvetica,sans-serif;letter-spacing:.02em;color:#1A2B4A}
+.guven .visa{color:#1A1F71;font-style:italic;font-size:13px}
+.guven .mc{gap:0;padding:0 8px}.guven .mc i{width:14px;height:14px;border-radius:50%;background:#EB001B;display:inline-block}.guven .mc i+i{background:#F79E1B;margin-left:-6px;opacity:.9}.guven .mc em{font:600 10.5px Arial,sans-serif;font-style:normal;margin-left:5px;color:#222}
+.guven .troy{color:#00A3AD;text-transform:lowercase;font-size:13px}
+.guven .amex{background:#2E77BB;color:#fff;border-color:#2E77BB;font-size:11px}
+.guven .s3d,.guven .ssl{font-weight:700;color:#1F7A4D;border-color:#BFE3CF;background:#F0FAF4;font-size:11.5px}
+.guven .g-alt{font-size:12.5px;color:var(--gri);margin:0}
 .not{font-size:14px;color:var(--gri);margin-top:10px}
 .btn{display:block;text-align:center;text-decoration:none;background:var(--alt);color:#fff;font-weight:700;font-size:17.5px;padding:15px 16px;border-radius:13px;margin-top:14px}
 .btn.off{background:#c9c3b3;pointer-events:none}
@@ -84,6 +95,7 @@ h2{font-size:12.5px;margin:0 0 4px}
 .top .t{margin-top:5px;padding-top:5px}.top .t b{font-size:17px}.top .t span{font-size:10.5px}
 .top .av{margin-top:3px;font-size:10.5px}
 .not{font-size:9.5px;margin-top:4px}
+.guven .g-alt,.guven .g-logo .ssl{display:none}.guven{padding:4px 8px;margin-top:6px}.guven .lg{height:18px;font-size:9px}
 .uyari{margin-top:5px;padding:4px 8px;font-size:9.5px}
 .row{padding:3px 0}.row span{flex:0 0 95px;font-size:9.5px}.row code{font-size:10.5px}
 .fatura{font-size:10.5px}.fatura ul{margin:2px 0;padding-left:16px}
@@ -96,8 +108,7 @@ footer{margin-top:8px;font-size:9.5px}
 </style>
 </head>
 <body>
-<div class="tursab-serit" style="background:#F3EBD3;color:#1F3858;border-bottom:1px solid #E2D3A6;text-align:center;font-size:13.5px;line-height:1.45;font-weight:600;padding:7px 14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8C7426" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:6px"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-tr="TÜRSAB A Grubu seyahat acentesi · Belge No 18492" data-en="TÜRSAB Class A licensed travel agency · Licence No 18492">TÜRSAB A Grubu seyahat acentesi · Belge No 18492</span> · <a href="https://www.tursab.org.tr/acenta-arama" target="_blank" rel="noopener" style="color:#1F3858;text-decoration:underline" data-tr="TÜRSAB'da doğrulayın" data-en="Verify at TÜRSAB">TÜRSAB'da doğrulayın</a></div>
-
+<div class="tursab-serit" style="background:#F3EBD3;color:#1F3858;border-bottom:1px solid #E2D3A6;text-align:center;font-size:13.5px;line-height:1.45;font-weight:600;padding:7px 14px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8C7426" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;vertical-align:-2px;margin-right:6px"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>TÜRSAB A Grubu seyahat acentesi · Belge No 18492 · <a href="https://www.tursab.org.tr/acenta-arama" target="_blank" rel="noopener" style="color:#1F3858;text-decoration:underline">TÜRSAB'da doğrulayın</a></div>
 <header class="hero">
   <img src="/img/gustova-logo.svg" alt="GUSTOVA Turizm">
   <div class="eyebrow">Heimtextil Frankfurt · 12–15 Ocak 2027</div>
@@ -113,18 +124,18 @@ footer{margin-top:8px;font-size:9.5px}
     <p>Frankfurt Sachsenhausen · fuara ~20 dk · Comfort çift kişilik / iki yataklı oda · kahvaltı dahil · iade edilmez</p>
 
     <div class="oda">
-      <b>1. oda · 2 kişi</b> <span class="alt">· 10 Ocak giriş – 16 Ocak çıkış (6 gece)</span>
+      <b>1. oda · Erdoğan Özgül, Hıdır Özgül</b> <span class="alt">· 10 Ocak giriş – 16 Ocak çıkış (6 gece)</span>
       <div class="kiyas">
-        <span class="r">Booking.com</span><span class="r"><s>871 €</s></span>
-        <span class="biz">Bizim fiyat</span><span class="biz">792 € · 44.572 TL</span>
+        <span class="r">Booking.com</span><span class="r"><s>879 €</s></span>
+        <span class="biz">Bizim fiyat</span><span class="biz">702 € · 39.550 TL</span>
       </div>
     </div>
 
     <div class="oda">
-      <b>2. oda · 2 kişi</b> <span class="alt">· 11 Ocak giriş – 16 Ocak çıkış (5 gece)</span>
+      <b>2. oda · Hasan Oruç, Kristijan Spasevski</b> <span class="alt">· 11 Ocak giriş – 16 Ocak çıkış (5 gece)</span>
       <div class="kiyas">
-        <span class="r">Booking.com</span><span class="r"><s>749 €</s></span>
-        <span class="biz">Bizim fiyat</span><span class="biz">689 € · 38.775 TL</span>
+        <span class="r">Booking.com</span><span class="r"><s>762 €</s></span>
+        <span class="biz">Bizim fiyat</span><span class="biz">702 € · 39.550 TL</span>
       </div>
     </div>
   </div>
@@ -132,12 +143,12 @@ footer{margin-top:8px;font-size:9.5px}
 
 <section>
   <div class="top">
-    <div class="l"><span>Booking.com toplamı</span><s>1.620 € · 91.170 TL</s></div>
-    <div class="t"><span>Ödenecek toplam</span><b>83.347 TL</b></div>
-    <div class="l"><span>Euro karşılığı</span><span>1.481 €</span></div>
-    <div class="av">Online fiyatlara göre avantajınız: 7.823 TL</div>
+    <div class="l"><span>Booking.com toplamı</span><s>1.641 € · 92.453 TL</s></div>
+    <div class="t"><span>Ödenecek toplam</span><b>79.100 TL</b></div>
+    <div class="l"><span>Euro karşılığı</span><span>1.404 €</span></div>
+    <div class="av">Online fiyatlara göre avantajınız: 13.353 TL</div>
   </div>
-  <p class="not">TL tutar, TCMB 03.12.2026 Euro döviz satış kuru (56,2777) ile hesaplandı. Online fiyatlar 03.12.2026'da aynı otel, aynı tarih ve aynı oda tipi ve 2 kişi için bakıldı; vergiler dahildir. Otelin kendi aldığı şehir vergisi (varsa) hariçtir.</p>
+  <p class="not">TL tutar, TCMB 15.12.2026 Euro döviz satış kuru (56,3396) ile hesaplandı. Online fiyatlar 15.12.2026'da aynı otel, aynı tarih ve aynı oda tipi ve 2 kişi için bakıldı; vergiler dahildir. Otelin kendi aldığı şehir vergisi (varsa) hariçtir.</p>
   <div class="uyari"><b>Önemli:</b> Otel rezervasyonu ödeme alındıktan sonra yapılır. Verilen fiyatlar anlıktır; ödeme gelene kadar otel fiyatı değişirse sizi bilgilendirip güncel fiyatı iletiriz.</div>
 </section>
 
@@ -146,19 +157,45 @@ footer{margin-top:8px;font-size:9.5px}
   <div id="odurum" class="uyari" style="display:none"></div>
   <div class="card">
     <h3 style="margin:0 0 6px;color:var(--lac);font-size:18px">Kredi kartı ile</h3>
-    <ol class="steps">
-      <li>Aşağıdaki düğmeye dokunun; QNB'nin güvenli ödeme sayfası açılır.</li>
-      <li>Açıklama alanına "Özgül Ambalaj – Heimtextil" yazın, kart bilgilerini girip bankanızın SMS şifresiyle onaylayın.</li>
-    </ol>
-    <a class="btn off" id="kart" href="#" target="_blank" rel="noopener">Ödeme bağlantısı hazırlanıyor</a>
-    <p class="not baski">Kart ödeme bağlantısı: https://qnb.mn/x/TE7XXzpPP</p>
+    <form id="kf" method="post" action="/api/siparis-ode" autocomplete="on">
+      <input type="hidden" name="slug" value="ozgul-heimtextil-78610e">
+      <label>Kart üzerindeki ad soyad *<input name="ad" required maxlength="50" autocomplete="cc-name"></label>
+      <label>Kart numarası *<input name="pan" required inputmode="numeric" maxlength="23" autocomplete="cc-number" placeholder="0000 0000 0000 0000"></label>
+      <div class="iki">
+        <label>Son kullanma (AA/YY) *<input name="skt" required inputmode="numeric" maxlength="5" autocomplete="cc-exp" placeholder="AA/YY"></label>
+        <label>CVV *<input name="cvv" required inputmode="numeric" maxlength="4" autocomplete="cc-csc" placeholder="000"></label>
+      </div>
+      <input type="hidden" name="onay" value="1">
+      <input name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+      <button class="btn" type="submit" style="width:100%;border:0;cursor:pointer;font-family:inherit">79.100 TL · Kartla güvenli öde</button>
+      <p class="not" style="margin:8px 0 0;text-align:center">Otel rezervasyonu ödeme alındıktan sonra yapılır.</p>
+    </form>
+    <div class="guven" aria-label="Güvenli ödeme">
+      <div class="g-ust"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Güvenli ödeme · <b>QNB</b> sanal POS altyapısı</div>
+      <div class="g-logo">
+        <span class="lg visa">VISA</span>
+        <span class="lg mc"><i></i><i></i><em>mastercard</em></span>
+        <span class="lg troy">troy</span>
+        <span class="lg amex">AMEX</span>
+        <span class="lg s3d">3D Secure</span>
+        <span class="lg ssl">256-bit SSL</span>
+      </div>
+      <p class="g-alt">Kart bilgileriniz şifreli bağlantıyla doğrudan bankaya iletilir; bizde saklanmaz. Ödemeyi bankanızın SMS şifresiyle onaylarsınız; tek çekim, TL.</p>
+    </div>
+    <p class="not baski">Kartla ödeme: sipariş sayfasındaki güvenli ödeme formundan (gustovaturizm.com/siparis/ozgul-heimtextil-78610e).</p>
+    <p class="not" style="margin-bottom:0">Kart ekstrenizde işyeri adı <b>OTELGUSTO</b> olarak görünür.</p>
   </div>
+<script>
+(function(){var f=document.getElementById('kf');var sk=f.skt;
+sk.addEventListener('input',function(){var d=sk.value.replace(/\D/g,'').slice(0,4);sk.value=d.length>2?d.slice(0,2)+'/'+d.slice(2):d;});
+f.addEventListener('submit',function(){var b=f.querySelector('button[type=submit]');setTimeout(function(){b.disabled=true;b.textContent='Bankaya yönlendiriliyor…';},0);});})();
+</script>
 
   <div class="card" style="margin-top:14px">
     <h3 style="margin:0 0 6px;color:var(--lac);font-size:18px">EFT / havale ile</h3>
     <div class="row"><span>Hesap adı</span><code>Gustova Turizm Tic. Ltd. Şti.</code><button type="button" data-c="Gustova Turizm Tic. Ltd. Şti.">Kopyala</button></div>
     <div class="row"><span>QNB · TL hesabı</span><code>TR73 0011 1000 0000 0163 9866 18</code><button type="button" data-c="TR730011100000000163986618">Kopyala</button></div>
-    <div class="row"><span>Tutar</span><code>83.347 TL</code><button type="button" data-c="83347">Kopyala</button></div>
+    <div class="row"><span>Tutar</span><code>79.100 TL</code><button type="button" data-c="79100">Kopyala</button></div>
     <div class="row"><span>Açıklama</span><code>Özgül Ambalaj – Heimtextil</code><button type="button" data-c="Özgül Ambalaj – Heimtextil">Kopyala</button></div>
     <p class="not">Dekontu fatih@jerseytravelagency.com adresine ya da WhatsApp'tan (0850 302 49 13) iletebilirsiniz.</p>
   </div>
@@ -178,8 +215,8 @@ footer{margin-top:8px;font-size:9.5px}
       <label>Fatura adresi *<textarea name="adres" rows="3" maxlength="400" required placeholder="">Safa Mah. Yenidoğan, Atatürk Cd. No:389/A, 34791 Sancaktepe / İstanbul</textarea></label>
       <label>Fatura gönderilecek e-posta<input name="efatura" maxlength="200" value="" placeholder="muhasebe@..."></label>
       <label>Misafir adları<textarea name="misafir" rows="3" maxlength="400" placeholder="Pasaporttaki gibi ad soyad, oda oda. Örn.
-1. oda · 2 kişi · 10 Ocak giriş – 16 Ocak çıkış (6 gece): ...
-2. oda · 2 kişi · 11 Ocak giriş – 16 Ocak çıkış (5 gece): ..."></textarea></label>
+1. oda · Erdoğan Özgül, Hıdır Özgül · 10 Ocak giriş – 16 Ocak çıkış (6 gece): ...
+2. oda · Hasan Oruç, Kristijan Spasevski · 11 Ocak giriş – 16 Ocak çıkış (5 gece): ..."></textarea></label>
       <div class="iki">
         <label>Adınız *<input name="ad" required maxlength="100" autocomplete="name"></label>
         <label>Telefon veya e-posta *<input name="iletisim" required maxlength="120" autocomplete="email"></label>
@@ -251,9 +288,9 @@ f.addEventListener('submit',function(ev){
 </footer>
 </main>
 <script>
-var LINK='https://qnb.mn/x/TE7XXzpPP'; /* QNB LinkPOS: 83.347 TL, tek kullanımlık */
+var LINK=''; /* QNB LinkPOS: 79.100 TL, tek kullanımlık */
 var b=document.getElementById('kart');
-if(LINK&&b){b.href=LINK;b.textContent='83.347 TL · Kartla güvenli öde';b.classList.remove('off');}
+if(LINK&&b){b.href=LINK;b.textContent='79.100 TL · Kartla güvenli öde';b.classList.remove('off');}
 var t0=Date.now(),tf=document.getElementById('tf'),ts=document.getElementById('tsonuc');
 tf.addEventListener('submit',function(e){
   e.preventDefault();
