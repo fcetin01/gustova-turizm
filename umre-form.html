@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Özel Umre Teklif Formu | GUSTOVA Turizm</title>
+<meta name="description" content="Birkaç dokunuşla özel umre programınızı seçin; teklifiniz birkaç saat içinde WhatsApp'ınızda. TÜRSAB A Grubu 18492.">
+<meta name="theme-color" content="#1F3858">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.gustovaturizm.com/umre-form">
+<link rel="icon" type="image/svg+xml" href="/img/gustova-simge.svg">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script>
+/* Google Ads dönüşüm ölçümü — yalnız çerez onayı verilirse yüklenir (KVKK). ozel-umre ile aynı anahtar. */
+(function(){
+  var ANAHTAR = "gustova_cerez", ID = "AW-16980571317";
+  function yukle(){
+    if (window.__gtagYuklendi) return; window.__gtagYuklendi = true;
+    var s = document.createElement("script"); s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID; document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ dataLayer.push(arguments); };
+    gtag("js", new Date()); gtag("config", ID);
+  }
+  var tercih = null; try { tercih = localStorage.getItem(ANAHTAR); } catch(e){}
+  window.gustovaCerez = { yukle: yukle, tercih: tercih, anahtar: ANAHTAR };
+  if (tercih === "evet") yukle();
+})();
+</script>
+<style>
+:root{
+  --navy:#1F3858;--navy-2:#162B45;--gold:#B5993E;--gold-soft:#E9DDB4;
+  --paper:#F7F5EF;--line:#DCD6C6;--text:#1A2333;--muted:#5A6476;--err:#B42318;
+  --sans:"Plus Jakarta Sans","Segoe UI",Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;width:100%;max-width:100%;overflow-x:hidden}
+body{background:var(--paper);color:var(--text);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.sayfa{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:clip;touch-action:pan-y}
+
+/* Üst bar */
+.ust{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 12px}
+.ust-ic{max-width:560px;margin:0 auto}
+.ust-sat{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ust img{height:26px;width:auto;display:block}
+.adim-yazi{font-size:.85rem;font-weight:700;color:var(--gold-soft);white-space:nowrap}
+.bar{margin-top:12px;height:6px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i{display:block;height:100%;width:20%;background:var(--gold);border-radius:6px;transition:width .3s ease}
+
+/* İçerik */
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:22px 16px 140px}
+.adim{display:none;animation:gir .25s ease}
+.adim.acik{display:block}
+@keyframes gir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1{font-size:1.55rem;line-height:1.2;margin:0 0 4px;color:var(--navy);letter-spacing:-.02em;font-weight:800}
+.alt{margin:0 0 20px;color:var(--muted);font-size:.98rem}
+/* Her soru kendi kartında: gruplar birbirine karışmaz */
+.soru{margin:0 0 16px;background:#fff;border:1px solid #E7E2D4;border-radius:18px;padding:18px 16px 18px;box-shadow:0 1px 2px rgba(22,43,69,.04)}
+.soru>.lb{display:block;font-weight:800;font-size:1.08rem;color:var(--navy);margin:0 0 14px}
+.soru>.lb small{font-weight:600;color:var(--muted);font-size:.85rem}
+.not{display:block;margin-top:12px;font-size:.88rem;line-height:1.45;color:var(--muted)}
+
+/* Seçim kutuları: ızgara → asla taşmaz; aralıklar geniş */
+.sec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sec.s3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sec.s4{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sec.s1{grid-template-columns:minmax(0,1fr);gap:10px}
+.sec label{position:relative;display:block;min-width:0}
+.sec input{position:absolute;opacity:0;pointer-events:none}
+.sec span{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:54px;padding:8px 10px;border:1.5px solid #DDD7C8;border-radius:14px;background:var(--paper);font-weight:700;font-size:1rem;line-height:1.2;color:var(--navy);cursor:pointer;transition:background .15s,border-color .15s,color .15s,box-shadow .15s;overflow-wrap:anywhere}
+.sec.s1 span{display:block;text-align:left;padding:13px 48px 13px 16px}
+.sec input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 14px -8px rgba(22,43,69,.6)}
+.sec.s1 input:checked+span::after{content:"✓";position:absolute;right:16px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.sec input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.sec span em{display:block;font-style:normal;font-weight:600;font-size:.82rem;opacity:.75;margin-top:3px}
+.sec.s1 span b{display:block}
+.sec.s1 span .ic{display:block}
+
+
+/* Takvim */
+.ozel-git{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ozel-git button{border:1px solid #E4D7B0;background:#F7F1E1;color:#6E5A1C;font:inherit;font-size:.84rem;font-weight:700;border-radius:999px;padding:7px 12px;cursor:pointer;line-height:1.2}
+.ozel-git button:active{background:var(--gold-soft)}
+.takvim{border:1px solid #E7E2D4;border-radius:16px;padding:12px 8px 10px;background:var(--paper)}
+.tk-ust{display:flex;align-items:center;justify-content:space-between;margin:0 4px 8px}
+.tk-ust b{font-size:1.08rem;color:var(--navy)}
+.tk-ust button{width:44px;height:44px;border-radius:12px;border:1px solid #DDD7C8;background:#fff;font:inherit;font-size:1.5rem;line-height:1;color:var(--navy);cursor:pointer}
+.tk-ust button:disabled{opacity:.3;cursor:default}
+.tk-gunler,.tk-izgara{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.tk-gunler span{text-align:center;font-size:.74rem;font-weight:800;color:var(--muted);padding:2px 0 6px}
+.tk-izgara{row-gap:4px}
+.tk-g{position:relative;height:44px;min-width:0;display:flex;align-items:center;justify-content:center;border:0;background:none;font:inherit;font-weight:700;font-size:.95rem;color:var(--navy);cursor:pointer;padding:0;border-radius:0}
+.tk-g:disabled{color:#C8C4BA;cursor:default}
+.tk-g.ram{background:#EFE7CF}
+.tk-g.ozel{color:#7A5F12}
+.tk-g.ozel::before{content:"";position:absolute;inset:5px;border:2px solid var(--gold);border-radius:50%}
+.tk-g.ara{background:#D8E0EC;color:var(--navy)}
+.tk-g.bas,.tk-g.son{background:var(--navy);color:#fff}
+.tk-g.bas{border-radius:12px 0 0 12px}.tk-g.son{border-radius:0 12px 12px 0}.tk-g.bas.son{border-radius:12px}
+.tk-g.ozel.bas::before,.tk-g.ozel.son::before{border-color:var(--gold-soft)}
+.tk-g.vurgu::after{content:"";position:absolute;inset:2px;border-radius:50%;box-shadow:0 0 0 3px var(--gold);animation:nabiz 1s ease 3}
+@keyframes nabiz{50%{opacity:.2}}
+.tk-ozel{margin:10px 6px 0;font-size:.86rem;line-height:1.5;color:var(--text)}
+.tk-ozel div{display:flex;gap:8px;align-items:baseline}
+.tk-ozel i{flex:0 0 10px;width:10px;height:10px;border-radius:50%;border:2px solid var(--gold);display:inline-block;transform:translateY(1px)}
+.tk-ozel i.r{border:0;border-radius:3px;background:#EFE7CF}
+.tk-sonuc-ok{color:#1E6B3A;font-weight:800}
+
+/* Dönem kartları */
+.donem span{min-height:64px}
+.donem small.tarih{display:inline-block;font-weight:800;font-size:.85rem;color:#7A6420;background:#F3ECD8;border-radius:8px;padding:4px 10px;margin-top:8px}
+.donem input:checked+span small.tarih{color:var(--navy);background:var(--gold-soft)}
+.oneri-yazi{margin:-6px 0 14px;font-size:.93rem;line-height:1.45;color:var(--muted)}
+.hatir{background:#F3ECD8;border:1px solid #E4D7B0;border-radius:14px;padding:12px 14px;margin:0;font-size:.95rem;line-height:1.45;color:var(--navy)}
+.donem-grup{font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:6px 2px 2px}
+.donem-grup:first-child{margin-top:0}
+
+/* Metin alanları */
+.alan{display:block;width:100%;min-width:0;max-width:100%;font:inherit;font-size:1.05rem;color:var(--text);background:#FBFAF6;border:1.5px solid #DDD7C8;border-radius:14px;min-height:54px;padding:12px 14px;margin:0;-webkit-appearance:none;appearance:none}
+.alan:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(31,56,88,.15)}
+textarea.alan{min-height:110px;resize:vertical}
+input[type=date].alan{line-height:28px;text-align:left}
+input[type=date].alan::-webkit-date-and-time-value{text-align:left}
+select.alan{background-image:linear-gradient(45deg,transparent 50%,var(--navy) 50%),linear-gradient(135deg,var(--navy) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 14px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
+.ek-alan{margin-top:10px}
+[hidden]{display:none!important}
+
+/* Sayaç */
+.sayac{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:10px;max-width:280px}
+.sayac button{height:56px;border-radius:14px;border:1.5px solid #DDD7C8;background:var(--paper);color:var(--navy);font:inherit;font-size:1.6rem;font-weight:700;cursor:pointer}
+.sayac button:disabled{opacity:.35}
+.sayac input{text-align:center;font-weight:800;font-size:1.3rem;padding:0}
+.yaslar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.yaslar label{font-size:.88rem;font-weight:700;color:var(--muted);min-width:0}
+.yaslar select{margin-top:4px}
+
+/* İzin */
+.izin{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #E7E2D4;border-radius:14px;padding:14px;font-size:.95rem;cursor:pointer}
+.izin input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0;accent-color:var(--navy)}
+.izin a{color:var(--navy)}
+
+/* Özet */
+.ozet{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 22px;font-size:.92rem;color:var(--muted)}
+.ozet b{color:var(--navy)}
+.ozet div{padding:2px 0}
+
+.soru.eksik{border-color:var(--err);box-shadow:0 0 0 3px rgba(180,35,24,.12);animation:salla .35s ease}
+@keyframes salla{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.hata{display:none;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#FEF3F2;color:var(--err);font-weight:700;font-size:.95rem}
+.hata.goster{display:block}
+
+/* Alt düğmeler */
+.alt-bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(247,245,239,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.alt-ic{max-width:560px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;text-decoration:none;border:2px solid var(--navy);padding:0 18px}
+.btn-ana{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn-ana:disabled{opacity:.6}
+.btn-geri{background:#fff;color:var(--navy);padding:0 16px}
+.btn-geri[hidden]{display:none!important}
+.alt-ic.tek{grid-template-columns:minmax(0,1fr)}
+.wa-link{display:block;text-align:center;margin-top:10px;font-size:.9rem;font-weight:700;color:var(--navy)}
+
+/* Bitti */
+.bitti{text-align:center;padding-top:20px}
+.bitti .tik{width:72px;height:72px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:2.2rem}
+.bitti p{color:var(--muted)}
+.bitti .btn{margin-top:18px}
+.guven{margin-top:26px;font-size:.82rem;color:var(--muted);text-align:center}
+
+/* Çerez */
+.cerez{position:fixed;left:10px;right:10px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:30;max-width:540px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -18px rgba(22,43,69,.45);padding:12px 14px;font-size:.88rem;line-height:1.4}
+.cerez p{margin:0 0 8px}
+.cerez .dg{display:flex;gap:8px}
+.cerez button{font:inherit;font-weight:800;border-radius:10px;min-height:40px;padding:0 14px;cursor:pointer;border:2px solid var(--navy)}
+.cerez .evet{background:var(--navy);color:#fff}.cerez .hayir{background:#fff;color:var(--navy)}
+
+@media (max-width:360px){
+  .sec.s4{grid-template-columns:repeat(3,minmax(0,1fr))}
+  h1{font-size:1.4rem}
+}
+</style>
+</head>
+<body>
+<div class="sayfa">
+<header class="ust">
+  <div class="ust-ic">
+    <div class="ust-sat">
+      <a href="/ozel-umre" aria-label="GUSTOVA Turizm"><img src="img/gustova-logo-beyaz.svg" alt="GUSTOVA Turizm"></a>
+      <span class="adim-yazi" id="adimYazi">Adım 1 / 5</span>
+    </div>
+    <div class="bar" aria-hidden="true"><i id="barIc"></i></div>
+  </div>
+</header>
+
+<main>
+<form id="uf" novalidate>
+  <input type="text" name="web" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+  <!-- 1. Program -->
+  <section class="adim acik" data-adim="1">
+    <h1>Umre programınız</h1>
+    <p class="alt" id="programAlt">Her program Medine + Mekke. Teklif birkaç saat içinde WhatsApp'ınızda.</p>
+        <div class="soru">
+      <span class="lb">Kaç günlük?</span>
+      <div class="sec s3">
+        <label><input type="radio" name="gun" value="3 gün (Medine + Mekke)"><span>3 gün</span></label>
+        <label><input type="radio" name="gun" value="4 gün (Medine + Mekke)" checked><span>4 gün</span></label>
+        <label><input type="radio" name="gun" value="5 gün (Medine + Mekke)"><span>5 gün</span></label>
+        <label><input type="radio" name="gun" value="6 gün (Medine + Mekke)"><span>6 gün</span></label>
+        <label><input type="radio" name="gun" value="7 gün (Medine + Mekke)"><span>7 gün</span></label>
+        <label><input type="radio" name="gun" value="8 gün (Medine + Mekke)"><span>8 gün</span></label>
+        <label><input type="radio" name="gun" value="10 gün (Medine + Mekke)"><span>10 gün</span></label>
+        <label><input type="radio" name="gun" value="12 gün (Medine + Mekke)"><span>12 gün</span></label>
+        <label><input type="radio" name="gun" value="15 gün (Medine + Mekke)"><span>15 gün</span></label>
+        <label><input type="radio" name="gun" value="diger"><span>Başka</span></label>
+      </div>
+      <input id="gunSay" class="alan ek-alan" type="number" inputmode="numeric" min="3" max="60" placeholder="Kaç gün? Örn. 20" aria-label="Gün sayısı" hidden>
+    </div>
+    <div class="soru takvim-soru">
+      <label class="lb" for="tarih">Gidiş günü</label>
+      <p class="oneri-yazi">Takvimde kandil, Ramazan ve yılbaşı gibi özel günler işaretli. Gidiş gününe dokunun; seçtiğiniz gün sayısı kadar programınız takvimde boyanır, içine denk gelen özel günü hemen görürsünüz.</p>
+      <div class="ozel-git" id="ozelGit" hidden></div>
+      <div class="takvim" id="takvim" hidden>
+        <div class="tk-ust"><button type="button" id="tkGeri" aria-label="Önceki ay">‹</button><b id="tkAy"></b><button type="button" id="tkIleri" aria-label="Sonraki ay">›</button></div>
+        <div class="tk-gunler"><span>Pzt</span><span>Sal</span><span>Çar</span><span>Per</span><span>Cum</span><span>Cmt</span><span>Paz</span></div>
+        <div class="tk-izgara" id="tkIzgara"></div>
+        <div class="tk-ozel" id="tkOzel"></div>
+      </div>
+      <input id="tarih" class="alan" type="date" required>
+      <div class="hatir" id="tkSonuc" hidden></div>
+      <span class="not">Özel gün tarihleri Diyanet takvimine göredir.</span>
+    </div>
+    <div class="soru">
+      <span class="lb">Tarih esnek mi?</span>
+      <div class="sec s3">
+        <label><input type="radio" name="esnek" value="Hayır, bu tarih" checked><span>Bu tarih</span></label>
+        <label><input type="radio" name="esnek" value="± 1–2 gün oynayabilir"><span>± 1–2 gün</span></label>
+        <label><input type="radio" name="esnek" value="± 1 hafta oynayabilir"><span>± 1 hafta</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Kişiler -->
+  <section class="adim" data-adim="2">
+    <h1>Kimler gidiyor?</h1>
+    <p class="alt">Oda sayısını kişi sayısına göre öneriyoruz, değiştirebilirsiniz.</p>
+    <div class="soru">
+      <span class="lb">Kaç kişi? <small>(çocuklar dahil)</small></span>
+      <div class="sayac"><button type="button" class="ad-btn" data-hedef="kisiSay" data-adim="-1" aria-label="Azalt">−</button><input id="kisiSay" class="alan" type="number" inputmode="numeric" min="1" max="50" value="2" aria-label="Kişi sayısı"><button type="button" class="ad-btn" data-hedef="kisiSay" data-adim="1" aria-label="Artır">+</button></div>
+      <span class="not">50 kişiden kalabalık gruplar için notta yazın.</span>
+    </div>
+    <div class="soru">
+      <span class="lb">Çocuk var mı?</span>
+      <div class="sec">
+        <label><input type="radio" name="cocukvar" value="Hayır" checked><span>Hayır</span></label>
+        <label><input type="radio" name="cocukvar" value="Evet"><span>Evet</span></label>
+      </div>
+    </div>
+    <div class="soru" id="cocukAlan" hidden>
+      <span class="lb">Kaç çocuk?</span>
+      <div class="sayac"><button type="button" class="ad-btn" data-hedef="cocukSay" data-adim="-1" aria-label="Azalt">−</button><input id="cocukSay" class="alan" type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="Çocuk sayısı"><button type="button" class="ad-btn" data-hedef="cocukSay" data-adim="1" aria-label="Artır">+</button></div>
+      <div class="yaslar" id="yaslar"></div>
+      <span class="not">2 yaşından küçükler için "0–1" seçin.</span>
+    </div>
+    <div class="soru">
+      <span class="lb">Kaç oda?</span>
+      <div class="sayac"><button type="button" class="ad-btn" data-hedef="odaSay" data-adim="-1" aria-label="Azalt">−</button><input id="odaSay" class="alan" type="number" inputmode="numeric" min="1" max="25" value="1" aria-label="Oda sayısı"><button type="button" class="ad-btn" data-hedef="odaSay" data-adim="1" aria-label="Artır">+</button></div>
+      <span class="not">Örn. 4 kişi: tek oda (4 kişilik) ya da 2 oda (2+2).</span>
+    </div>
+  </section>
+
+  <!-- 3. Uçuş -->
+  <section class="adim" data-adim="3">
+    <h1>Uçuş ve tren</h1>
+    <p class="alt">Bilet fiyatları sık değiştiği için teklifte güncel fiyatı yazarız.</p>
+    <div class="soru">
+      <span class="lb">Nereden uçacaksınız?</span>
+      <div class="sec">
+        <label><input type="radio" name="kalkis" value="İstanbul" checked><span>İstanbul</span></label>
+        <label><input type="radio" name="kalkis" value="Ankara"><span>Ankara</span></label>
+        <label><input type="radio" name="kalkis" value="İzmir"><span>İzmir</span></label>
+        <label><input type="radio" name="kalkis" value="diger"><span>Diğer şehir</span></label>
+      </div>
+      <input id="kalkisSehir" class="alan ek-alan" type="text" maxlength="60" autocomplete="address-level2" placeholder="Şehir yazın, örn. Antalya" aria-label="Kalkış şehri" hidden>
+    </div>
+    <div class="soru">
+      <span class="lb">Havayolu</span>
+      <div class="sec">
+        <label><input type="radio" name="hy" value="Türk Hava Yolları"><span>THY</span></label>
+        <label><input type="radio" name="hy" value="Saudia"><span>Saudia</span></label>
+        <label><input type="radio" name="hy" value="Pegasus / AJet"><span>Pegasus / AJet</span></label>
+        <label><input type="radio" name="hy" value="Fark etmez, en uygun saat" checked><span>Fark etmez</span></label>
+      </div>
+    </div>
+    <div class="soru">
+      <span class="lb">Uçak</span>
+      <div class="sec">
+        <label><input type="radio" name="ucs" value="Ekonomi" checked><span>Ekonomi</span></label>
+        <label><input type="radio" name="ucs" value="Business"><span>Business</span></label>
+      </div>
+    </div>
+    <div class="soru" id="bagajAlan">
+      <span class="lb">Bagaj</span>
+      <div class="sec" id="bagajSec">
+        <label><input type="radio" name="bag" value="23 kg bagaj dahil" checked><span>23 kg dahil</span></label>
+        <label><input type="radio" name="bag" value="Yalnız kabin bagajı"><span>Yalnız kabin</span></label>
+      </div>
+      <span class="not" id="bagajNot"></span>
+    </div>
+    <div class="soru">
+      <span class="lb">Medine → Mekke hızlı tren</span>
+      <div class="sec">
+        <label><input type="radio" name="trs" value="Ekonomi" checked><span>Ekonomi</span></label>
+        <label><input type="radio" name="trs" value="Business"><span>Business</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Konaklama -->
+  <section class="adim" data-adim="4">
+    <h1>Otel tercihleri</h1>
+    <p class="alt">Birden fazla oda tipi seçerseniz her biri için ayrı fiyat veririz.</p>
+    <div class="soru">
+      <span class="lb">Otelde yemek</span>
+      <div class="sec s1">
+        <label><input type="radio" name="pan" value="Sadece oda"><span>Sadece oda</span></label>
+        <label><input type="radio" name="pan" value="Kahvaltı dahil"><span>Kahvaltı dahil</span></label>
+        <label><input type="radio" name="pan" value="Kahvaltı + akşam yemeği dahil" checked><span>Kahvaltı + akşam yemeği</span></label>
+      </div>
+    </div>
+    <div class="soru">
+      <span class="lb">Mekke'de oda tipi <small>(birden fazla seçebilirsiniz)</small></span>
+      <div class="sec s1">
+        <label><input type="checkbox" name="oda" value="Standart" checked><span>Standart</span></label>
+        <label><input type="checkbox" name="oda" value="Harem manzaralı"><span>Harem manzaralı</span></label>
+        <label><input type="checkbox" name="oda" value="Kâbe manzaralı"><span>Kâbe manzaralı</span></label>
+        <label><input type="checkbox" name="oda" value="Suit"><span>Suit</span></label>
+        <label><input type="checkbox" name="oda" value="Ekonomik (Harem'e yürüme mesafesi)"><span><b>Ekonomik</b><em>Harem'e yürüme mesafesi</em></span></label>
+      </div>
+    </div>
+    <div class="soru">
+      <label class="lb" for="otel">İstediğiniz otel <small>(varsa)</small></label>
+      <input id="otel" class="alan" type="text" placeholder="Örn. Swissôtel Makkah">
+    </div>
+    <div class="soru">
+      <span class="lb">Ek istekler</span>
+      <div class="sec">
+        <label><input type="checkbox" name="ek" value="Rehberlik (karşılama, yolda anlatım, Mekke ve Medine gezisi)"><span>Rehberlik</span></label>
+        <label><input type="checkbox" name="ek" value="Yan yana koltuk"><span>Yan yana koltuk</span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. İletişim -->
+  <section class="adim" data-adim="5">
+    <h1>Teklifi nereye gönderelim?</h1>
+    <p class="alt">Teklifinizi bu numaranın WhatsApp'ına göndeririz.</p>
+    <div class="ozet" id="ozet"></div>
+    <div class="soru">
+      <label class="lb" for="ad">Ad soyad</label>
+      <input id="ad" class="alan" type="text" autocomplete="name" required>
+    </div>
+    <div class="soru">
+      <label class="lb" for="tel">Telefon (WhatsApp)</label>
+      <input id="tel" class="alan" type="tel" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" required>
+    </div>
+    <div class="soru">
+      <label class="lb" for="not">Notunuz <small>(isteğe bağlı)</small></label>
+      <textarea id="not" class="alan" placeholder="Yaşlı / tekerlekli sandalye ihtiyacı, özel istek…"></textarea>
+    </div>
+    <label class="izin"><input type="checkbox" id="izin"> <span>Teklifin WhatsApp'tan gönderilmesine izin veriyorum. (<a href="/gizlilik" target="_blank" rel="noopener">KVKK</a>)</span></label>
+  </section>
+
+  <!-- Bitti -->
+  <section class="adim bitti" data-adim="6" role="status">
+    <div class="tik" aria-hidden="true">✓</div>
+    <h1>Talebiniz bize ulaştı</h1>
+    <p>Size özel teklifinizi birkaç saat içinde <b id="okTel"></b> numaralı WhatsApp'ınıza gönderiyoruz.</p>
+    <a class="btn btn-geri" id="okWa" href="#" target="_blank" rel="noopener">Acele ederseniz WhatsApp'tan yazın</a>
+    <p class="guven">GUSTOVA Turizm · TÜRSAB A Grubu Belge No 18492</p>
+  </section>
+</form>
+</main>
+
+<div class="alt-bar" id="altBar">
+  <p class="hata" id="err" role="alert"></p>
+  <div class="alt-ic" id="altIc">
+    <button class="btn btn-geri" type="button" id="geri" hidden>Geri</button>
+    <button class="btn btn-ana" type="button" id="ileri">Devam</button>
+  </div>
+</div>
+</div>
+
+<div class="cerez" id="cerez" hidden role="dialog" aria-label="Çerez tercihi">
+  <p>Reklamlarımızın işe yarayıp yaramadığını ölçmek için, izin verirseniz Google'ın ölçüm çerezini kullanırız. <a href="/gizlilik">Ayrıntılar</a></p>
+  <div class="dg"><button class="evet" type="button" id="cerezEvet">Kabul et</button><button class="hayir" type="button" id="cerezHayir">Reddet</button></div>
+</div>
+
+<script>
+(function(){
+  var WA_NUM = "908503024913", SON = 5, adim = 1, gidiyor = false, acilis = Date.now();
+  function $(id){ return document.getElementById(id); }
+  function v(id){ return ($(id).value || "").trim(); }
+  function r(name){ var e = document.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : ""; }
+  function hepsi(name){ return [].map.call(document.querySelectorAll('input[name="' + name + '"]:checked'), function(e){ return e.value; }); }
+  function say(id){ var n = parseInt($(id).value, 10); return isNaN(n) ? NaN : n; }
+  function waLink(m){ return "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(m); }
+  function trTarih(s){ if (!s) return ""; var p = s.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
+
+  $("tarih").min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
+
+  // Sayaçlar
+  function sinirla(id){ var e = $(id), n = say(id); if (!isNaN(n)) { n = Math.max(+e.min, Math.min(+e.max, n)); if (String(n) !== e.value) e.value = n; } dugmeler(); }
+  function dugmeler(){ [].forEach.call(document.querySelectorAll(".ad-btn"), function(b){ var e = $(b.dataset.hedef), n = say(b.dataset.hedef); b.disabled = !isNaN(n) && (b.dataset.adim < 0 ? n <= +e.min : n >= +e.max); }); }
+  var odaElle = false;
+  function odaOner(){ if (odaElle) return; var k = say("kisiSay"); if (isNaN(k)) return; $("odaSay").value = Math.min(25, Math.max(1, Math.ceil(k / 2))); dugmeler(); }
+  [].forEach.call(document.querySelectorAll(".ad-btn"), function(b){ b.addEventListener("click", function(){
+    var id = b.dataset.hedef, e = $(id), n = say(id); e.value = (isNaN(n) ? +e.min : n) + (+b.dataset.adim); sinirla(id);
+    if (id === "odaSay") odaElle = true; if (id === "kisiSay") odaOner(); if (id === "cocukSay") yasCiz();
+  }); });
+  $("kisiSay").addEventListener("input", odaOner);
+  $("kisiSay").addEventListener("change", function(){ sinirla("kisiSay"); odaOner(); });
+  $("odaSay").addEventListener("input", function(){ odaElle = true; });
+  $("odaSay").addEventListener("change", function(){ sinirla("odaSay"); });
+  $("cocukSay").addEventListener("change", function(){ sinirla("cocukSay"); yasCiz(); });
+
+  // Çocuk yaşları
+  var YASLAR = ["0–1"].concat(Array.from({length: 16}, function(_, i){ return String(i + 2); }));
+  function yasCiz(){
+    var n = say("cocukSay") || 1, kutu = $("yaslar"), eski = [].map.call(kutu.querySelectorAll("select"), function(s){ return s.value; });
+    kutu.innerHTML = "";
+    for (var i = 0; i < n; i++){
+      var l = document.createElement("label"), sel = document.createElement("select");
+      l.textContent = (i + 1) + ". çocuğun yaşı";
+      sel.className = "alan";
+      sel.innerHTML = '<option value="">Seçin</option>' + YASLAR.map(function(y){ return '<option value="' + y + '">' + y + ' yaş</option>'; }).join("");
+      if (eski[i]) sel.value = eski[i];
+      l.appendChild(sel); kutu.appendChild(l);
+    }
+  }
+  function cocukGoster(){ var var_ = r("cocukvar") === "Evet"; $("cocukAlan").hidden = !var_; if (var_ && !$("yaslar").children.length) yasCiz(); }
+  document.querySelectorAll('input[name="cocukvar"]').forEach(function(e){ e.addEventListener("change", cocukGoster); });
+
+  // "Başka" alanları
+  function ekAlan(name, id){ document.querySelectorAll('input[name="' + name + '"]').forEach(function(e){ e.addEventListener("change", function(){ var ac = r(name) === "diger"; $(id).hidden = !ac; if (ac) $(id).focus(); }); }); }
+  ekAlan("gun", "gunSay"); ekAlan("kalkis", "kalkisSehir");
+
+  // Bagaj (Fatih 22.11): THY ekonomide ve business'ta bagaj dahil → seçim gizlenir
+  function bagajDahil(){ return r("ucs") === "Business" || r("hy") === "Türk Hava Yolları"; }
+  function bagaj(){ return bagajDahil() ? (r("ucs") === "Business" ? "Business (bagaj dahil)" : "THY ekonomi (23 kg bagaj dahil)") : r("bag"); }
+  function bagajGoster(){
+    var d = bagajDahil();
+    $("bagajSec").hidden = d;
+    $("bagajNot").textContent = d
+      ? (r("ucs") === "Business" ? "Business biletlerde bagaj dahildir." : "THY ekonomi biletlerde 23 kg bagaj dahildir.")
+      : "Yalnız kabin bagajıyla fiyat kişi başı yaklaşık 100 $ daha uygun olur. Dönüşte hediyelik, kitap, hurma için 23 kg bagajı öneririz.";
+  }
+  document.querySelectorAll('input[name="ucs"], input[name="hy"]').forEach(function(e){ e.addEventListener("change", bagajGoster); });
+
+  // Değerler (ozel-umre formuyla aynı alanlar → /api/talep değişmeden çalışır)
+  // Özel günler takvimi (Diyanet 2027 dini günler). [başlangıç, ad, kısa ad, bitiş?, "gece" = o günün akşamı]
+  var OZEL = [
+    ["2026-12-31", "Yılbaşı gecesi", "Yılbaşı", null, "gece"],
+    ["2027-01-04", "Miraç Kandili", "Miraç Kandili", null, "gece"],
+    ["2027-01-22", "Berat Kandili", "Berat Kandili", null, "gece"],
+    ["2027-02-08", "Ramazan'ın ilk günü", "Ramazan"],
+    ["2027-03-05", "Kadir Gecesi", "Kadir Gecesi", null, "gece"],
+    ["2027-03-09", "Ramazan Bayramı", "Ramazan Bayramı", "2027-03-11"],
+    ["2027-08-13", "Mevlid Kandili", "Mevlid Kandili", null, "gece"],
+    ["2027-12-02", "Regaib Kandili", "Regaib Kandili", null, "gece"],
+    ["2027-12-24", "Miraç Kandili", "Miraç Kandili", null, "gece"],
+    ["2027-12-31", "Yılbaşı gecesi", "Yılbaşı", null, "gece"]
+  ];
+  var RAMAZAN = ["2027-02-08", "2027-03-08"];
+  var AY = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+  var GUNAD = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+  function tk(iso){ var p = iso.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function isoY(d){ return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function ekle(iso, n){ var d = tk(iso); d.setDate(d.getDate() + n); return isoY(d); }
+  function fark(a, b){ return Math.round((tk(b) - tk(a)) / 864e5); }
+  function guzel(iso, yil){ var d = tk(iso); return d.getDate() + " " + AY[d.getMonth()] + (yil ? " " + d.getFullYear() : "") + " " + GUNAD[d.getDay()]; }
+  function gunSayisi(){ var x = r("gun"); var n = x === "diger" ? say("gunSay") : parseInt(x, 10); return n >= 1 ? n : 1; }
+  function ozelGun(iso){ for (var i = 0; i < OZEL.length; i++) { var o = OZEL[i]; if (iso >= o[0] && iso <= (o[3] || o[0])) return o; } return null; }
+  function kapsananlar(){
+    var t = v("tarih"); if (!t) return [];
+    var son = ekle(t, gunSayisi() - 1);
+    var l = OZEL.filter(function(o){ return o[4] === "gece" ? (o[0] >= t && o[0] < son) : (o[0] <= son && (o[3] || o[0]) >= t); }).map(function(o){ return o[1] + " (" + guzel(o[0]).replace(/ \S+$/, "") + ")"; });
+    if (RAMAZAN[0] <= son && RAMAZAN[1] >= t && l.indexOf("Ramazan") < 0) l.unshift("Ramazan ayı");
+    return l;
+  }
+  var enErken = isoY(new Date(Date.now() + 3 * 864e5)), gorAy = enErken.slice(0, 7), enGec = ekle(enErken, 540).slice(0, 7), vurguIso = "";
+  function ayEkle(ym, n){ var d = tk(ym + "-01"); d.setMonth(d.getMonth() + n); return isoY(d).slice(0, 7); }
+  function takvimCiz(){
+    var t = v("tarih"), son = t ? ekle(t, gunSayisi() - 1) : "", ilk = tk(gorAy + "-01"), h = [];
+    $("tkAy").textContent = AY[ilk.getMonth()] + " " + ilk.getFullYear();
+    $("tkGeri").disabled = gorAy <= enErken.slice(0, 7);
+    $("tkIleri").disabled = gorAy >= enGec;
+    for (var i = (ilk.getDay() + 6) % 7; i > 0; i--) h.push("<span></span>");
+    var gunSay_ = new Date(ilk.getFullYear(), ilk.getMonth() + 1, 0).getDate();
+    for (var g = 1; g <= gunSay_; g++) {
+      var iso = gorAy + "-" + ("0" + g).slice(-2), c = ["tk-g"], o = ozelGun(iso), et = guzel(iso, true);
+      if (iso >= RAMAZAN[0] && iso <= RAMAZAN[1]) c.push("ram");
+      if (o) { c.push("ozel"); et += ", " + o[1]; }
+      if (t && iso >= t && iso <= son) c.push(iso === t ? "bas" : (iso === son ? "son" : "ara"));
+      if (t && iso === t && iso === son) c.push("son");
+      if (iso === vurguIso) c.push("vurgu");
+      h.push('<button type="button" class="' + c.join(" ") + '" data-iso="' + iso + '" aria-label="' + et + '"' + (iso < enErken ? " disabled" : "") + ">" + g + "</button>");
+    }
+    $("tkIzgara").innerHTML = h.join("");
+    // Bu ayın özel günleri (açıklama)
+    var ac = [];
+    if (RAMAZAN[0].slice(0, 7) <= gorAy && RAMAZAN[1].slice(0, 7) >= gorAy) ac.push('<div><i class="r"></i><span>Ramazan: 8 Şubat – 8 Mart 2027</span></div>');
+    OZEL.forEach(function(o){ if (o[0].slice(0, 7) === gorAy) ac.push("<div><i></i><span><b>" + guzel(o[0]).replace(/ (\S+)$/, " $1") + "</b> · " + o[1] + (o[3] ? " (" + tk(o[3]).getDate() + " " + AY[tk(o[3]).getMonth()] + "'a kadar)" : "") + "</span></div>"); });
+    $("tkOzel").innerHTML = ac.join("");
+    sonucYaz();
+  }
+  function sonucYaz(){
+    var t = v("tarih"), k = $("tkSonuc");
+    if (!t) { k.hidden = true; return; }
+    var n = gunSayisi(), son = ekle(t, n - 1), satir = [];
+    var ic = kapsananlar();
+    if (ic.length) satir.push('<span class="tk-sonuc-ok">✓ Programınızın içinde: ' + ic.join(", ") + "</span>");
+    OZEL.forEach(function(o){
+      var b = o[0], bt = o[3] || o[0];
+      if (o[4] === "gece" && b === son) { satir.push(o[1] + " dönüş gününüzün akşamı (" + guzel(b).replace(/ \S+$/, "") + "): programı 1 gün uzatırsanız o geceyi de orada geçirirsiniz."); return; }
+      if (b > son && fark(son, b) <= 4) { var f = fark(son, b) + (o[4] === "gece" ? 1 : 0); satir.push(o[1] + " " + guzel(b).replace(/ \S+$/, "") + "'ta: " + f + " gün sonra başlarsanız ya da programı " + f + " gün uzatırsanız içine alır."); }
+      else if (bt < t && fark(bt, t) <= 4) { var f2 = fark(bt, t); satir.push(o[1] + " " + guzel(bt).replace(/ \S+$/, "") + "'ta: " + f2 + " gün erken başlarsanız içine alır."); }
+    });
+    k.innerHTML = satir.join("<br>"); k.hidden = !satir.length;
+  }
+  (function(){
+    $("tarih").hidden = true; $("tarih").removeAttribute("required"); $("takvim").hidden = false;
+    var git = OZEL.filter(function(o){ return (o[3] || o[0]) >= enErken; });
+    var seen = {};
+    $("ozelGit").innerHTML = git.map(function(o){
+      return '<button type="button" data-iso="' + o[0] + '">' + o[2] + " · " + tk(o[0]).getDate() + " " + AY[tk(o[0]).getMonth()].slice(0, 3) + "</button>";
+    }).join("");
+    $("ozelGit").hidden = !git.length;
+    $("ozelGit").addEventListener("click", function(ev){
+      var b = ev.target.closest("button"); if (!b) return;
+      vurguIso = b.getAttribute("data-iso"); gorAy = vurguIso.slice(0, 7); takvimCiz();
+      $("takvim").scrollIntoView({behavior: "smooth", block: "center"});
+    });
+    $("tkGeri").addEventListener("click", function(){ gorAy = ayEkle(gorAy, -1); vurguIso = ""; takvimCiz(); });
+    $("tkIleri").addEventListener("click", function(){ gorAy = ayEkle(gorAy, 1); vurguIso = ""; takvimCiz(); });
+    $("tkIzgara").addEventListener("click", function(ev){
+      var b = ev.target.closest("button.tk-g"); if (!b || b.disabled) return;
+      $("tarih").value = b.getAttribute("data-iso"); vurguIso = "";
+      $("err").classList.remove("goster"); var so = $("takvim").closest(".soru"); if (so) so.classList.remove("eksik");
+      takvimCiz();
+    });
+    [].forEach.call(document.querySelectorAll('input[name="gun"]'), function(i){ i.addEventListener("change", takvimCiz); });
+    $("gunSay").addEventListener("input", takvimCiz);
+    takvimCiz();
+  })();
+  function gun(){ var x = r("gun"); if (x !== "diger") return x; var n = say("gunSay"); return isNaN(n) ? "Daha uzun / öneri istiyorum" : n + " gün (Medine + Mekke)"; }
+  function kalkis(){ var x = r("kalkis"); return x === "diger" ? (v("kalkisSehir") || "Diğer şehir") : x; }
+  function cocukMetni(){
+    if (r("cocukvar") !== "Evet") return "Yok";
+    var y = [].map.call(document.querySelectorAll("#yaslar select"), function(s){ return s.value || "?"; });
+    return y.length + " çocuk (yaş: " + y.join(", ") + ")";
+  }
+  function odaTipi(){ var o = hepsi("oda"); return o.length ? o.join(" + ") : "Standart"; }
+  function veri(){
+    var q = new URLSearchParams(location.search);
+    return {
+      ad: v("ad"), tel: v("tel"), program: gun() + (kapsananlar().length ? " · içinde: " + kapsananlar().join(", ") : ""),
+      gidis: trTarih(v("tarih")) + " – " + trTarih(ekle(v("tarih"), gunSayisi() - 1)) + " · esneklik: " + r("esnek"), tarih_iso: v("tarih"),
+      kisi: String(say("kisiSay") || ""), cocuk: cocukMetni(), oda_sayisi: String(say("odaSay") || ""),
+      kalkis: kalkis(), havayolu: r("hy") + " · " + r("ucs"), bagaj: bagaj(),
+      yemek: r("pan"), oda: odaTipi(), tren: r("trs"),
+      otel: v("otel"), ek: hepsi("ek").join(", "), not: v("not"),
+      wa_izin: $("izin").checked ? "Evet" : "Hayır",
+      kaynak: ([q.get("utm_source"), q.get("utm_campaign")].filter(Boolean).join(" / ") || (document.referrer.split("/")[2] || "doğrudan")) + " · umre-form",
+      web: v("web"), sure: Date.now() - acilis
+    };
+  }
+  function metin(){
+    var d = veri(), L = [
+      "Merhaba, özel umre için teklif almak istiyorum.", "",
+      "Ad soyad: " + d.ad, "Telefon: " + d.tel, "Program: " + d.program, "Gidiş: " + d.gidis,
+      "Kişi: " + d.kisi + " · çocuk: " + d.cocuk + " · oda: " + d.oda_sayisi,
+      "Kalkış: " + d.kalkis, "Havayolu: " + d.havayolu, "Bagaj: " + d.bagaj,
+      "Otelde yemek: " + d.yemek, "Mekke oda: " + d.oda, "Tren: " + d.tren
+    ];
+    if (d.otel) L.push("Otel: " + d.otel);
+    if (d.ek) L.push("Ek: " + d.ek);
+    if (d.not) L.push("Not: " + d.not);
+    return L.join("\n");
+  }
+  function ozetCiz(){
+    var d = veri(), e = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); };
+    $("ozet").innerHTML = (kapsananlar().length ? "<div>✓ İçinde: <b>" + e(kapsananlar().join(", ")) + "</b></div>" : "") +
+      "<div><b>" + e(gun().replace(" (Medine + Mekke)", "")) + "</b> · " + e(trTarih(v("tarih")) + " – " + trTarih(ekle(v("tarih"), gunSayisi() - 1))) + "</div>" +
+      "<div>" + e(d.kisi) + " kişi · " + e(d.oda_sayisi) + " oda" + (d.cocuk !== "Yok" ? " · " + e(d.cocuk) : "") + "</div>" +
+      "<div>" + e(d.kalkis) + " · " + e(r("hy").replace(", en uygun saat", "")) + " · " + e(r("ucs")) + "</div>" +
+      "<div>" + e(d.yemek) + " · " + e(d.oda) + "</div>";
+  }
+
+  // Doğrulama: her adım kendi alanlarını kontrol eder
+  function hata(m, odak){
+    var h = $("err"); h.textContent = m; h.classList.add("goster");
+    if (odak) {
+      var kutu = odak.closest(".soru") || odak;
+      kutu.classList.remove("eksik"); void kutu.offsetWidth; kutu.classList.add("eksik");
+      kutu.scrollIntoView({behavior: "smooth", block: "center"});
+      setTimeout(function(){ try { odak.focus({preventScroll: true}); } catch (_) { odak.focus(); } }, 350);
+      odak.addEventListener("input", function(){ kutu.classList.remove("eksik"); $("err").classList.remove("goster"); }, {once: true});
+      odak.addEventListener("change", function(){ kutu.classList.remove("eksik"); $("err").classList.remove("goster"); }, {once: true});
+    }
+    return false;
+  }
+  function adimGecerli(n){
+    $("err").classList.remove("goster");
+    if (n === 1){
+      if (r("gun") === "diger" && !(say("gunSay") >= 3)) return hata("Kaç gün istediğinizi yazın (en az 3).", $("gunSay"));
+      if (!v("tarih")) return hata("Lütfen takvimden gidiş gününe dokunun.", $("takvim").hidden ? $("tarih") : $("tkIzgara"));
+    }
+    if (n === 2){
+      ["kisiSay", "odaSay", "cocukSay"].forEach(sinirla);
+      if (!(say("kisiSay") >= 1) || !(say("odaSay") >= 1)) return hata("Lütfen kişi ve oda sayısını yazın.");
+      if (r("cocukvar") === "Evet" && [].some.call(document.querySelectorAll("#yaslar select"), function(s){ return !s.value; })) return hata("Lütfen çocukların yaşını seçin.");
+    }
+    if (n === 3 && r("kalkis") === "diger" && !v("kalkisSehir")) return hata("Hangi şehirden uçacağınızı yazın.", $("kalkisSehir"));
+    if (n === 5){
+      if (!v("ad")) return hata("Lütfen adınızı ve soyadınızı yazın.", $("ad"));
+      if (v("tel").replace(/\D/g, "").length < 10) return hata("Lütfen WhatsApp numaranızı yazın.", $("tel"));
+    }
+    return true;
+  }
+
+  function goster(n){
+    adim = n;
+    [].forEach.call(document.querySelectorAll(".adim"), function(s){ s.classList.toggle("acik", +s.dataset.adim === n); });
+    var bitti = n > SON;
+    $("adimYazi").textContent = bitti ? "Tamamlandı" : "Adım " + n + " / " + SON;
+    $("barIc").style.width = (bitti ? 100 : n / SON * 100) + "%";
+    $("geri").hidden = n === 1 || bitti;
+    $("altIc").classList.toggle("tek", n === 1);
+    $("altBar").hidden = bitti;
+    $("ileri").textContent = n === SON ? "Teklif iste" : "Devam";
+    $("err").classList.remove("goster");
+    if (n === SON) ozetCiz();
+    window.scrollTo(0, 0);
+  }
+  function olay(){ try { if (window.gtag) gtag("event", "conversion", {"send_to": "AW-16980571317/xH0xCMSw8bwdELXp-6A_"}); if (window.fbq) fbq("track", "Lead"); } catch(e){} }
+  function gonder(){
+    if (gidiyor) return; gidiyor = true;
+    var b = $("ileri"); b.disabled = true; b.textContent = "Gönderiliyor…";
+    fetch("/api/talep", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(veri())})
+      .then(function(x){ if (!x.ok) throw new Error(x.status); return x.json(); })
+      .then(function(j){
+        if (!j.ok) throw new Error("ok");
+        olay();
+        $("okTel").textContent = v("tel");
+        $("okWa").href = waLink(metin());
+        goster(SON + 1);
+      })
+      .catch(function(){
+        // Sunucuya ulaşılamazsa talep kaybolmasın: WhatsApp'ta hazır mesaj açılır
+        gidiyor = false; b.disabled = false; b.textContent = "Teklif iste";
+        hata("Bağlantı sorunu oldu. Talebiniz WhatsApp'ta hazır mesaj olarak açılıyor, göndermeniz yeterli.");
+        window.open(waLink(metin()), "_blank", "noopener");
+      });
+  }
+  $("ileri").addEventListener("click", function(){
+    if (!adimGecerli(adim)) return;
+    if (adim < SON) goster(adim + 1); else gonder();
+  });
+  $("geri").addEventListener("click", function(){ if (adim > 1) goster(adim - 1); });
+  $("uf").addEventListener("submit", function(e){ e.preventDefault(); $("ileri").click(); });
+
+  // Çerez
+  (function(){
+    var c = window.gustovaCerez, kutu = $("cerez");
+    if (!c || c.tercih) return;
+    kutu.hidden = false;
+    function sec(x){ try { localStorage.setItem(c.anahtar, x); } catch(e){} kutu.hidden = true; if (x === "evet") c.yukle(); }
+    $("cerezEvet").onclick = function(){ sec("evet"); };
+    $("cerezHayir").onclick = function(){ sec("hayir"); };
+  })();
+
+  bagajGoster(); cocukGoster(); odaOner(); dugmeler(); goster(1);
+})();
+</script>
+</body>
+</html>

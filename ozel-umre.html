@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="tr">
 <head>
+<script>if(location.hash==="#form")location.replace("/umre-form"+location.search);</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Size Özel Umre — Küçük ve Butik Gruplara 3–5 Gün | GUSTOVA Turizm</title>
@@ -212,7 +213,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 <header>
   <div class="wrap hbar">
     <a class="logo" href="/" aria-label="GUSTOVA Turizm ana sayfa"><img src="/img/gustova-logo.svg" alt="GUSTOVA Turizm" width="160" height="44"></a>
-    <a class="btn btn-g" href="#form">Teklif al</a>
+    <a class="btn btn-g" href="/umre-form">Teklif al</a>
   </div>
 </header>
 
@@ -232,7 +233,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
       <li>Teklif birkaç saatte WhatsApp'ınızda</li>
     </ul>
     <div class="cta">
-      <a class="btn btn-g" href="#form">Formu doldur, teklif al</a>
+      <a class="btn btn-g" href="/umre-form">Formu doldur, teklif al</a>
       <a class="btn btn-o wa" href="#">WhatsApp'tan yaz</a>
     </div>
     <p class="tursab">TÜRSAB A Grubu · Belge No 18492</p>
@@ -354,7 +355,9 @@ footer .fl{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
       <h2>Programınızı seçin</h2>
       <p class="lead">Formu gönderin, talebiniz doğrudan bize ulaşsın. Size özel teklifi birkaç saat içinde WhatsApp'ınıza gönderiyoruz.</p>
     </div>
-    <form class="f" id="uf" novalidate>
+    <p style="margin:0 0 8px"><a class="btn btn-g" href="/umre-form" style="width:100%;max-width:420px">Teklif formunu aç</a></p>
+    <p class="hint" style="margin:0">Birkaç dokunuşla, adım adım. Teklifiniz birkaç saat içinde WhatsApp'ınızda.</p>
+    <form class="f" id="uf" novalidate hidden style="display:none">
       <input type="text" name="web" id="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="frow">
         <div class="field"><label for="ad">Ad soyad</label><input id="ad" type="text" autocomplete="name" required></div>
@@ -538,6 +541,7 @@ footer .fl{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-betwe
 </a>
 
 <script>
+document.querySelectorAll('a[href="/umre-form"]').forEach(function(a){ a.href = "/umre-form" + location.search; });
 (function(){
   var WA_NUM = "908503024913";
   var HAZIR = "Merhaba, kısa / özel umre için teklif almak istiyorum.";

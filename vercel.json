@@ -1,3 +1,7 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/wa/evet", "destination": "https://wa.me/908503024913?text=Evet%2C%20umre%20teklifimi%20g%C3%BCncel%20fiyatla%20istiyorum.", "permanent": false },
+    { "source": "/wa/tarih", "destination": "https://wa.me/908503024913?text=Merhaba%2C%20umre%20tarihim%20de%C4%9Fi%C5%9Fti.%20Yeni%20tarih%20ve%20ki%C5%9Fi%20say%C4%B1s%C4%B1%3A%20", "permanent": false }
+  ]
 }
