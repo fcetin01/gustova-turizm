@@ -1,4 +1,5 @@
-// Umre ödeme sayfası (UMRE-OTOMASYON.md A3). GET /umre-odeme/<token> → sayfa; POST → yolcu bilgisi kaydı + QNB 3D (Auth, TL).
+// Umre ödeme sayfası (UMRE-OTOMASYON.md A3). GET /umre-odeme/<token> → sayfa; POST → seçilen odaları ayır + QNB 3D (Auth, TL).
+// Ödeme oda oda (Fatih 22.12.2026): bir oda yalnız tamamıyla ödenir (2 kişilik oda = 2 kişilik tutar); herkes istediği kadar odayı öder.
 // Tutar ve sipariş bilgisi teklif.gustovaturizm.com'daki kayıttan okunur; tarayıcıdan gelen tutara güvenilmez.
 // Kart bilgisi saklanmaz, kayda ya da hata mesajına yazılmaz.
 const qnb = require("./_qnb");
@@ -9,6 +10,9 @@ const tl = (x) => Number(x).toLocaleString("tr-TR", { minimumFractionDigits: 2, 
 const usd = (x) => Number(x).toLocaleString("tr-TR", { maximumFractionDigits: 0 });
 const MESAJ = {
   ok: ["ok", "Ödemeniz alındı.", "Rezervasyonunuz operatör onayı bekliyor; uçak ve otel yerleri kesinleştiğinde size bilgi vereceğiz."],
+  kismi: ["ok", "Ödemeniz alındı.", "Ödediğiniz odalar ayrıldı. Kalan odalar bu sayfadan ödenebilir; tümü ödenince rezervasyon operatör onayına gider."],
+  dolu: ["hata", "Seçtiğiniz odanın ödemesi şu an başka biri tarafından yapılıyor ya da yapılmış.", "Sayfadaki güncel durumu kontrol edip başka bir oda seçin."],
+  secim: ["hata", "Oda seçmediniz.", "Ödemek istediğiniz odayı ya da odaları işaretleyin."],
   red: ["hata", "Ödeme tamamlanamadı.", "Bankanız işlemi onaylamadı. Kart bilgilerini kontrol edip yeniden deneyebilir ya da havale ile ödeyebilirsiniz."],
   kart: ["hata", "Bilgiler eksik ya da hatalı.", "Yolcu adlarını, iletişim bilgilerini ve kart bilgilerini kontrol edin."],
   banka: ["hata", "Bankaya şu an ulaşılamadı.", "Birkaç dakika sonra yeniden deneyin ya da havale ile ödeyin."],
@@ -23,6 +27,7 @@ function alanlar(req) {
 
 function sayfa(o, durum, kapali) {
   const odendi = o && o.durum === "odendi";
+  if (durum === "ok" && o && o.durum === "kismi") durum = "kismi";
   const doldu = o && !odendi && o.son && Date.parse(o.son) < Date.now();
   const m = MESAJ[odendi ? "ok" : durum];
   const ust = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -39,22 +44,31 @@ label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}input{width
 .ok,.hata{border-radius:14px;padding:12px 14px;margin:0 0 14px}.ok{background:#eaf6ee;border:1.5px solid #b9e0c6}.hata{background:#fdecea;border:1.5px solid #f3c2bd}
 .row{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--cz);font-size:15px}.row:first-child{border:0}.row span{flex:0 0 92px;color:var(--gri)}.row code{flex:1;font:600 15px ui-monospace,Menlo,monospace;word-break:break-all}
 .roz{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}.roz span{font-size:12px;font-weight:700;color:var(--gri);border:1px solid var(--cz);border-radius:8px;padding:3px 8px;background:#fff}
+.oda{background:#fff;border:1.5px solid var(--cz);border-radius:16px;padding:12px 16px;margin-bottom:10px}.oda.sec{border-color:var(--alt);box-shadow:0 0 0 1px var(--alt)}
+.oda .ust{display:flex;align-items:center;gap:10px;margin:0;font-size:17px;cursor:pointer}.oda .ust input{width:22px;height:22px;flex:0 0 22px;accent-color:#B5993E}.oda .ust span{margin-left:auto;font-weight:800;white-space:nowrap}
+.oda .adlar{display:none;margin-top:6px}.oda.sec .adlar{display:block}.oda.bitti{opacity:.6}.oda.bitti span{color:#17663a;margin-left:auto;font-weight:800}
 .imza{font-size:13px;color:var(--gri);text-align:center;margin-top:22px}.imza a{color:var(--lac)}
 </style></head><body><main><div class="marka">GUSTOVA TURİZM</div>`;
   const alt = `<p class="imza">Fatih Çetin · GUSTOVA Turizm · TÜRSAB A Grubu 18492<br><a href="tel:+905323096001">0532 309 60 01</a> · <a href="https://wa.me/908503024913">WhatsApp 0850 302 49 13</a></p></main></body></html>`;
   if (!o) return ust + `<h1>Ödeme bağlantısı bulunamadı</h1><p>Bağlantı hatalı ya da süresi dolmuş olabilir. Bize WhatsApp'tan yazın, hemen yardımcı olalım.</p>` + alt;
   const ozet = `<div class="k"><p><b>${e(o.baslik)}</b></p><p>${e(o.secenek)}. seçenek · ${e(o.secenek_ad)}</p><p class="gri">${e(o.kisi)} kişi</p>${(o.ozet || []).map((x) => `<p class="gri">${e(x)}</p>`).join("")}
-<div class="tut">${tl(o.tutar_tl)} TL<small>${usd(o.usd_toplam)} USD karşılığı · kişi başı ${usd(o.usd_kisi)} USD</small></div></div>`;
+<div class="tut">${tl(o.tutar_tl)} TL<small>toplam · ${usd(o.usd_toplam)} USD karşılığı · kişi başı ${usd(o.usd_kisi)} USD</small></div></div>`;
+  const odalar = o.odalar || [];
   if (odendi) return ust + `<div class="ok"><b>${m[1]}</b><br>${m[2]}</div><h1>Teşekkür ederiz</h1>${ozet}` + alt;
   if (doldu) return ust + `<h1>Bu ödeme bağlantısının süresi doldu</h1><p>Uçak ve otel fiyatları değiştiği için ödeme bağlantıları 48 saat geçerlidir. Güncel fiyat için bize WhatsApp'tan yazın.</p>${ozet}` + alt;
-  const yolcular = Array.from({ length: Math.min(o.kisi || 1, 20) }, (_, i) =>
-    `<label>${i + 1}. yolcu — ad soyad (pasaporttaki gibi)</label><input name="y${i}" autocomplete="${i === 0 ? "name" : "off"}" required minlength="3" maxlength="80">`).join("");
+  const odaHtml = odalar.map((x) => x.durum === "odendi"
+    ? `<div class="oda bitti"><div class="ust"><b>${x.no}. oda · ${x.kisi} kişilik</b><span>Ödendi</span></div></div>`
+    : `<div class="oda"><label class="ust"><input type="checkbox" name="oda${x.no}" value="1" data-tutar="${x.tutar_tl}"${odalar.length === 1 ? " checked" : ""}>
+<b>${x.no}. oda · ${x.kisi} kişilik</b><span>${tl(x.tutar_tl)} TL</span></label><div class="adlar">${Array.from({ length: x.kisi }, (_, i) =>
+      `<label>${i + 1}. yolcu — ad soyad (pasaporttaki gibi)</label><input name="y${x.no}_${i}" maxlength="80"${x.no === 1 && i === 0 ? ' autocomplete="name"' : ""}>`).join("")}</div></div>`).join("");
+  const acik = odalar.filter((x) => x.durum !== "odendi");
   const kod = "UMRE " + o.token;
   return ust + (m ? `<div class="${m[0]}"><b>${m[1]}</b><br>${m[2]}</div>` : "") + `<h1>Umre rezervasyonu — ödeme</h1>${ozet}
 <form method="post" action="/api/umre-odeme" autocomplete="on">
 <input type="hidden" name="t" value="${e(o.token)}"><input type="hidden" name="onay" value="1">
 <input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
-<h2>YOLCULAR</h2><div class="k">${yolcular}
+<h2>ODALAR</h2><p class="gri" style="margin-top:0">Ödeme oda oda alınır: her oda kişi sayısı kadar tutarla, tamamı birlikte ödenir. Tüm odaları birlikte ya da yalnız kendi odanızı ödeyebilirsiniz.</p>
+${odaHtml}<h2>İLETİŞİM</h2><div class="k">
 <label>E-posta</label><input name="eposta" type="email" autocomplete="email" required maxlength="120">
 <label>Cep telefonu</label><input name="tel" type="tel" autocomplete="tel" required maxlength="30" placeholder="05xx xxx xx xx">
 <label>Fatura adı (isteğe bağlı)</label><input name="fatura" maxlength="200" placeholder="Ad soyad ve TCKN ya da şirket unvanı ve VKN"></div>
@@ -63,15 +77,16 @@ label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}input{width
 <label>Kart numarası</label><input name="pan" inputmode="numeric" autocomplete="cc-number" required maxlength="23" placeholder="0000 0000 0000 0000">
 <div class="iki"><div><label>Son kullanma</label><input name="skt" inputmode="numeric" autocomplete="cc-exp" required maxlength="5" placeholder="AA/YY"></div>
 <div><label>CVV</label><input name="cvv" inputmode="numeric" autocomplete="cc-csc" required maxlength="4" placeholder="000"></div></div>
-<button type="submit">${tl(o.tutar_tl)} TL öde</button>
+<button type="submit" id="ode">Ödenecek: <span id="top">${acik.length === 1 ? tl(acik[0].tutar_tl) + " TL" : "oda seçin"}</span></button>
 <div class="roz"><span>3D Secure</span><span>QNB altyapısı</span><span>Visa · Mastercard · Troy</span><span>256-bit SSL</span></div>
 <p class="gri">Tek çekim. Kart bilgileriniz bizde saklanmaz; doğrudan bankaya iletilir.</p>`}</div></form>
 <h2>HAVALE / EFT</h2><div class="k">
 <div class="row"><span>Hesap adı</span><code>Gustova Turizm Tic. Ltd. Şti.</code></div>
 <div class="row"><span>QNB · TL</span><code>TR73 0011 1000 0000 0163 9866 18</code></div>
-<div class="row"><span>Tutar</span><code>${tl(o.tutar_tl)} TL</code></div>
-<div class="row"><span>Açıklama</span><code>${e(kod)}</code></div>
-<p class="gri">Havale yaptıysanız dekontu WhatsApp'tan iletmeniz yeterli.</p></div>
+${acik.map((x) => `<div class="row"><span>${x.no}. oda</span><code>${tl(x.tutar_tl)} TL</code></div>`).join("")}
+<div class="row"><span>Açıklama</span><code>${e(kod)} ODA (oda no)</code></div>
+<p class="gri">Birden çok odayı tek havaleyle ödeyebilirsiniz; açıklamaya oda numaralarını yazın. Dekontu yolcu adlarıyla birlikte WhatsApp'tan iletmeniz yeterli.</p></div>
+<script>(function(){var f=document.querySelector("form"),t=document.getElementById("top");if(!f)return;function g(){var s=0,n=0;f.querySelectorAll(".oda input[type=checkbox]").forEach(function(c){var a=c.closest(".oda");a.classList.toggle("sec",c.checked);a.querySelectorAll(".adlar input").forEach(function(i){i.required=c.checked});if(c.checked){s+=+c.dataset.tutar;n++}});if(t)t.textContent=n?s.toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+" TL":"oda seçin"}f.addEventListener("change",g);g();f.addEventListener("submit",function(ev){if(!f.querySelector(".oda input:checked")){ev.preventDefault();alert("Ödemek istediğiniz odayı işaretleyin.")}})})();</script>
 <p class="gri" style="margin-top:16px">Ödemeniz alındıktan sonra rezervasyonunuz operatör onayına gider; uçak ve otel yerleri kesinleştiğinde size bilgi veririz. Bu bağlantı ${new Date(o.son).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} tarihine kadar geçerlidir.</p>` + alt;
 }
 
@@ -95,9 +110,12 @@ async function handler(req, res, deps = {}) {
   if (!umre.TOKEN.test(t)) return geri(res, t, "kapali");
   if (String(b.web || "")) return geri(res, t, "kart");
   let o; try { o = await umre.oku(env, t, f); } catch (er) { return geri(res, t, "banka"); }
-  if (!o || o.durum !== "acik" || !(o.tutar_tl > 0) || (o.son && Date.parse(o.son) < Date.now())) return geri(res, t, "kapali");
+  if (!o || !(o.durum === "acik" || o.durum === "kismi") || (o.son && Date.parse(o.son) < Date.now())) return geri(res, t, "kapali");
 
-  const yolcular = Array.from({ length: Math.min(o.kisi || 1, 20) }, (_, i) => String(b["y" + i] || "").replace(/[^\p{L} .'-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 80));
+  const secili = (o.odalar || []).filter((x) => x.durum !== "odendi" && String(b["oda" + x.no] || "") === "1");
+  if (!secili.length) return geri(res, t, "secim");
+  const temiz = (v) => String(v || "").replace(/[^\p{L} .'-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 80);
+  const yolcular = secili.flatMap((x) => Array.from({ length: x.kisi }, (_, i) => temiz(b["y" + x.no + "_" + i])));
   const eposta = String(b.eposta || "").trim().slice(0, 120), tel = String(b.tel || "").replace(/[^\d+ ]/g, "").trim().slice(0, 30);
   const pan = String(b.pan || "").replace(/\D/g, ""), skt = String(b.skt || "").replace(/\D/g, ""), cvv = String(b.cvv || "").replace(/\D/g, "");
   const ad = String(b.ad || "").replace(/[^\p{L} .'-]/gu, "").trim().slice(0, 50);
@@ -109,12 +127,14 @@ async function handler(req, res, deps = {}) {
 
   const c = qnb.config(env);
   if (!qnb.hazir(c)) return geri(res, t, "kapali");
-  try { await umre.yolcu(env, t, { yolcular, eposta, tel, fatura: String(b.fatura || "").trim().slice(0, 200) }, f); }
-  catch (er) { console.error("yolcu kaydı", er.message); return geri(res, t, "banka"); }
-
   const orderId = "GU" + t + Date.now().toString(36).toUpperCase();
+  let ayir;
+  try { ayir = await umre.baslat(env, t, { orderId, odalar: secili.map((x) => x.no),
+    yolcu: { yolcular, eposta, tel, fatura: String(b.fatura || "").trim().slice(0, 200) } }, f); }
+  catch (er) { console.error("oda ayırma", er.message); return geri(res, t, "banka"); }
+  if (!ayir || !ayir.ok) return geri(res, t, ayir && ayir.neden === "dolu" ? "dolu" : "kapali");
   const host = deps.host || "https://www.gustovaturizm.com";
-  const r = await qnb.baslat(env, { orderId, tutarTl: o.tutar_tl, donusUrl: host + "/api/umre-odeme-sonuc", kart: { ad, pan, skt, cvv } }, f);
+  const r = await qnb.baslat(env, { orderId, tutarTl: ayir.tutar_tl, donusUrl: host + "/api/umre-odeme-sonuc", kart: { ad, pan, skt, cvv } }, f);
   if (!r.ok) { console.error("3D başlatılamadı", t, orderId, r.mesaj); return geri(res, t, "banka"); }
   html(res, 200, r.html);
 }

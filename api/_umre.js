@@ -15,6 +15,6 @@ const TOKEN = /^[A-Z0-9]{10}$/;
 module.exports = {
   TOKEN,
   oku: (env, t, f) => (TOKEN.test(t) ? istek(env, "/odeme/" + t, null, f) : Promise.resolve(null)),
-  yolcu: (env, t, v, f) => istek(env, "/odeme/" + t + "/yolcu", v, f),
+  baslat: (env, t, v, f) => istek(env, "/odeme/" + t + "/baslat", v, f),
   sonuc: (env, t, v, f) => istek(env, "/odeme/" + t + "/sonuc", v, f),
 };
