@@ -52,6 +52,20 @@ async function telegram(metin, dugmeler) {
   }));
 }
 
+// Talep kaydı (CRM + otomatik teklif hattı, UMRE-OTOMASYON.md 22.12.2026): teklif.gustovaturizm.com/talep
+// Vercel ortam değişkeni KART_KEY (= Worker YUKLE_KEY). Yoksa ya da hata olursa form yine e-postayla çalışır.
+async function kaydet(v, kanal) {
+  const key = process.env.KART_KEY;
+  if (!key) return "";
+  try {
+    const r = await fetch("https://teklif.gustovaturizm.com/talep", {
+      method: "POST", headers: { "content-type": "application/json", "x-key": key },
+      body: JSON.stringify({ kanal, alan: v }), signal: AbortSignal.timeout(4000),
+    });
+    return r.ok ? (await r.json()).id || "" : "";
+  } catch (e) { console.error("talep kaydı", e && e.message); return ""; }
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
@@ -73,6 +87,9 @@ module.exports = async function handler(req, res) {
   if (!v.ad || v.tel.replace(/\D/g, "").length < 10 || !v.gidis) {
     return res.status(400).json({ ok: false, hata: "eksik" });
   }
+
+  const kanal = /whatsapp|wa/i.test(v.kaynak) ? "whatsapp" : /meta|facebook|instagram|fb|ig/i.test(v.kaynak) ? "meta" : /google|gads/i.test(v.kaynak) ? "google" : "site";
+  const talepNo = await kaydet(v, kanal);
 
   const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(503).json({ ok: false, hata: "yapilandirma" });
@@ -125,7 +142,7 @@ module.exports = async function handler(req, res) {
 
   const konu = "Özel umre talebi — " + v.ad + (v.program ? " — " + v.program : "") + (v.gidis ? " — " + v.gidis : "");
 
-  const tgMetin = "🕋 Yeni özel umre talebi\n\n" +
+  const tgMetin = "🕋 Yeni özel umre talebi" + (talepNo ? " · " + talepNo + "\n⏱ Otomatik teklif hazırlanıyor" : "") + "\n\n" +
     satirlar.filter(([et]) => et !== "Gidiş tarihi (ISO)").map(([et, d]) => et + ": " + d).join("\n") +
     "\n\nİlk cevap mesajı: “" + ilkCevap + "”";
   const tgIs = telegram(tgMetin, [
