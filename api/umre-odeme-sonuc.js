@@ -35,6 +35,9 @@ async function handler(req, res, deps = {}) {
     v.imzaOk ? "" : "UYARI: banka imzası doğrulanamadı — POS panelinden kontrol edin.",
     v.ok && s && !s.tutarOk ? "UYARI: banka onayladı ama tutar/oda kaydı uyuşmuyor — POS panelinden kontrol edin." : "",
     v.ok && !s ? "UYARI: banka onayladı ama kayıt servisine yazılamadı — POS panelinden kontrol edin." : "",
+    o && (o.odalar || []).length ? "\nODALAR VE YOLCULAR\n" + o.odalar.map((x) => "  " + x.no + ". oda (" + x.kisi + " kişilik, " + tl(x.tutar_tl) + " TL): "
+      + (x.durum === "odendi" ? ((x.yolcu && x.yolcu.yolcular) || []).join(", ") + " · ödendi" + (x.yolcu && x.yolcu.tel ? " · tel " + x.yolcu.tel : "") : "henüz ödenmedi")).join("\n") : "",
+    o && (o.rez || []).length ? "\n" + o.rez.join("\n") : "",
     ok && o && !s.kalan.length ? "\nSıradaki iş: uçak + otel + vize + tren + transfer rezervasyonu (operatör onayı). Alış fiyatlarını teklif maliyetiyle karşılaştır." : "",
   ].filter(Boolean).join("\n");
   await bil((ok ? "💳 UMRE ÖDEMESİ ALINDI — " : v.ok ? "⚠️ Umre ödemesi KONTROL ET — " : "⚠️ Umre kart ödemesi olmadı — ") + (o ? o.ref : v.orderId), metin);

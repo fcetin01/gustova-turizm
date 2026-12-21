@@ -114,9 +114,14 @@ test("dönüş: banka onayı → kayda işlenir, kalan oda bildirimde, sayfaya o
   assert.match(bil[0][0], /ALINDI/); assert.match(bil[0][1], /2\. oda \(2 kişi\) · 200\.000,00 TL/); assert.match(bil[0][1], /Kalan: 1\. oda/); assert.match(bil[0][1], /Ayşe Veli/);
 });
 
-test("dönüş: son oda ödenince 'tüm odalar ödendi' + operatör hatırlatması", async () => {
-  const bil = [];
-  await cagir(sonuc, { method: "POST", body: donus(ENV) }, { env: ENV, fetch: servis(KAYIT(), [], yanit(true, [])), bildir: async (a, b) => bil.push([a, b]) });
+test("dönüş: son oda ödenince 'tüm odalar ödendi' + oda oda yolcular + rezervasyon föyü + operatör hatırlatması", async () => {
+  const bil = [], k = KAYIT();
+  k.rez = ["REZERVASYON FÖYÜ — test", "🏨 MEKKE: Otel A"];
+  k.odalar[0].durum = "odendi"; k.odalar[0].yolcu = { yolcular: ["Ali Veli", "Ece Veli", "Efe Veli"], tel: "0532 000 00 00" };
+  k.odalar[1].durum = "odendi"; k.odalar[1].yolcu = { yolcular: ["Ayşe Veli", "Can Veli"] };
+  await cagir(sonuc, { method: "POST", body: donus(ENV) }, { env: ENV, fetch: servis(k, [], yanit(true, [])), bildir: async (a, b) => bil.push([a, b]) });
+  assert.match(bil[0][1], /1\. oda \(3 kişilik, 300\.000,00 TL\): Ali Veli, Ece Veli, Efe Veli · ödendi/);
+  assert.match(bil[0][1], /REZERVASYON FÖYÜ — test\n🏨 MEKKE: Otel A/);
   assert.match(bil[0][1], /TÜM ODALAR ÖDENDİ/); assert.match(bil[0][1], /Sıradaki iş/);
 });
 
