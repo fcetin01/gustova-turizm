@@ -1,0 +1,124 @@
+// Umre ödeme sayfası (UMRE-OTOMASYON.md A3). GET /umre-odeme/<token> → sayfa; POST → yolcu bilgisi kaydı + QNB 3D (Auth, TL).
+// Tutar ve sipariş bilgisi teklif.gustovaturizm.com'daki kayıttan okunur; tarayıcıdan gelen tutara güvenilmez.
+// Kart bilgisi saklanmaz, kayda ya da hata mesajına yazılmaz.
+const qnb = require("./_qnb");
+const umre = require("./_umre");
+
+const e = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const tl = (x) => Number(x).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const usd = (x) => Number(x).toLocaleString("tr-TR", { maximumFractionDigits: 0 });
+const MESAJ = {
+  ok: ["ok", "Ödemeniz alındı.", "Rezervasyonunuz operatör onayı bekliyor; uçak ve otel yerleri kesinleştiğinde size bilgi vereceğiz."],
+  red: ["hata", "Ödeme tamamlanamadı.", "Bankanız işlemi onaylamadı. Kart bilgilerini kontrol edip yeniden deneyebilir ya da havale ile ödeyebilirsiniz."],
+  kart: ["hata", "Bilgiler eksik ya da hatalı.", "Yolcu adlarını, iletişim bilgilerini ve kart bilgilerini kontrol edin."],
+  banka: ["hata", "Bankaya şu an ulaşılamadı.", "Birkaç dakika sonra yeniden deneyin ya da havale ile ödeyin."],
+  kapali: ["hata", "Kartla ödeme şu an açık değil.", "Havale ile ödeyebilir ya da bize WhatsApp'tan yazabilirsiniz."],
+};
+
+function alanlar(req) {
+  let b = req.body;
+  if (typeof b === "string") b = Object.fromEntries(new URLSearchParams(b));
+  return b && typeof b === "object" ? b : {};
+}
+
+function sayfa(o, durum, kapali) {
+  const odendi = o && o.durum === "odendi";
+  const doldu = o && !odendi && o.son && Date.parse(o.son) < Date.now();
+  const m = MESAJ[odendi ? "ok" : durum];
+  const ust = `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Umre ödeme — GUSTOVA Turizm</title><meta name="theme-color" content="#1F3858">
+<style>
+:root{--lac:#1F3858;--alt:#B5993E;--gri:#5f6b7a;--cz:#ece7da;--zem:#f6f4ee}
+*{box-sizing:border-box}body{margin:0;background:var(--zem);color:var(--lac);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px}.marka{font-weight:800;letter-spacing:3px;color:var(--alt)}
+h1{font-size:26px;line-height:1.2;margin:8px 0 14px}h2{font-size:13px;letter-spacing:2px;color:var(--alt);margin:24px 0 8px}
+.k{background:#fff;border:1.5px solid var(--cz);border-radius:16px;padding:14px 16px}.k p{margin:4px 0}.gri{color:var(--gri);font-size:15px}
+.tut{font-size:34px;font-weight:800;line-height:1.1;margin-top:8px}.tut small{font-size:15px;color:var(--gri);font-weight:600;display:block}
+label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}input{width:100%;font:inherit;padding:11px;border:1.5px solid #d8d4c8;border-radius:10px;background:#fff}
+.iki{display:flex;gap:10px}.iki>div{flex:1}button{width:100%;padding:15px;border:0;border-radius:12px;background:var(--alt);color:#fff;font-family:inherit;font-weight:800;font-size:18px;margin-top:16px;cursor:pointer}
+.ok,.hata{border-radius:14px;padding:12px 14px;margin:0 0 14px}.ok{background:#eaf6ee;border:1.5px solid #b9e0c6}.hata{background:#fdecea;border:1.5px solid #f3c2bd}
+.row{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--cz);font-size:15px}.row:first-child{border:0}.row span{flex:0 0 92px;color:var(--gri)}.row code{flex:1;font:600 15px ui-monospace,Menlo,monospace;word-break:break-all}
+.roz{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}.roz span{font-size:12px;font-weight:700;color:var(--gri);border:1px solid var(--cz);border-radius:8px;padding:3px 8px;background:#fff}
+.imza{font-size:13px;color:var(--gri);text-align:center;margin-top:22px}.imza a{color:var(--lac)}
+</style></head><body><main><div class="marka">GUSTOVA TURİZM</div>`;
+  const alt = `<p class="imza">Fatih Çetin · GUSTOVA Turizm · TÜRSAB A Grubu 18492<br><a href="tel:+905323096001">0532 309 60 01</a> · <a href="https://wa.me/908503024913">WhatsApp 0850 302 49 13</a></p></main></body></html>`;
+  if (!o) return ust + `<h1>Ödeme bağlantısı bulunamadı</h1><p>Bağlantı hatalı ya da süresi dolmuş olabilir. Bize WhatsApp'tan yazın, hemen yardımcı olalım.</p>` + alt;
+  const ozet = `<div class="k"><p><b>${e(o.baslik)}</b></p><p>${e(o.secenek)}. seçenek · ${e(o.secenek_ad)}</p><p class="gri">${e(o.kisi)} kişi</p>${(o.ozet || []).map((x) => `<p class="gri">${e(x)}</p>`).join("")}
+<div class="tut">${tl(o.tutar_tl)} TL<small>${usd(o.usd_toplam)} USD karşılığı · kişi başı ${usd(o.usd_kisi)} USD</small></div></div>`;
+  if (odendi) return ust + `<div class="ok"><b>${m[1]}</b><br>${m[2]}</div><h1>Teşekkür ederiz</h1>${ozet}` + alt;
+  if (doldu) return ust + `<h1>Bu ödeme bağlantısının süresi doldu</h1><p>Uçak ve otel fiyatları değiştiği için ödeme bağlantıları 48 saat geçerlidir. Güncel fiyat için bize WhatsApp'tan yazın.</p>${ozet}` + alt;
+  const yolcular = Array.from({ length: Math.min(o.kisi || 1, 20) }, (_, i) =>
+    `<label>${i + 1}. yolcu — ad soyad (pasaporttaki gibi)</label><input name="y${i}" autocomplete="${i === 0 ? "name" : "off"}" required minlength="3" maxlength="80">`).join("");
+  const kod = "UMRE " + o.token;
+  return ust + (m ? `<div class="${m[0]}"><b>${m[1]}</b><br>${m[2]}</div>` : "") + `<h1>Umre rezervasyonu — ödeme</h1>${ozet}
+<form method="post" action="/api/umre-odeme" autocomplete="on">
+<input type="hidden" name="t" value="${e(o.token)}"><input type="hidden" name="onay" value="1">
+<input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<h2>YOLCULAR</h2><div class="k">${yolcular}
+<label>E-posta</label><input name="eposta" type="email" autocomplete="email" required maxlength="120">
+<label>Cep telefonu</label><input name="tel" type="tel" autocomplete="tel" required maxlength="30" placeholder="05xx xxx xx xx">
+<label>Fatura adı (isteğe bağlı)</label><input name="fatura" maxlength="200" placeholder="Ad soyad ve TCKN ya da şirket unvanı ve VKN"></div>
+<h2>KARTLA ÖDEME</h2><div class="k">${kapali ? `<p>Kartla ödeme şu an açık değil. Aşağıdaki hesaba havale ile ödeyebilirsiniz.</p>` : `
+<label>Kart üzerindeki ad</label><input name="ad" autocomplete="cc-name" required maxlength="50">
+<label>Kart numarası</label><input name="pan" inputmode="numeric" autocomplete="cc-number" required maxlength="23" placeholder="0000 0000 0000 0000">
+<div class="iki"><div><label>Son kullanma</label><input name="skt" inputmode="numeric" autocomplete="cc-exp" required maxlength="5" placeholder="AA/YY"></div>
+<div><label>CVV</label><input name="cvv" inputmode="numeric" autocomplete="cc-csc" required maxlength="4" placeholder="000"></div></div>
+<button type="submit">${tl(o.tutar_tl)} TL öde</button>
+<div class="roz"><span>3D Secure</span><span>QNB altyapısı</span><span>Visa · Mastercard · Troy</span><span>256-bit SSL</span></div>
+<p class="gri">Tek çekim. Kart bilgileriniz bizde saklanmaz; doğrudan bankaya iletilir.</p>`}</div></form>
+<h2>HAVALE / EFT</h2><div class="k">
+<div class="row"><span>Hesap adı</span><code>Gustova Turizm Tic. Ltd. Şti.</code></div>
+<div class="row"><span>QNB · TL</span><code>TR73 0011 1000 0000 0163 9866 18</code></div>
+<div class="row"><span>Tutar</span><code>${tl(o.tutar_tl)} TL</code></div>
+<div class="row"><span>Açıklama</span><code>${e(kod)}</code></div>
+<p class="gri">Havale yaptıysanız dekontu WhatsApp'tan iletmeniz yeterli.</p></div>
+<p class="gri" style="margin-top:16px">Ödemeniz alındıktan sonra rezervasyonunuz operatör onayına gider; uçak ve otel yerleri kesinleştiğinde size bilgi veririz. Bu bağlantı ${new Date(o.son).toLocaleString("tr-TR", { timeZone: "Europe/Istanbul", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })} tarihine kadar geçerlidir.</p>` + alt;
+}
+
+const html = (res, kod, govde) => { res.statusCode = kod; res.setHeader("Content-Type", "text/html; charset=utf-8"); res.end(govde); };
+const geri = (res, t, kod) => { res.statusCode = 303; res.setHeader("Location", "/umre-odeme/" + encodeURIComponent(t || "") + "?odeme=" + kod); res.end(); };
+
+async function handler(req, res, deps = {}) {
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-Robots-Tag", "noindex");
+  const env = deps.env || process.env, f = deps.fetch || fetch;
+  if (req.method === "GET") {
+    const q = req.query || Object.fromEntries(new URL(req.url, "http://x").searchParams);
+    const t = String(q.t || "").toUpperCase();
+    let o = null; try { o = await umre.oku(env, t, f); } catch (er) { console.error("ödeme kaydı", er.message); }
+    return html(res, o ? 200 : 404, sayfa(o, String(q.odeme || ""), !qnb.hazir(qnb.config(env))));
+  }
+  if (req.method !== "POST") { res.statusCode = 405; res.setHeader("Allow", "GET, POST"); return res.end(); }
+
+  const b = alanlar(req);
+  const t = String(b.t || "").toUpperCase();
+  if (!umre.TOKEN.test(t)) return geri(res, t, "kapali");
+  if (String(b.web || "")) return geri(res, t, "kart");
+  let o; try { o = await umre.oku(env, t, f); } catch (er) { return geri(res, t, "banka"); }
+  if (!o || o.durum !== "acik" || !(o.tutar_tl > 0) || (o.son && Date.parse(o.son) < Date.now())) return geri(res, t, "kapali");
+
+  const yolcular = Array.from({ length: Math.min(o.kisi || 1, 20) }, (_, i) => String(b["y" + i] || "").replace(/[^\p{L} .'-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 80));
+  const eposta = String(b.eposta || "").trim().slice(0, 120), tel = String(b.tel || "").replace(/[^\d+ ]/g, "").trim().slice(0, 30);
+  const pan = String(b.pan || "").replace(/\D/g, ""), skt = String(b.skt || "").replace(/\D/g, ""), cvv = String(b.cvv || "").replace(/\D/g, "");
+  const ad = String(b.ad || "").replace(/[^\p{L} .'-]/gu, "").trim().slice(0, 50);
+  const ay = +skt.slice(0, 2), yil = 2000 + +skt.slice(2, 4), simdi = new Date();
+  const sktOk = skt.length === 4 && ay >= 1 && ay <= 12 && (yil > simdi.getFullYear() || (yil === simdi.getFullYear() && ay >= simdi.getMonth() + 1));
+  if (yolcular.some((y) => y.length < 3) || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(eposta) || tel.replace(/\D/g, "").length < 10
+      || pan.length < 15 || pan.length > 19 || !qnb.luhn(pan) || !sktOk || !/^\d{3,4}$/.test(cvv) || ad.length < 3 || b.onay !== "1")
+    return geri(res, t, "kart");
+
+  const c = qnb.config(env);
+  if (!qnb.hazir(c)) return geri(res, t, "kapali");
+  try { await umre.yolcu(env, t, { yolcular, eposta, tel, fatura: String(b.fatura || "").trim().slice(0, 200) }, f); }
+  catch (er) { console.error("yolcu kaydı", er.message); return geri(res, t, "banka"); }
+
+  const orderId = "GU" + t + Date.now().toString(36).toUpperCase();
+  const host = deps.host || "https://www.gustovaturizm.com";
+  const r = await qnb.baslat(env, { orderId, tutarTl: o.tutar_tl, donusUrl: host + "/api/umre-odeme-sonuc", kart: { ad, pan, skt, cvv } }, f);
+  if (!r.ok) { console.error("3D başlatılamadı", t, orderId, r.mesaj); return geri(res, t, "banka"); }
+  html(res, 200, r.html);
+}
+
+module.exports = handler;
+module.exports.handler = handler;
+module.exports.sayfa = sayfa;
