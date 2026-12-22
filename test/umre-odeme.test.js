@@ -154,3 +154,14 @@ test("pasaport: ödenen odanın yolcularına yükleme kutusu; yükleme teklif su
   }
   assert.strictEqual(iz.length, 1);
 });
+
+test("dönüş: ödeme e-postası adım adım iş bağlantılarıyla başlar (HTML düğmeler)", async () => {
+  const bil = [], k = KAYIT();
+  const adimlar = [{ key: "odeme", ad: "Ödeme tamamlandı", tamam: true, url: "u0" },
+    { key: "ucus", ad: "Uçak biletleri alındı", tamam: false, url: "https://teklif.gustovaturizm.com/crm/alis/" + T + "?is=ucus#ucus" }];
+  await cagir(sonuc, { method: "POST", body: donus(ENV) }, { env: ENV, fetch: servis(k, [], (b, kk) => ({ ...yanit(true, [])(b, kk), adimlar })), bildir: async (a, b, h) => bil.push([a, b, h]) });
+  assert.match(bil[0][1], /^YAPILACAKLAR/);
+  assert.match(bil[0][1], /2\. Uçak biletleri alındı\n   https:\/\/teklif\.gustovaturizm\.com\/crm\/alis\/ABCDEFGH23\?is=ucus/);
+  assert.match(bil[0][2], /<a href="https:\/\/teklif\.gustovaturizm\.com\/crm\/alis\/ABCDEFGH23\?is=ucus#ucus"/);
+  assert.match(bil[0][2], /✅ Ödeme tamamlandı/);
+});

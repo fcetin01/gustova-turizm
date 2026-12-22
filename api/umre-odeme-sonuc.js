@@ -40,7 +40,19 @@ async function handler(req, res, deps = {}) {
     o && (o.rez || []).length ? "\n" + o.rez.join("\n") : "",
     ok && o && !s.kalan.length ? "\nSıradaki iş: uçak + otel + vize + tren + transfer rezervasyonu (operatör onayı). Alış fiyatlarını teklif maliyetiyle karşılaştır." : "",
   ].filter(Boolean).join("\n");
-  await bil((ok ? "💳 UMRE ÖDEMESİ ALINDI — " : v.ok ? "⚠️ Umre ödemesi KONTROL ET — " : "⚠️ Umre kart ödemesi olmadı — ") + (o ? o.ref : v.orderId), metin);
+  // Adım adım yönlendirme (Fatih 22.12.2026): her iş tıklanınca CRM'de o adım açılır; yapılır, fiyat yazılır, sıradakine geçilir.
+  const adimlar = ok && s && Array.isArray(s.adimlar) ? s.adimlar : [];
+  const adimMetin = adimlar.length ? "YAPILACAKLAR — sırayla tıkla, işi yap, fiyatı yaz:\n" + adimlar.map((a, i) =>
+    (a.tamam ? "✅ " : (i + 1) + ". ") + a.ad + (a.tamam ? "" : "\n   " + a.url)).join("\n") + "\n" : "";
+  const konu = (ok ? "💳 UMRE ÖDEMESİ ALINDI — " : v.ok ? "⚠️ Umre ödemesi KONTROL ET — " : "⚠️ Umre kart ödemesi olmadı — ") + (o ? o.ref : v.orderId);
+  const kac = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const html = adimlar.length ? `<div style="font:15px/1.5 -apple-system,Segoe UI,Arial,sans-serif;color:#1F3858;max-width:620px">
+<h2 style="margin:0 0 8px">Yapılacaklar — adım adım</h2><p style="margin:0 0 12px;color:#5f6b7a">Sırayla tıkla: işi yap, tedarikçi ve fiyatı yaz, “Tamamlandı”ya bas; sayfa seni sıradaki adıma götürür.</p>
+${adimlar.map((a, i) => a.tamam
+    ? `<div style="padding:8px 12px;margin:6px 0;border-radius:10px;background:#eaf6ee;color:#17663a">✅ ${kac(a.ad)}</div>`
+    : `<a href="${kac(a.url)}" style="display:block;padding:12px 14px;margin:6px 0;border-radius:10px;background:#fff;border:1.5px solid #B5993E;color:#1F3858;text-decoration:none;font-weight:700">${i + 1}. ${kac(a.ad)} →</a>`).join("")}
+<pre style="white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace;background:#f6f4ee;border-radius:10px;padding:12px;margin-top:18px">${kac(metin)}</pre></div>` : undefined;
+  await bil(konu, adimMetin ? adimMetin + "\n" + metin : metin, html);
 
   res.statusCode = 303;
   res.setHeader("Location", umre.TOKEN.test(t) ? "/umre-odeme/" + t + "?odeme=" + (ok ? "ok" : "red") : "/");
