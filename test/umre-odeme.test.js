@@ -189,3 +189,9 @@ test("ödendi sayfası: tutar kartı yok, kısa program özeti var, fiyat/maliye
   assert.match(res.body, /PROGRAMINIZ/); assert.match(res.body, /Otel A/); assert.match(res.body, /5 Şub → 8 Şub · 3 gece · Kahvaltı ve akşam yemeği/);
   assert.doesNotMatch(res.body, /Teklifteki|kâr|606|23\.357|Deneme kaydı|class="tut"|Yarım pansiyon/);
 });
+
+test("dönüş: müşteri onay e-postası durumu bildirime yazılır", async () => {
+  const bil = [], k = KAYIT();
+  await cagir(sonuc, { method: "POST", body: donus(ENV) }, { env: ENV, fetch: servis(k, [], (b, kk) => ({ ...yanit(true, [])(b, kk), musteri_eposta: { ok: false, kime: "a@b.com", hata: "E_SENDER_NOT_VERIFIED" } })), bildir: async (a, b) => bil.push([a, b]) });
+  assert.match(bil[0][1], /müşteriye ödeme onayı e-postası gitmedi \(E_SENDER_NOT_VERIFIED\)/);
+});

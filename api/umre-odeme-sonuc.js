@@ -31,6 +31,7 @@ async function handler(req, res, deps = {}) {
     o ? (s.kalan.length ? "Kalan: " + s.kalan.map((n) => n + ". oda").join(", ") + " (henüz ödenmedi)" : "TÜM ODALAR ÖDENDİ · toplam " + tl(o.tutar_tl) + " TL") : "",
     (y.yolcular || []).length ? "Yolcular: " + y.yolcular.join(", ") : "",
     y.eposta ? "E-posta: " + y.eposta : "", y.tel ? "Telefon: " + y.tel : "", y.fatura ? "Fatura: " + y.fatura : "",
+    s && s.musteri_eposta ? (s.musteri_eposta.ok ? "Müşteriye ödeme onayı e-postası gönderildi (" + s.musteri_eposta.kime + ", cc burcu@)." : "UYARI: müşteriye ödeme onayı e-postası gitmedi (" + (s.musteri_eposta.hata || "?") + ") — gerekirse elle yaz.") : "",
     "Banka sipariş no: " + v.orderId, "Onay kodu: " + (v.authCode || "-"), "Banka kodu: " + (v.kod || "-") + (v.mesaj ? " · " + v.mesaj : ""),
     v.imzaOk ? "" : "UYARI: banka imzası doğrulanamadı — POS panelinden kontrol edin.",
     v.ok && s && !s.tutarOk ? "UYARI: banka onayladı ama tutar/oda kaydı uyuşmuyor — POS panelinden kontrol edin." : "",
