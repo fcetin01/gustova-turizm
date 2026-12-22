@@ -25,6 +25,36 @@ function alanlar(req) {
   return b && typeof b === "object" ? b : {};
 }
 
+const AYLAR = ["", "Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
+const tarihYaz = (iso) => { const [y, a, g] = String(iso || "").split("-").map(Number); return y ? `${g} ${AYLAR[a]} ${y}` : ""; };
+
+// Ödenen odaların yolcuları için pasaport fotoğrafı + son geçerlilik tarihi (Fatih 22.12.2026). Görsel tarayıcıda küçültülür.
+function pasaportBolumu(o) {
+  const odenen = (o.odalar || []).filter((x) => x.durum === "odendi");
+  if (!odenen.length) return "";
+  const pp = o.pasaportlar || {}, gidis = (o.tarih || {}).gidis || "";
+  const kisiler = odenen.flatMap((x) => Array.from({ length: x.kisi }, (_, i) => ({ oda: x.no, i, ad: ((x.yolcu || {}).yolcular || [])[i] || `${i + 1}. yolcu`, p: pp[x.no + "_" + i] })));
+  const eksik = kisiler.filter((k) => !k.p || k.p.yetersiz).length;
+  return `<h2>PASAPORT FOTOĞRAFLARI</h2><div class="k"><p><b>${eksik ? "İşlemlere başlayabilmemiz için pasaport fotoğrafları gerekiyor." : "Tüm pasaportlar alındı, teşekkür ederiz."}</b></p>
+<p class="gri">Vize, uçak bileti ve otel kayıtları pasaporttaki bilgilere göre yapılır. Pasaportun fotoğraflı sayfasının tamamı görünecek, okunaklı ve ışık yansımasız bir fotoğrafını yükleyin.${gidis ? ` Suudi Arabistan girişte pasaportun en az 6 ay geçerli olmasını ister; gidiş tarihiniz ${tarihYaz(gidis)}.` : ""}</p>
+${kisiler.map((k) => `<div class="pp" data-oda="${k.oda}" data-i="${k.i}"><div class="ust"><b>${e(k.ad)}</b><span class="dur">${k.p ? (k.p.yetersiz ? '<em class="u">⚠ süre yetersiz</em>' : "✓ alındı") : "bekleniyor"}</span></div>
+<label>Pasaportun son geçerlilik tarihi</label><input type="date" class="skt" value="${e(k.p ? k.p.skt : "")}">
+<label>Pasaport fotoğrafı</label><input type="file" class="dosya" accept="image/*">
+<button type="button" class="yukle">${k.p ? "Yeniden yükle" : "Yükle"}</button><p class="msj gri">${k.p && k.p.yetersiz ? '<b class="u">Bu pasaportun süresi yetersiz.</b> Lütfen pasaportu yenileyip yeni pasaportun fotoğrafını buradan yükleyin.' : ""}</p></div>`).join("")}</div>
+<script>(function(){var T=${JSON.stringify(o.token)},G=${JSON.stringify(gidis)};
+function ay(a,b){var x=new Date(a+"T00:00:00Z"),y=new Date(b+"T00:00:00Z"),m=(y.getUTCFullYear()-x.getUTCFullYear())*12+(y.getUTCMonth()-x.getUTCMonth());if(y.getUTCDate()<x.getUTCDate())m--;return m}
+function kucult(f,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85))};im.onerror=function(){cb(null)};im.src=r.result};r.readAsDataURL(f)}
+document.querySelectorAll(".pp").forEach(function(d){var b=d.querySelector(".yukle"),m=d.querySelector(".msj");b.onclick=function(){var s=d.querySelector(".skt").value,f=d.querySelector(".dosya").files[0];
+if(!s){m.textContent="Son geçerlilik tarihini girin.";return}if(!f){m.textContent="Pasaport fotoğrafını seçin.";return}
+if(G&&ay(G,s)<6&&!confirm("Bu pasaportun süresi gidiş tarihinden itibaren 6 aydan az görünüyor. Suudi Arabistan girişte en az 6 ay geçerlilik ister. Yine de yüklemek istiyor musunuz?"))return;
+b.disabled=true;m.textContent="Yükleniyor…";kucult(f,function(g){if(!g){m.textContent="Fotoğraf okunamadı, başka bir fotoğraf deneyin.";b.disabled=false;return}
+fetch("/api/umre-pasaport",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:T,oda:+d.dataset.oda,i:+d.dataset.i,skt:s,gorsel:g})}).then(function(r){return r.json()}).then(function(j){b.disabled=false;
+if(!j.ok){m.textContent="Yüklenemedi. Fotoğrafı yeniden deneyin ya da WhatsApp'tan gönderin.";return}
+d.querySelector(".dur").innerHTML=j.yetersiz?'<em class="u">⚠ süre yetersiz</em>':"✓ alındı";b.textContent="Yeniden yükle";
+m.innerHTML=j.yetersiz?'<b class="u">Pasaportunuzun süresi yetersiz ('+j.kalan_ay+' ay).</b> Lütfen pasaportunuzu yenileyip yeni pasaportun fotoğrafını buradan yükleyin. Sorunuz olursa WhatsApp\'tan yazın.':"Alındı. "+(j.yuklenen>=j.gerekli?"Tüm pasaportlar tamam, işlemlere başlıyoruz.":(j.gerekli-j.yuklenen)+" yolcunun pasaportu bekleniyor.")
+}).catch(function(){b.disabled=false;m.textContent="Bağlantı hatası, yeniden deneyin."})})}})})();</script>`;
+}
+
 function sayfa(o, durum, kapali) {
   const odendi = o && o.durum === "odendi";
   if (durum === "ok" && o && o.durum === "kismi") durum = "kismi";
@@ -47,6 +77,8 @@ label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}input{width
 .oda{background:#fff;border:1.5px solid var(--cz);border-radius:16px;padding:12px 16px;margin-bottom:10px}.oda.sec{border-color:var(--alt);box-shadow:0 0 0 1px var(--alt)}
 .oda .ust{display:flex;align-items:center;gap:10px;margin:0;font-size:17px;cursor:pointer}.oda .ust input{width:22px;height:22px;flex:0 0 22px;accent-color:#B5993E}.oda .ust span{margin-left:auto;font-weight:800;white-space:nowrap}
 .oda .adlar{display:none;margin-top:6px}.oda.sec .adlar{display:block}.oda.bitti{opacity:.6}.oda.bitti span{color:#17663a;margin-left:auto;font-weight:800}
+.pp{border-top:1px solid var(--cz);padding:10px 0 4px}.pp:first-of-type{border:0}.pp .ust{display:flex;gap:8px}.pp .dur{margin-left:auto;font-weight:700;font-size:14px;color:#17663a}.u{color:#b42318;font-style:normal}
+.pp button{margin-top:10px;padding:11px;font-size:16px}
 .imza{font-size:13px;color:var(--gri);text-align:center;margin-top:22px}.imza a{color:var(--lac)}
 </style></head><body><main><div class="marka">GUSTOVA TURİZM</div>`;
   const alt = `<p class="imza">Fatih Çetin · GUSTOVA Turizm · TÜRSAB A Grubu 18492<br><a href="tel:+905323096001">0532 309 60 01</a> · <a href="https://wa.me/908503024913">WhatsApp 0850 302 49 13</a></p></main></body></html>`;
@@ -54,7 +86,7 @@ label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}input{width
   const ozet = `<div class="k"><p><b>${e(o.baslik)}</b></p><p>${e(o.secenek)}. seçenek · ${e(o.secenek_ad)}</p><p class="gri">${e(o.kisi)} kişi</p>${(o.ozet || []).map((x) => `<p class="gri">${e(x)}</p>`).join("")}
 <div class="tut">${tl(o.tutar_tl)} TL<small>toplam · ${usd(o.usd_toplam)} USD karşılığı · kişi başı ${usd(o.usd_kisi)} USD</small></div></div>`;
   const odalar = o.odalar || [];
-  if (odendi) return ust + `<div class="ok"><b>${m[1]}</b><br>${m[2]}</div><h1>Teşekkür ederiz</h1>${ozet}` + alt;
+  if (odendi) return ust + `<div class="ok"><b>${m[1]}</b><br>${m[2]}</div><h1>Teşekkür ederiz</h1>${pasaportBolumu(o)}${ozet}` + alt;
   if (doldu) return ust + `<h1>Bu ödeme bağlantısının süresi doldu</h1><p>Uçak ve otel fiyatları değiştiği için ödeme bağlantıları 48 saat geçerlidir. Güncel fiyat için bize WhatsApp'tan yazın.</p>${ozet}` + alt;
   const odaHtml = odalar.map((x) => x.durum === "odendi"
     ? `<div class="oda bitti"><div class="ust"><b>${x.no}. oda · ${x.kisi} kişilik</b><span>Ödendi</span></div></div>`
@@ -63,7 +95,7 @@ label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}input{width
       `<label>${i + 1}. yolcu — ad soyad (pasaporttaki gibi)</label><input name="y${x.no}_${i}" maxlength="80"${x.no === 1 && i === 0 ? ' autocomplete="name"' : ""}>`).join("")}</div></div>`).join("");
   const acik = odalar.filter((x) => x.durum !== "odendi");
   const kod = "UMRE " + o.token;
-  return ust + (m ? `<div class="${m[0]}"><b>${m[1]}</b><br>${m[2]}</div>` : "") + `<h1>Umre rezervasyonu — ödeme</h1>${ozet}
+  return ust + (m ? `<div class="${m[0]}"><b>${m[1]}</b><br>${m[2]}</div>` : "") + `<h1>Umre rezervasyonu — ödeme</h1>${pasaportBolumu(o)}${ozet}
 <form method="post" action="/api/umre-odeme" autocomplete="on">
 <input type="hidden" name="t" value="${e(o.token)}"><input type="hidden" name="onay" value="1">
 <input name="web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">

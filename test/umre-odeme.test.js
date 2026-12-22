@@ -4,6 +4,7 @@ const assert = require("node:assert");
 const qnb = require("../api/_qnb");
 const ode = require("../api/umre-odeme");
 const sonuc = require("../api/umre-odeme-sonuc");
+const pasaport = require("../api/umre-pasaport");
 
 const ENV = { QNB_ENV: "prod", QNB_MERCHANT_ID: "M1", QNB_USER_CODE: "U1", QNB_USER_PASS: "P1", QNB_MERCHANT_PASS: "K1", QNB_RELAY_KEY: "R1", KART_KEY: "KK" };
 const T = "ABCDEFGH23";
@@ -135,4 +136,21 @@ test("dönüş: imza bozuk / ret kodu → ödendi sayılmaz; kayıt tutarı redd
   const res = await cagir(sonuc, { method: "POST", body: donus(ENV, { PurchAmount: "1.00" }) },
     { env: ENV, fetch: servis(KAYIT(), [], (b, k) => ({ ...yanit(false, [1, 2])(b, k), tutarOk: false })), bildir: async (a, b) => bil.push([a, b]) });
   assert.match(res.headers.location, /odeme=red/); assert.match(bil[0][0], /KONTROL ET/); assert.match(bil[0][1], /uyuşmuyor/);
+});
+
+test("pasaport: ödenen odanın yolcularına yükleme kutusu; yükleme teklif sunucusuna aktarılır, bozuk istek gitmez", async () => {
+  const k = { ...KAYIT(), durum: "kismi", tarih: { gidis: "2027-02-05", donus: "2027-02-16" }, pasaportlar: { "2_1": { skt: "2027-06-20", yetersiz: true } } };
+  k.odalar[1].durum = "odendi"; k.odalar[1].yolcu = { yolcular: ["Ayşe Veli", "Can Veli"] };
+  let res = await cagir(ode, { method: "GET", query: { t: T } }, { env: ENV, fetch: servis(k, []) });
+  assert.match(res.body, /PASAPORT FOTOĞRAFLARI/); assert.strictEqual((res.body.match(/class="pp"/g) || []).length, 2);
+  assert.match(res.body, /5 Şubat 2027/); assert.match(res.body, /Bu pasaportun süresi yetersiz/);
+  const iz = [];
+  const f = async (url, o) => { iz.push({ url, body: JSON.parse(o.body) }); return { ok: true, status: 200, json: async () => ({ ok: true, yetersiz: false, kalan_ay: 50, yuklenen: 1, gerekli: 2 }) }; };
+  const g = "data:image/jpeg;base64," + "A".repeat(40000);
+  res = await cagir(pasaport, { method: "POST", body: { t: T, oda: 2, i: 0, skt: "2031-05-01", gorsel: g } }, { env: ENV, fetch: f });
+  assert.strictEqual(res.statusCode, 200); assert.strictEqual(iz[0].url, "https://teklif.gustovaturizm.com/odeme/" + T + "/pasaport"); assert.strictEqual(iz[0].body.oda, 2);
+  for (const b of [{ t: T, oda: 2, i: 0, skt: "01.05.2031", gorsel: g }, { t: T, oda: 2, i: 0, skt: "2031-05-01", gorsel: "data:text/html;base64,AAAA" }, { t: "kisa", oda: 2, i: 0, skt: "2031-05-01", gorsel: g }]) {
+    res = await cagir(pasaport, { method: "POST", body: b }, { env: ENV, fetch: f }); assert.strictEqual(res.statusCode, 400);
+  }
+  assert.strictEqual(iz.length, 1);
 });
