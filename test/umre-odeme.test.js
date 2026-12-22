@@ -147,9 +147,9 @@ test("pasaport: ödenen odanın yolcularına yükleme kutusu; yükleme teklif su
   const iz = [];
   const f = async (url, o) => { iz.push({ url, body: JSON.parse(o.body) }); return { ok: true, status: 200, json: async () => ({ ok: true, yetersiz: false, kalan_ay: 50, yuklenen: 1, gerekli: 2 }) }; };
   const g = "data:image/jpeg;base64," + "A".repeat(40000);
-  res = await cagir(pasaport, { method: "POST", body: { t: T, oda: 2, i: 0, skt: "2031-05-01", gorsel: g } }, { env: ENV, fetch: f });
+  res = await cagir(pasaport, { method: "POST", body: { t: T, oda: 2, i: 0, skt: "2031-05-01", kvkk: true, gorsel: g } }, { env: ENV, fetch: f });
   assert.strictEqual(res.statusCode, 200); assert.strictEqual(iz[0].url, "https://teklif.gustovaturizm.com/odeme/" + T + "/pasaport"); assert.strictEqual(iz[0].body.oda, 2);
-  for (const b of [{ t: T, oda: 2, i: 0, skt: "01.05.2031", gorsel: g }, { t: T, oda: 2, i: 0, skt: "2031-05-01", gorsel: "data:text/html;base64,AAAA" }, { t: "kisa", oda: 2, i: 0, skt: "2031-05-01", gorsel: g }]) {
+  for (const b of [{ t: T, oda: 2, i: 0, skt: "01.05.2031", kvkk: true, gorsel: g }, { t: T, oda: 2, i: 0, skt: "2031-05-01", kvkk: true, gorsel: "data:text/html;base64,AAAA" }, { t: "kisa", oda: 2, i: 0, skt: "2031-05-01", kvkk: true, gorsel: g }]) {
     res = await cagir(pasaport, { method: "POST", body: b }, { env: ENV, fetch: f }); assert.strictEqual(res.statusCode, 400);
   }
   assert.strictEqual(iz.length, 1);
@@ -170,7 +170,7 @@ test("vesikalık: tarihsiz kabul edilir, tur=vesika ile aktarılır; ayrı foto�
   const pasaport = require("../api/umre-pasaport");
   const giden = [];
   const f = async (url, o) => { giden.push([url, JSON.parse(o.body)]); return { ok: true, status: 200, json: async () => ({ ok: true }) }; };
-  const res = await cagir(pasaport, { method: "POST", body: { t: T, oda: 1, i: 0, tur: "vesika", gorsel: "data:image/jpeg;base64,AAAA" } }, { env: ENV, fetch: f });
+  const res = await cagir(pasaport, { method: "POST", body: { t: T, oda: 1, i: 0, tur: "vesika", kvkk: true, gorsel: "data:image/jpeg;base64,AAAA" } }, { env: ENV, fetch: f });
   assert.equal(res.statusCode, 200);
   assert.equal(giden[0][1].tur, "vesika");
   assert.equal(giden[0][1].skt, undefined);
@@ -194,4 +194,14 @@ test("dönüş: müşteri onay e-postası durumu bildirime yazılır", async () 
   const bil = [], k = KAYIT();
   await cagir(sonuc, { method: "POST", body: donus(ENV) }, { env: ENV, fetch: servis(k, [], (b, kk) => ({ ...yanit(true, [])(b, kk), musteri_eposta: { ok: false, kime: "a@b.com", hata: "E_SENDER_NOT_VERIFIED" } })), bildir: async (a, b) => bil.push([a, b]) });
   assert.match(bil[0][1], /müşteriye ödeme onayı e-postası gitmedi \(E_SENDER_NOT_VERIFIED\)/);
+});
+
+test("pasaport: açık rıza (kvkk) olmadan görsel kabul edilmez; sayfada onay kutusu var", async () => {
+  const pasaport = require("../api/umre-pasaport");
+  let giden = 0;
+  const f = async () => { giden++; return { ok: true, status: 200, json: async () => ({ ok: true }) }; };
+  const red = await cagir(pasaport, { method: "POST", body: { t: T, oda: 1, i: 0, skt: "2030-01-01", gorsel: "data:image/jpeg;base64,AAAA" } }, { env: ENV, fetch: f });
+  assert.equal(red.statusCode, 400); assert.equal(giden, 0);
+  const ok = await cagir(pasaport, { method: "POST", body: { t: T, oda: 1, i: 0, skt: "2030-01-01", kvkk: true, gorsel: "data:image/jpeg;base64,AAAA" } }, { env: ENV, fetch: f });
+  assert.equal(ok.statusCode, 200);
 });

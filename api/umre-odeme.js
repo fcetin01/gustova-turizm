@@ -38,6 +38,7 @@ function pasaportBolumu(o) {
   const rozet = (k) => !k.p ? '<span class="rz bek">Bekleniyor</span>' : k.p.yetersiz ? '<span class="rz kir">Süre yetersiz</span>' : '<span class="rz tam">Alındı</span>';
   return `<style>
 .ppg{background:#fff;border:1.5px solid var(--cz);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.kv{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:10px 12px;background:#faf8f2;border:1px solid var(--cz);border-radius:12px;font-size:14px;font-weight:500;line-height:1.45;cursor:pointer}.kv input{width:22px;height:22px;flex:0 0 22px;margin:1px 0 0;accent-color:#B5993E}.kv.uyar{border-color:#b42318;background:#fdecea}
 .ppg h3{font-size:18px;margin:0 0 2px}.ppg .alt{color:var(--gri);font-size:14px;margin:0}
 .ppk{background:#fff;border:1.5px solid var(--cz);border-radius:18px;margin-bottom:16px;overflow:hidden}
 .ppk .bas{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#faf8f2;border-bottom:1.5px solid var(--cz)}
@@ -56,7 +57,8 @@ function pasaportBolumu(o) {
 </style>
 <h2>PASAPORT VE FOTOĞRAF</h2>
 <div class="ppg"><h3>${eksik ? "İşlemlere başlamak için her yolcunun pasaportu gerekiyor" : "Tüm pasaportlar alındı, teşekkür ederiz"}</h3>
-<p class="alt">Vize, uçak bileti ve otel kayıtları pasaporttaki bilgilere göre yapılır.${gidis ? ` Suudi Arabistan girişte pasaportun en az 6 ay geçerli olmasını ister; gidiş tarihiniz ${tarihYaz(gidis)}.` : ""}</p></div>
+<p class="alt">Vize, uçak bileti ve otel kayıtları pasaporttaki bilgilere göre yapılır.${gidis ? ` Suudi Arabistan girişte pasaportun en az 6 ay geçerli olmasını ister; gidiş tarihiniz ${tarihYaz(gidis)}.` : ""}</p>
+<label class="kv"><input type="checkbox" id="kvkk"${o.kvkk ? " checked" : ""}><span>Pasaport ve fotoğrafların vize, uçak bileti ve otel kayıtları için işlenmesine ve bu amaçla yurt dışındaki otel, havayolu ve vize makamlarıyla paylaşılmasına açık rıza veriyorum. <a href="/gizlilik.html" target="_blank" rel="noopener">Aydınlatma Metni</a></span></label></div>
 ${kisiler.map((k) => `<div class="ppk" data-oda="${k.oda}" data-i="${k.i}">
 <div class="bas"><div><b>${e(k.ad)}</b><small>${k.oda}. oda</small></div><span class="dur">${rozet(k)}</span></div>
 <div class="blk"><div class="bb"><span class="no">1</span><b>Pasaport</b></div>
@@ -79,17 +81,18 @@ document.querySelectorAll(".ppk").forEach(function(d){var oda=+d.dataset.oda,i=+
 function yolla(veri){return fetch("/api/umre-pasaport",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(veri)}).then(function(r){return r.json()})}
 function oku(f,en){return new Promise(function(ok){kucult(f,ok,en)})}
 b.onclick=function(){var s=d.querySelector(".skt").value,pf=d.querySelector(".dosya").files[0],vf=d.querySelector(".vdosya").files[0],var_=d.querySelector(".dur .tam");
-gm.textContent="";pm.textContent="";vm.textContent="";
+gm.textContent="";pm.textContent="";vm.textContent="";var kv=document.getElementById("kvkk");
+if(!kv.checked){kv.parentNode.classList.add("uyar");kv.parentNode.scrollIntoView({block:"center"});gm.textContent="Göndermek için yukarıdaki onay kutusunu işaretleyin.";return}kv.parentNode.classList.remove("uyar");
 if(!pf&&!vf){gm.textContent=var_?"Değiştirmek istediğiniz fotoğrafı seçin.":"Pasaport fotoğrafını seçin.";return}
 if(pf&&!s){pm.textContent="Son geçerlilik tarihini girin.";return}
 if(!pf&&!var_){pm.textContent="Pasaport fotoğrafını seçin.";return}
 if(pf&&G&&ay(G,s)<6&&!confirm("Bu pasaportun süresi gidiş tarihinden itibaren 6 aydan az görünüyor. Suudi Arabistan girişte en az 6 ay geçerlilik ister. Yine de göndermek istiyor musunuz?"))return;
 b.disabled=true;b.textContent="Gönderiliyor…";var son={};
 var is=Promise.resolve();
-if(pf)is=is.then(function(){return oku(pf)}).then(function(g){if(!g)throw"okunamadi";return yolla({t:T,oda:oda,i:i,skt:s,gorsel:g})}).then(function(j){if(!j.ok)throw"pasaport";son.p=j;
+if(pf)is=is.then(function(){return oku(pf)}).then(function(g){if(!g)throw"okunamadi";return yolla({t:T,oda:oda,i:i,skt:s,kvkk:true,gorsel:g})}).then(function(j){if(!j.ok)throw"pasaport";son.p=j;
 d.querySelector(".dur").innerHTML=j.yetersiz?'<span class="rz kir">Süre yetersiz</span>':'<span class="rz tam">Alındı</span>';
 pm.innerHTML=j.yetersiz?'<b class="u">Pasaportunuzun süresi yetersiz ('+j.kalan_ay+' ay).</b> Lütfen pasaportunuzu yenileyip yeni pasaportun fotoğrafını gönderin.':"Pasaport alındı."});
-if(vf)is=is.then(function(){return oku(vf,1200)}).then(function(g){if(!g)throw"okunamadi";return yolla({t:T,oda:oda,i:i,tur:"vesika",gorsel:g})}).then(function(j){if(!j.ok)throw"vesika";
+if(vf)is=is.then(function(){return oku(vf,1200)}).then(function(g){if(!g)throw"okunamadi";return yolla({t:T,oda:oda,i:i,tur:"vesika",kvkk:true,gorsel:g})}).then(function(j){if(!j.ok)throw"vesika";
 d.querySelector(".vdur").textContent="Alındı";vm.textContent="Fotoğraf alındı."});
 is.then(function(){b.disabled=false;b.textContent="Yeniden gönder";d.querySelector(".dosya").value="";d.querySelector(".vdosya").value="";
 gm.textContent=son.p&&!son.p.yetersiz?(son.p.yuklenen>=son.p.gerekli?"Teşekkür ederiz. Tüm pasaportlar tamam, işlemlere başlıyoruz.":"Teşekkür ederiz. "+(son.p.gerekli-son.p.yuklenen)+" yolcunun pasaportu bekleniyor."):son.p?"":"Teşekkür ederiz."})
