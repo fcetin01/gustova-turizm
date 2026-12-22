@@ -165,3 +165,15 @@ test("dönüş: ödeme e-postası adım adım iş bağlantılarıyla başlar (HT
   assert.match(bil[0][2], /<a href="https:\/\/teklif\.gustovaturizm\.com\/crm\/alis\/ABCDEFGH23\?is=ucus#ucus"/);
   assert.match(bil[0][2], /✅ Ödeme tamamlandı/);
 });
+
+test("vesikalık: tarihsiz kabul edilir, tur=vesika ile aktarılır; ödeme sayfasında isteğe bağlı alan var", async () => {
+  const pasaport = require("../api/umre-pasaport");
+  const giden = [];
+  const f = async (url, o) => { giden.push([url, JSON.parse(o.body)]); return { ok: true, status: 200, json: async () => ({ ok: true }) }; };
+  const res = await cagir(pasaport, { method: "POST", body: { t: T, oda: 1, i: 0, tur: "vesika", gorsel: "data:image/jpeg;base64,AAAA" } }, { env: ENV, fetch: f });
+  assert.equal(res.statusCode, 200);
+  assert.equal(giden[0][1].tur, "vesika");
+  assert.equal(giden[0][1].skt, undefined);
+  const red = await cagir(pasaport, { method: "POST", body: { t: T, oda: 1, i: 0, gorsel: "data:image/jpeg;base64,AAAA" } }, { env: ENV, fetch: f });
+  assert.equal(red.statusCode, 400);
+});
