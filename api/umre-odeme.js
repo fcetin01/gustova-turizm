@@ -52,7 +52,7 @@ function pasaportBolumu(o) {
 .blk input[type=date]+.sec{margin-top:12px}.sec:active{background:#f4f1e8}.sec input{display:none}.sec .on{width:56px;height:56px;flex:0 0 56px;border-radius:10px;background:#eeeae0 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--gri);font-size:26px;font-weight:400}
 .sec .yz small{display:block;color:var(--gri);font-weight:500;font-size:13px}
 .blk button{margin-top:12px;padding:13px;font-size:16px}.blk button.ikinci{background:#fff;color:var(--lac);border:1.5px solid var(--lac)}
-.blk .msj{margin:8px 0 0;font-size:14px;color:var(--gri)}.blk .msj:empty{display:none}.u{color:#b42318;font-style:normal}
+.gnd{padding:0 16px 16px}.gnd button{margin-top:0;padding:14px;font-size:17px}.blk .msj{margin:8px 0 0;font-size:14px;color:var(--gri)}.blk .msj:empty{display:none}.u{color:#b42318;font-style:normal}
 </style>
 <h2>PASAPORT VE FOTOĞRAF</h2>
 <div class="ppg"><h3>${eksik ? "İşlemlere başlamak için her yolcunun pasaportu gerekiyor" : "Tüm pasaportlar alındı, teşekkür ederiz"}</h3>
@@ -63,31 +63,74 @@ ${kisiler.map((k) => `<div class="ppk" data-oda="${k.oda}" data-i="${k.i}">
 <p class="acik">Fotoğraflı sayfanın tamamı görünsün, okunaklı ve ışık yansımasız olsun.</p>
 <label>Son geçerlilik tarihi</label><input type="date" class="skt" value="${e(k.p ? k.p.skt : "")}">
 <label class="sec"><input type="file" class="dosya" accept="image/*"><span class="on">+</span><span class="yz">Pasaport fotoğrafını seçin<small>${k.p ? "Yüklendi. Değiştirmek için yenisini seçin." : "Kamera ya da galeriden"}</small></span></label>
-<button type="button" class="yukle">${k.p ? "Pasaportu yeniden gönder" : "Pasaportu gönder"}</button>
-<p class="msj">${k.p && k.p.yetersiz ? '<b class="u">Bu pasaportun süresi yetersiz.</b> Lütfen pasaportu yenileyip yeni pasaportun fotoğrafını buradan gönderin.' : ""}</p></div>
+<p class="msj pmsj">${k.p && k.p.yetersiz ? '<b class="u">Bu pasaportun süresi yetersiz.</b> Lütfen pasaportu yenileyip yeni pasaportun fotoğrafını buradan gönderin.' : ""}</p></div>
 <div class="blk"><div class="bb"><span class="no">2</span><b>Vesikalık fotoğraf</b><span class="ok2 vdur">${k.v ? "Alındı" : ""}</span></div>
 <p class="acik">Vesikalık ya da düz, açık renkli bir duvar önünde yüzün tam karşıdan göründüğü bir fotoğraf.</p>
 <label class="sec"><input type="file" class="vdosya" accept="image/*"><span class="on">+</span><span class="yz">Fotoğrafı seçin<small>${k.v ? "Yüklendi. Değiştirmek için yenisini seçin." : "Kamera ya da galeriden"}</small></span></label>
-<button type="button" class="vyukle ikinci">${k.v ? "Fotoğrafı yeniden gönder" : "Fotoğrafı gönder"}</button><p class="msj vmsj"></p></div>
+<p class="msj vmsj"></p></div>
+<div class="gnd"><button type="button" class="gonder">${k.p ? "Yeniden gönder" : "Gönder"}</button><p class="msj gmsj"></p></div>
 </div>`).join("")}
 <script>(function(){var T=${JSON.stringify(o.token)},G=${JSON.stringify(gidis)};
 function ay(a,b){var x=new Date(a+"T00:00:00Z"),y=new Date(b+"T00:00:00Z"),m=(y.getUTCFullYear()-x.getUTCFullYear())*12+(y.getUTCMonth()-x.getUTCMonth());if(y.getUTCDate()<x.getUTCDate())m--;return m}
 function kucult(f,cb,en){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,(en||1800)/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85))};im.onerror=function(){cb(null)};im.src=r.result};r.readAsDataURL(f)}
 document.querySelectorAll(".sec input").forEach(function(inp){inp.onchange=function(){var f=inp.files[0],l=inp.parentNode,on=l.querySelector(".on"),yz=l.querySelector(".yz small");if(!f)return;
 yz.textContent=f.name;var r=new FileReader();r.onload=function(){on.style.backgroundImage="url("+r.result+")";on.textContent=""};r.readAsDataURL(f)}});
-function gonder(d,veri,b,m,tamam){b.disabled=true;var eski=b.textContent;b.textContent="Gönderiliyor…";m.textContent="";
-fetch("/api/umre-pasaport",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(veri)}).then(function(r){return r.json()}).then(function(j){b.disabled=false;b.textContent=eski;
-if(!j.ok){m.textContent="Gönderilemedi. Yeniden deneyin ya da WhatsApp'tan gönderin.";return}tamam(j)}).catch(function(){b.disabled=false;b.textContent=eski;m.textContent="Bağlantı hatası, yeniden deneyin."})}
-document.querySelectorAll(".ppk").forEach(function(d){var oda=+d.dataset.oda,i=+d.dataset.i;
-var b=d.querySelector(".yukle"),m=b.parentNode.querySelector(".msj");b.onclick=function(){var s=d.querySelector(".skt").value,f=d.querySelector(".dosya").files[0];
-if(!s){m.textContent="Son geçerlilik tarihini girin.";return}if(!f){m.textContent="Pasaport fotoğrafını seçin.";return}
-if(G&&ay(G,s)<6&&!confirm("Bu pasaportun süresi gidiş tarihinden itibaren 6 aydan az görünüyor. Suudi Arabistan girişte en az 6 ay geçerlilik ister. Yine de göndermek istiyor musunuz?"))return;
-kucult(f,function(g){if(!g){m.textContent="Fotoğraf okunamadı, başka bir fotoğraf deneyin.";return}
-gonder(d,{t:T,oda:oda,i:i,skt:s,gorsel:g},b,m,function(j){d.querySelector(".dur").innerHTML=j.yetersiz?'<span class="rz kir">Süre yetersiz</span>':'<span class="rz tam">Alındı</span>';b.textContent="Pasaportu yeniden gönder";
-m.innerHTML=j.yetersiz?'<b class="u">Pasaportunuzun süresi yetersiz ('+j.kalan_ay+' ay).</b> Lütfen pasaportunuzu yenileyip yeni pasaportun fotoğrafını buradan gönderin.':"Pasaport alındı. "+(j.yuklenen>=j.gerekli?"Tüm pasaportlar tamam, işlemlere başlıyoruz.":(j.gerekli-j.yuklenen)+" yolcunun pasaportu bekleniyor.")})})};
-var vb=d.querySelector(".vyukle"),vm=d.querySelector(".vmsj");vb.onclick=function(){var f=d.querySelector(".vdosya").files[0];if(!f){vm.textContent="Fotoğrafı seçin.";return}
-kucult(f,function(g){if(!g){vm.textContent="Fotoğraf okunamadı, başka bir fotoğraf deneyin.";return}
-gonder(d,{t:T,oda:oda,i:i,tur:"vesika",gorsel:g},vb,vm,function(){d.querySelector(".vdur").textContent="Alındı";vb.textContent="Fotoğrafı yeniden gönder";vm.textContent="Fotoğraf alındı, teşekkür ederiz."})},1200)}})})();</script>`;
+document.querySelectorAll(".ppk").forEach(function(d){var oda=+d.dataset.oda,i=+d.dataset.i,b=d.querySelector(".gonder"),gm=d.querySelector(".gmsj"),pm=d.querySelector(".pmsj"),vm=d.querySelector(".vmsj");
+function yolla(veri){return fetch("/api/umre-pasaport",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(veri)}).then(function(r){return r.json()})}
+function oku(f,en){return new Promise(function(ok){kucult(f,ok,en)})}
+b.onclick=function(){var s=d.querySelector(".skt").value,pf=d.querySelector(".dosya").files[0],vf=d.querySelector(".vdosya").files[0],var_=d.querySelector(".dur .tam");
+gm.textContent="";pm.textContent="";vm.textContent="";
+if(!pf&&!vf){gm.textContent=var_?"Değiştirmek istediğiniz fotoğrafı seçin.":"Pasaport fotoğrafını seçin.";return}
+if(pf&&!s){pm.textContent="Son geçerlilik tarihini girin.";return}
+if(!pf&&!var_){pm.textContent="Pasaport fotoğrafını seçin.";return}
+if(pf&&G&&ay(G,s)<6&&!confirm("Bu pasaportun süresi gidiş tarihinden itibaren 6 aydan az görünüyor. Suudi Arabistan girişte en az 6 ay geçerlilik ister. Yine de göndermek istiyor musunuz?"))return;
+b.disabled=true;b.textContent="Gönderiliyor…";var son={};
+var is=Promise.resolve();
+if(pf)is=is.then(function(){return oku(pf)}).then(function(g){if(!g)throw"okunamadi";return yolla({t:T,oda:oda,i:i,skt:s,gorsel:g})}).then(function(j){if(!j.ok)throw"pasaport";son.p=j;
+d.querySelector(".dur").innerHTML=j.yetersiz?'<span class="rz kir">Süre yetersiz</span>':'<span class="rz tam">Alındı</span>';
+pm.innerHTML=j.yetersiz?'<b class="u">Pasaportunuzun süresi yetersiz ('+j.kalan_ay+' ay).</b> Lütfen pasaportunuzu yenileyip yeni pasaportun fotoğrafını gönderin.':"Pasaport alındı."});
+if(vf)is=is.then(function(){return oku(vf,1200)}).then(function(g){if(!g)throw"okunamadi";return yolla({t:T,oda:oda,i:i,tur:"vesika",gorsel:g})}).then(function(j){if(!j.ok)throw"vesika";
+d.querySelector(".vdur").textContent="Alındı";vm.textContent="Fotoğraf alındı."});
+is.then(function(){b.disabled=false;b.textContent="Yeniden gönder";d.querySelector(".dosya").value="";d.querySelector(".vdosya").value="";
+gm.textContent=son.p&&!son.p.yetersiz?(son.p.yuklenen>=son.p.gerekli?"Teşekkür ederiz. Tüm pasaportlar tamam, işlemlere başlıyoruz.":"Teşekkür ederiz. "+(son.p.gerekli-son.p.yuklenen)+" yolcunun pasaportu bekleniyor."):son.p?"":"Teşekkür ederiz."})
+.catch(function(h){b.disabled=false;b.textContent=var_?"Yeniden gönder":"Gönder";gm.textContent=h==="okunamadi"?"Fotoğraf okunamadı, başka bir fotoğraf deneyin.":h==="vesika"?"Pasaport alındı, fotoğraf gönderilemedi. Yeniden deneyin.":"Gönderilemedi. Yeniden deneyin ya da WhatsApp'tan gönderin."})}})})();</script>`;
+}
+
+// Ödeme sonrası müşteriye kısa program özeti (Fatih 22.12.2026): iç föyden yalnız lojistik satırlar; fiyat/maliyet satırları atılır.
+function programOzeti(o) {
+  const rez = o.rez || [], bloklar = [];
+  let b = null;
+  for (const l of rez) {
+    if (!l.trim()) { b = null; continue; }
+    if (/^\S/.test(l)) { b = { bas: l, alt: [] }; bloklar.push(b); } else if (b) b.alt.push(l.trim());
+  }
+  const fiyatli = (x) => /\$|TL|Teklif|kâr|maliyet|fiyat/i.test(x);
+  const satir = [];
+  const gun = rez.find((l) => /^\d+ günlük umre/.test(l));
+  for (const k of bloklar) {
+    if (k.bas.startsWith("✈")) {
+      const bag = (k.bas.split(" · ").slice(2).join(" · ") || "").replace(/\s*\(ekonomi bilet\)/, "");
+      satir.push(["Uçuş", k.alt.filter((x) => !fiyatli(x)).concat(bag ? [bag] : [])]);
+    } else if (k.bas.startsWith("🏨")) {
+      const m = k.bas.match(/^🏨\s*([^:]+):\s*(.+)$/);
+      if (!m) continue;
+      const sehir = m[1].trim().toLocaleLowerCase("tr").replace(/^./, (c) => c.toLocaleUpperCase("tr"));
+      const tarih = (k.alt[0] || "").replace(/ \d{4}/g, "").replace(" giriş → ", " → ").replace(" çıkış", "");
+      const p0 = ((k.alt[1] || "").split(" · ").pop() || "").trim(), pk = p0.toLocaleLowerCase("tr");
+      const pans = /yarım|half/.test(pk) ? "Kahvaltı ve akşam yemeği" : /tam pansiyon|full/.test(pk) ? "Üç öğün yemek" : /kahvalt/.test(pk) ? "Kahvaltı dahil" : /oda|room only/.test(pk) ? "Yemeksiz" : p0;
+      satir.push([sehir + " oteli", [m[2].trim(), [tarih, pans].filter(Boolean).join(" · ")]]);
+    } else if (k.bas.startsWith("🚄")) {
+      const x = k.bas.replace(/^🚄\s*TREN \(Haramain\):\s*/, "").split(" · ");
+      satir.push(["Hızlı tren", [x[0] + (x[1] ? " · " + x[1].replace(/ \d{4}/, "") : "")]]);
+    } else if (k.bas.startsWith("🚐")) {
+      satir.push(["Transferler", (k.bas.split(":").slice(1).join(":") || "").split(" · ").map((x) => x.trim()).filter(Boolean).map((x) => x.replace(/^./, (c) => c.toLocaleUpperCase("tr")))]);
+    } else if (k.bas.startsWith("🛂")) satir.push(["Vize", ["Umre vizesi ve çıkış harcı dahil"]]);
+  }
+  if (!satir.length) return "";
+  const kisi = (o.odalar || []).filter((x) => x.durum === "odendi").reduce((a, x) => a + x.kisi, 0) || o.kisi;
+  return `<h2>PROGRAMINIZ</h2><div class="k prg"><p class="pb">${e(gun ? gun.split(" · ")[0] : o.baslik || "Umre programı")}</p><p class="gri">${o.tarih ? `${tarihYaz(o.tarih.gidis)} – ${tarihYaz(o.tarih.donus)} · ` : ""}${e(kisi)} kişi</p>
+${satir.map(([b, xs]) => `<div class="ps"><span>${e(b)}</span><div>${xs.map((x) => `<p>${e(x)}</p>`).join("")}</div></div>`).join("")}</div>
+<style>.prg .pb{font-size:19px;font-weight:800;margin:0}.ps{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--cz)}.ps:first-of-type{margin-top:8px}.ps span{flex:0 0 96px;color:var(--gri);font-size:14px;font-weight:700}.ps div{flex:1}.ps p{margin:0 0 2px;font-size:15px}</style>`;
 }
 
 function sayfa(o, durum, kapali) {
@@ -121,7 +164,7 @@ label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}input{width
   const ozet = `<div class="k"><p><b>${e(o.baslik)}</b></p><p>${e(o.secenek)}. seçenek · ${e(o.secenek_ad)}</p><p class="gri">${e(o.kisi)} kişi</p>${(o.ozet || []).map((x) => `<p class="gri">${e(x)}</p>`).join("")}
 <div class="tut">${tl(o.tutar_tl)} TL<small>toplam · ${usd(o.usd_toplam)} USD karşılığı · kişi başı ${usd(o.usd_kisi)} USD</small></div></div>`;
   const odalar = o.odalar || [];
-  if (odendi) return ust + `<div class="ok"><b>${m[1]}</b><br>${m[2]}</div><h1>Teşekkür ederiz</h1>${pasaportBolumu(o)}${ozet}` + alt;
+  if (odendi) return ust + `<div class="ok"><b>${m[1]}</b><br>${m[2]}</div><h1>Teşekkür ederiz</h1>${pasaportBolumu(o)}${programOzeti(o)}` + alt;
   if (doldu) return ust + `<h1>Bu ödeme bağlantısının süresi doldu</h1><p>Uçak ve otel fiyatları değiştiği için ödeme bağlantıları 48 saat geçerlidir. Güncel fiyat için bize WhatsApp'tan yazın.</p>${ozet}` + alt;
   const odaHtml = odalar.map((x) => x.durum === "odendi"
     ? `<div class="oda bitti"><div class="ust"><b>${x.no}. oda · ${x.kisi} kişilik</b><span>Ödendi</span></div></div>`

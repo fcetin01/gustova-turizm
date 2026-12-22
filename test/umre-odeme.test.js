@@ -177,3 +177,15 @@ test("vesikalık: tarihsiz kabul edilir, tur=vesika ile aktarılır; ayrı foto�
   const red = await cagir(pasaport, { method: "POST", body: { t: T, oda: 1, i: 0, gorsel: "data:image/jpeg;base64,AAAA" } }, { env: ENV, fetch: f });
   assert.equal(red.statusCode, 400);
 });
+
+test("ödendi sayfası: tutar kartı yok, kısa program özeti var, fiyat/maliyet satırı sızmaz", async () => {
+  const odeme = require("../api/umre-odeme");
+  const o = { token: T, ref: "r", durum: "odendi", kisi: 2, tutar_tl: 1, usd_kisi: 1, usd_toplam: 1, ozet: ["Deneme kaydı, 1 TL"], tarih: { gidis: "2027-02-05", donus: "2027-02-16" },
+    odalar: [{ no: 1, kisi: 2, tutar_tl: 1, durum: "odendi", yolcu: { yolcular: ["A B", "C D"] } }],
+    rez: ["12 günlük umre, Medine + Mekke · 4 kişi", "", "✈ UÇUŞ · ekonomi · Kabin bagajı + 23 kg bagaj dahil (ekonomi bilet)", "  5 Şub Cum 13:00 Ankara → 16:45 Cidde (AJet)",
+      "  Teklifteki bilet: 23.357 TL/kişi", "", "🏨 MEKKE: Otel A", "  5 Şub 2027 giriş → 8 Şub 2027 çıkış · 3 gece", "  2 oda · standart oda · Yarım pansiyon", "  Teklifteki fiyat: 606 $ oda başı",
+      "", "💵 TEKLİF MALİYETİ (kişi başı $): uçak 464", "  Satış 2.140 $ → kâr 241 $/kişi"] };
+  const res = await cagir(odeme, { method: "GET", query: { t: T } }, { env: ENV, fetch: async () => ({ ok: true, status: 200, json: async () => o }) });
+  assert.match(res.body, /PROGRAMINIZ/); assert.match(res.body, /Otel A/); assert.match(res.body, /5 Şub → 8 Şub · 3 gece · Kahvaltı ve akşam yemeği/);
+  assert.doesNotMatch(res.body, /Teklifteki|kâr|606|23\.357|Deneme kaydı|class="tut"|Yarım pansiyon/);
+});
