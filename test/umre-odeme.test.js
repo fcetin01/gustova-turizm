@@ -142,7 +142,7 @@ test("pasaport: ödenen odanın yolcularına yükleme kutusu; yükleme teklif su
   const k = { ...KAYIT(), durum: "kismi", tarih: { gidis: "2027-02-05", donus: "2027-02-16" }, pasaportlar: { "2_1": { skt: "2027-06-20", yetersiz: true } } };
   k.odalar[1].durum = "odendi"; k.odalar[1].yolcu = { yolcular: ["Ayşe Veli", "Can Veli"] };
   let res = await cagir(ode, { method: "GET", query: { t: T } }, { env: ENV, fetch: servis(k, []) });
-  assert.match(res.body, /PASAPORT FOTOĞRAFLARI/); assert.strictEqual((res.body.match(/class="pp"/g) || []).length, 2);
+  assert.match(res.body, /PASAPORT VE FOTOĞRAF/); assert.strictEqual((res.body.match(/class="ppk"/g) || []).length, 2); assert.doesNotMatch(res.body, /isteğe bağlı\)?<\/span> <span class="vdur/);
   assert.match(res.body, /5 Şubat 2027/); assert.match(res.body, /Bu pasaportun süresi yetersiz/);
   const iz = [];
   const f = async (url, o) => { iz.push({ url, body: JSON.parse(o.body) }); return { ok: true, status: 200, json: async () => ({ ok: true, yetersiz: false, kalan_ay: 50, yuklenen: 1, gerekli: 2 }) }; };
@@ -166,7 +166,7 @@ test("dönüş: ödeme e-postası adım adım iş bağlantılarıyla başlar (HT
   assert.match(bil[0][2], /✅ Ödeme tamamlandı/);
 });
 
-test("vesikalık: tarihsiz kabul edilir, tur=vesika ile aktarılır; ödeme sayfasında isteğe bağlı alan var", async () => {
+test("vesikalık: tarihsiz kabul edilir, tur=vesika ile aktarılır; ayrı fotoğraf bölümü", async () => {
   const pasaport = require("../api/umre-pasaport");
   const giden = [];
   const f = async (url, o) => { giden.push([url, JSON.parse(o.body)]); return { ok: true, status: 200, json: async () => ({ ok: true }) }; };

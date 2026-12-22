@@ -32,37 +32,62 @@ const tarihYaz = (iso) => { const [y, a, g] = String(iso || "").split("-").map(N
 function pasaportBolumu(o) {
   const odenen = (o.odalar || []).filter((x) => x.durum === "odendi");
   if (!odenen.length) return "";
-  const pp = o.pasaportlar || {}, gidis = (o.tarih || {}).gidis || "";
-  const vs = o.vesikalar || {};
+  const pp = o.pasaportlar || {}, vs = o.vesikalar || {}, gidis = (o.tarih || {}).gidis || "";
   const kisiler = odenen.flatMap((x) => Array.from({ length: x.kisi }, (_, i) => ({ oda: x.no, i, ad: ((x.yolcu || {}).yolcular || [])[i] || `${i + 1}. yolcu`, p: pp[x.no + "_" + i], v: vs[x.no + "_" + i] })));
   const eksik = kisiler.filter((k) => !k.p || k.p.yetersiz).length;
-  return `<h2>PASAPORT FOTOĞRAFLARI</h2><div class="k"><p><b>${eksik ? "İşlemlere başlayabilmemiz için pasaport fotoğrafları gerekiyor." : "Tüm pasaportlar alındı, teşekkür ederiz."}</b></p>
-<p class="gri">Vize, uçak bileti ve otel kayıtları pasaporttaki bilgilere göre yapılır. Pasaportun fotoğraflı sayfasının tamamı görünecek, okunaklı ve ışık yansımasız bir fotoğrafını yükleyin.${gidis ? ` Suudi Arabistan girişte pasaportun en az 6 ay geçerli olmasını ister; gidiş tarihiniz ${tarihYaz(gidis)}.` : ""}</p>
-${kisiler.map((k) => `<div class="pp" data-oda="${k.oda}" data-i="${k.i}"><div class="ust"><b>${e(k.ad)}</b><span class="dur">${k.p ? (k.p.yetersiz ? '<em class="u">⚠ süre yetersiz</em>' : "✓ alındı") : "bekleniyor"}</span></div>
-<label>Pasaportun son geçerlilik tarihi</label><input type="date" class="skt" value="${e(k.p ? k.p.skt : "")}">
-<label>Pasaport fotoğrafı</label><input type="file" class="dosya" accept="image/*">
-<button type="button" class="yukle">${k.p ? "Yeniden yükle" : "Yükle"}</button><p class="msj gri">${k.p && k.p.yetersiz ? '<b class="u">Bu pasaportun süresi yetersiz.</b> Lütfen pasaportu yenileyip yeni pasaportun fotoğrafını buradan yükleyin.' : ""}</p>
-<div class="ves"><label>Vesikalık fotoğraf <span class="gri">(isteğe bağlı)</span> <span class="vdur">${k.v ? "✓ alındı" : ""}</span></label>
-<p class="gri">Varsa vesikalık fotoğrafınızı yükleyin. Yoksa beyaz ya da düz renkli bir duvar önünde, yüzünüz tam karşıdan ve net görünecek şekilde çekilmiş bir fotoğraf da olur.</p>
-<input type="file" class="vdosya" accept="image/*"><button type="button" class="vyukle ikinci">${k.v ? "Vesikalığı yeniden yükle" : "Vesikalık yükle"}</button><p class="vmsj gri"></p></div></div>`).join("")}</div>
+  const rozet = (k) => !k.p ? '<span class="rz bek">Bekleniyor</span>' : k.p.yetersiz ? '<span class="rz kir">Süre yetersiz</span>' : '<span class="rz tam">Alındı</span>';
+  return `<style>
+.ppg{background:#fff;border:1.5px solid var(--cz);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.ppg h3{font-size:18px;margin:0 0 2px}.ppg .alt{color:var(--gri);font-size:14px;margin:0}
+.ppk{background:#fff;border:1.5px solid var(--cz);border-radius:18px;margin-bottom:16px;overflow:hidden}
+.ppk .bas{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#faf8f2;border-bottom:1.5px solid var(--cz)}
+.ppk .bas b{font-size:18px}.ppk .bas small{display:block;color:var(--gri);font-size:13px;font-weight:600}
+.ppk .bas .dur{margin-left:auto}.rz{font-size:13px;font-weight:800;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.rz.bek{background:#f1efe8;color:var(--gri)}.rz.tam{background:#eaf6ee;color:#17663a}.rz.kir{background:#fdecea;color:#b42318}
+.blk{padding:14px 16px}.blk+.blk{border-top:1.5px solid var(--cz)}
+.blk .bb{display:flex;align-items:center;gap:10px;margin-bottom:6px}.blk .no{flex:0 0 26px;height:26px;border-radius:50%;background:var(--lac);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+.blk .bb b{font-size:16px}.blk .bb .ok2{margin-left:auto;color:#17663a;font-weight:800;font-size:14px}
+.blk .acik{color:var(--gri);font-size:14px;margin:0 0 10px}
+.sec{display:flex;align-items:center;gap:12px;border:2px dashed #d8d4c8;border-radius:14px;padding:12px;cursor:pointer;margin:0;font-weight:700;font-size:15px;background:#fcfbf8}
+.blk input[type=date]+.sec{margin-top:12px}.sec:active{background:#f4f1e8}.sec input{display:none}.sec .on{width:56px;height:56px;flex:0 0 56px;border-radius:10px;background:#eeeae0 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--gri);font-size:26px;font-weight:400}
+.sec .yz small{display:block;color:var(--gri);font-weight:500;font-size:13px}
+.blk button{margin-top:12px;padding:13px;font-size:16px}.blk button.ikinci{background:#fff;color:var(--lac);border:1.5px solid var(--lac)}
+.blk .msj{margin:8px 0 0;font-size:14px;color:var(--gri)}.blk .msj:empty{display:none}.u{color:#b42318;font-style:normal}
+</style>
+<h2>PASAPORT VE FOTOĞRAF</h2>
+<div class="ppg"><h3>${eksik ? "İşlemlere başlamak için her yolcunun pasaportu gerekiyor" : "Tüm pasaportlar alındı, teşekkür ederiz"}</h3>
+<p class="alt">Vize, uçak bileti ve otel kayıtları pasaporttaki bilgilere göre yapılır.${gidis ? ` Suudi Arabistan girişte pasaportun en az 6 ay geçerli olmasını ister; gidiş tarihiniz ${tarihYaz(gidis)}.` : ""}</p></div>
+${kisiler.map((k) => `<div class="ppk" data-oda="${k.oda}" data-i="${k.i}">
+<div class="bas"><div><b>${e(k.ad)}</b><small>${k.oda}. oda</small></div><span class="dur">${rozet(k)}</span></div>
+<div class="blk"><div class="bb"><span class="no">1</span><b>Pasaport</b></div>
+<p class="acik">Fotoğraflı sayfanın tamamı görünsün, okunaklı ve ışık yansımasız olsun.</p>
+<label>Son geçerlilik tarihi</label><input type="date" class="skt" value="${e(k.p ? k.p.skt : "")}">
+<label class="sec"><input type="file" class="dosya" accept="image/*"><span class="on">+</span><span class="yz">Pasaport fotoğrafını seçin<small>${k.p ? "Yüklendi. Değiştirmek için yenisini seçin." : "Kamera ya da galeriden"}</small></span></label>
+<button type="button" class="yukle">${k.p ? "Pasaportu yeniden gönder" : "Pasaportu gönder"}</button>
+<p class="msj">${k.p && k.p.yetersiz ? '<b class="u">Bu pasaportun süresi yetersiz.</b> Lütfen pasaportu yenileyip yeni pasaportun fotoğrafını buradan gönderin.' : ""}</p></div>
+<div class="blk"><div class="bb"><span class="no">2</span><b>Vesikalık fotoğraf</b><span class="ok2 vdur">${k.v ? "Alındı" : ""}</span></div>
+<p class="acik">Vesikalık ya da düz, açık renkli bir duvar önünde yüzün tam karşıdan göründüğü bir fotoğraf.</p>
+<label class="sec"><input type="file" class="vdosya" accept="image/*"><span class="on">+</span><span class="yz">Fotoğrafı seçin<small>${k.v ? "Yüklendi. Değiştirmek için yenisini seçin." : "Kamera ya da galeriden"}</small></span></label>
+<button type="button" class="vyukle ikinci">${k.v ? "Fotoğrafı yeniden gönder" : "Fotoğrafı gönder"}</button><p class="msj vmsj"></p></div>
+</div>`).join("")}
 <script>(function(){var T=${JSON.stringify(o.token)},G=${JSON.stringify(gidis)};
 function ay(a,b){var x=new Date(a+"T00:00:00Z"),y=new Date(b+"T00:00:00Z"),m=(y.getUTCFullYear()-x.getUTCFullYear())*12+(y.getUTCMonth()-x.getUTCMonth());if(y.getUTCDate()<x.getUTCDate())m--;return m}
 function kucult(f,cb,en){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,(en||1800)/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.85))};im.onerror=function(){cb(null)};im.src=r.result};r.readAsDataURL(f)}
-document.querySelectorAll(".pp").forEach(function(d){var b=d.querySelector(".yukle"),m=d.querySelector(".msj");b.onclick=function(){var s=d.querySelector(".skt").value,f=d.querySelector(".dosya").files[0];
+document.querySelectorAll(".sec input").forEach(function(inp){inp.onchange=function(){var f=inp.files[0],l=inp.parentNode,on=l.querySelector(".on"),yz=l.querySelector(".yz small");if(!f)return;
+yz.textContent=f.name;var r=new FileReader();r.onload=function(){on.style.backgroundImage="url("+r.result+")";on.textContent=""};r.readAsDataURL(f)}});
+function gonder(d,veri,b,m,tamam){b.disabled=true;var eski=b.textContent;b.textContent="Gönderiliyor…";m.textContent="";
+fetch("/api/umre-pasaport",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(veri)}).then(function(r){return r.json()}).then(function(j){b.disabled=false;b.textContent=eski;
+if(!j.ok){m.textContent="Gönderilemedi. Yeniden deneyin ya da WhatsApp'tan gönderin.";return}tamam(j)}).catch(function(){b.disabled=false;b.textContent=eski;m.textContent="Bağlantı hatası, yeniden deneyin."})}
+document.querySelectorAll(".ppk").forEach(function(d){var oda=+d.dataset.oda,i=+d.dataset.i;
+var b=d.querySelector(".yukle"),m=b.parentNode.querySelector(".msj");b.onclick=function(){var s=d.querySelector(".skt").value,f=d.querySelector(".dosya").files[0];
 if(!s){m.textContent="Son geçerlilik tarihini girin.";return}if(!f){m.textContent="Pasaport fotoğrafını seçin.";return}
-if(G&&ay(G,s)<6&&!confirm("Bu pasaportun süresi gidiş tarihinden itibaren 6 aydan az görünüyor. Suudi Arabistan girişte en az 6 ay geçerlilik ister. Yine de yüklemek istiyor musunuz?"))return;
-b.disabled=true;m.textContent="Yükleniyor…";kucult(f,function(g){if(!g){m.textContent="Fotoğraf okunamadı, başka bir fotoğraf deneyin.";b.disabled=false;return}
-fetch("/api/umre-pasaport",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:T,oda:+d.dataset.oda,i:+d.dataset.i,skt:s,gorsel:g})}).then(function(r){return r.json()}).then(function(j){b.disabled=false;
-if(!j.ok){m.textContent="Yüklenemedi. Fotoğrafı yeniden deneyin ya da WhatsApp'tan gönderin.";return}
-d.querySelector(".dur").innerHTML=j.yetersiz?'<em class="u">⚠ süre yetersiz</em>':"✓ alındı";b.textContent="Yeniden yükle";
-m.innerHTML=j.yetersiz?'<b class="u">Pasaportunuzun süresi yetersiz ('+j.kalan_ay+' ay).</b> Lütfen pasaportunuzu yenileyip yeni pasaportun fotoğrafını buradan yükleyin. Sorunuz olursa WhatsApp\'tan yazın.':"Alındı. "+(j.yuklenen>=j.gerekli?"Tüm pasaportlar tamam, işlemlere başlıyoruz.":(j.gerekli-j.yuklenen)+" yolcunun pasaportu bekleniyor.")
-}).catch(function(){b.disabled=false;m.textContent="Bağlantı hatası, yeniden deneyin."})})};
-var vb=d.querySelector(".vyukle"),vm=d.querySelector(".vmsj");vb.onclick=function(){var f=d.querySelector(".vdosya").files[0];if(!f){vm.textContent="Vesikalık fotoğrafı seçin.";return}
-vb.disabled=true;vm.textContent="Yükleniyor…";kucult(f,function(g){if(!g){vm.textContent="Fotoğraf okunamadı, başka bir fotoğraf deneyin.";vb.disabled=false;return}
-fetch("/api/umre-pasaport",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:T,oda:+d.dataset.oda,i:+d.dataset.i,tur:"vesika",gorsel:g})}).then(function(r){return r.json()}).then(function(j){vb.disabled=false;
-if(!j.ok){vm.textContent="Yüklenemedi. Yeniden deneyin ya da WhatsApp'tan gönderin.";return}
-d.querySelector(".vdur").textContent="✓ alındı";vb.textContent="Vesikalığı yeniden yükle";vm.textContent="Vesikalık alındı, teşekkür ederiz."
-}).catch(function(){vb.disabled=false;vm.textContent="Bağlantı hatası, yeniden deneyin."})},1200)}})})();</script>`;
+if(G&&ay(G,s)<6&&!confirm("Bu pasaportun süresi gidiş tarihinden itibaren 6 aydan az görünüyor. Suudi Arabistan girişte en az 6 ay geçerlilik ister. Yine de göndermek istiyor musunuz?"))return;
+kucult(f,function(g){if(!g){m.textContent="Fotoğraf okunamadı, başka bir fotoğraf deneyin.";return}
+gonder(d,{t:T,oda:oda,i:i,skt:s,gorsel:g},b,m,function(j){d.querySelector(".dur").innerHTML=j.yetersiz?'<span class="rz kir">Süre yetersiz</span>':'<span class="rz tam">Alındı</span>';b.textContent="Pasaportu yeniden gönder";
+m.innerHTML=j.yetersiz?'<b class="u">Pasaportunuzun süresi yetersiz ('+j.kalan_ay+' ay).</b> Lütfen pasaportunuzu yenileyip yeni pasaportun fotoğrafını buradan gönderin.':"Pasaport alındı. "+(j.yuklenen>=j.gerekli?"Tüm pasaportlar tamam, işlemlere başlıyoruz.":(j.gerekli-j.yuklenen)+" yolcunun pasaportu bekleniyor.")})})};
+var vb=d.querySelector(".vyukle"),vm=d.querySelector(".vmsj");vb.onclick=function(){var f=d.querySelector(".vdosya").files[0];if(!f){vm.textContent="Fotoğrafı seçin.";return}
+kucult(f,function(g){if(!g){vm.textContent="Fotoğraf okunamadı, başka bir fotoğraf deneyin.";return}
+gonder(d,{t:T,oda:oda,i:i,tur:"vesika",gorsel:g},vb,vm,function(){d.querySelector(".vdur").textContent="Alındı";vb.textContent="Fotoğrafı yeniden gönder";vm.textContent="Fotoğraf alındı, teşekkür ederiz."})},1200)}})})();</script>`;
 }
 
 function sayfa(o, durum, kapali) {
@@ -87,7 +112,7 @@ label{display:block;font-size:14px;font-weight:700;margin:10px 0 4px}input{width
 .oda{background:#fff;border:1.5px solid var(--cz);border-radius:16px;padding:12px 16px;margin-bottom:10px}.oda.sec{border-color:var(--alt);box-shadow:0 0 0 1px var(--alt)}
 .oda .ust{display:flex;align-items:center;gap:10px;margin:0;font-size:17px;cursor:pointer}.oda .ust input{width:22px;height:22px;flex:0 0 22px;accent-color:#B5993E}.oda .ust span{margin-left:auto;font-weight:800;white-space:nowrap}
 .oda .adlar{display:none;margin-top:6px}.oda.sec .adlar{display:block}.oda.bitti{opacity:.6}.oda.bitti span{color:#17663a;margin-left:auto;font-weight:800}
-.ves{margin-top:12px;padding-top:10px;border-top:1px dashed #ddd}.ikinci{background:#fff!important;color:#1F3858!important;border:1px solid #ccc!important}.pp{border-top:1px solid var(--cz);padding:10px 0 4px}.pp:first-of-type{border:0}.pp .ust{display:flex;gap:8px}.pp .dur{margin-left:auto;font-weight:700;font-size:14px;color:#17663a}.u{color:#b42318;font-style:normal}
+.pp{border-top:1px solid var(--cz);padding:10px 0 4px}.pp:first-of-type{border:0}.pp .ust{display:flex;gap:8px}.pp .dur{margin-left:auto;font-weight:700;font-size:14px;color:#17663a}.u{color:#b42318;font-style:normal}
 .pp button{margin-top:10px;padding:11px;font-size:16px}
 .imza{font-size:13px;color:var(--gri);text-align:center;margin-top:22px}.imza a{color:var(--lac)}
 </style></head><body><main><div class="marka">GUSTOVA TURİZM</div>`;
