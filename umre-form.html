@@ -403,13 +403,13 @@ select.alan{background-image:linear-gradient(45deg,transparent 50%,var(--navy) 5
 
 <script>
 (function(){
-  var WA_NUM = "908503024913", SON = 5, adim = 1, gidiyor = false, acilis = Date.now();
+  var WA_NUM = "908503054094" /* otomasyon hattı: müşteri yazınca teklif aynı sohbete gider */, WA_EKIP = "908503024913" /* sunucuya ulaşılamazsa: elle cevap */, SON = 5, adim = 1, gidiyor = false, acilis = Date.now();
   function $(id){ return document.getElementById(id); }
   function v(id){ return ($(id).value || "").trim(); }
   function r(name){ var e = document.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : ""; }
   function hepsi(name){ return [].map.call(document.querySelectorAll('input[name="' + name + '"]:checked'), function(e){ return e.value; }); }
   function say(id){ var n = parseInt($(id).value, 10); return isNaN(n) ? NaN : n; }
-  function waLink(m){ return "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(m); }
+  function waLink(m, no){ return "https://wa.me/" + (no || WA_NUM) + "?text=" + encodeURIComponent(m); }
   function trTarih(s){ if (!s) return ""; var p = s.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
 
   $("tarih").min = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
@@ -667,7 +667,7 @@ select.alan{background-image:linear-gradient(45deg,transparent 50%,var(--navy) 5
         // Sunucuya ulaşılamazsa talep kaybolmasın: WhatsApp'ta hazır mesaj açılır
         gidiyor = false; b.disabled = false; b.textContent = "Teklif iste";
         hata("Bağlantı sorunu oldu. Talebiniz WhatsApp'ta hazır mesaj olarak açılıyor, göndermeniz yeterli.");
-        window.open(waLink(metin()), "_blank", "noopener");
+        window.open(waLink(metin(), WA_EKIP), "_blank", "noopener");
       });
   }
   $("ileri").addEventListener("click", function(){
