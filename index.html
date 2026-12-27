@@ -10,6 +10,8 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.gustovaturizm.com/">
 <meta property="og:image" content="https://www.gustovaturizm.com/img/gustova-logo.png">
+<link rel="alternate" hreflang="tr" href="https://www.gustovaturizm.com/">
+<link rel="alternate" hreflang="en" href="https://www.gustovaturizm.com/en">
 <meta name="theme-color" content="#1F3858">
 <link rel="icon" type="image/svg+xml" href="/img/gustova-simge.svg">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -61,19 +63,19 @@ p{margin:0}
 
 header{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hbar{display:flex;align-items:center;gap:20px;height:76px}
-.logo img{height:48px;width:auto}
+.logo{flex:none}.logo img{height:48px;width:auto}
 nav.main{display:flex;gap:26px;margin-left:auto}
 nav.main a{text-decoration:none;font-weight:600;font-size:.95rem;color:#3a4558;white-space:nowrap}
 @media (max-width:1240px){nav.main{gap:18px}nav.main a[href="#nasil"]{display:none}}
 nav.main a:hover{color:var(--gold-text)}
-.lang{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
+.lang{display:flex;flex:none;border:1.5px solid var(--line);border-radius:10px;overflow:hidden}
 .lang button{border:0;background:#fff;font:inherit;font-weight:700;font-size:.8rem;padding:8px 10px;cursor:pointer;color:var(--muted)}
 .lang button.on{background:var(--navy);color:#fff}
 .menu-tgl{display:none;border:0;background:transparent;width:46px;height:46px;cursor:pointer;color:var(--navy)}
 #mnav{display:none;flex-direction:column;padding:8px 20px 20px;border-top:1px solid var(--line);background:#fff}
 #mnav a{padding:14px 0;text-decoration:none;font-weight:600;border-bottom:1px solid var(--paper-2)}
 #mnav.open{display:flex}
-@media (max-width:920px){nav.main{display:none}.menu-tgl{display:block}.hbar .btn{display:none}.lang{margin-left:auto}.logo img{height:40px}}
+@media (max-width:1260px){nav.main{display:none}.menu-tgl{display:block}.hbar .btn{display:none}.lang{margin-left:auto}.logo img{height:40px}}
 
 .hero{padding:80px 0 96px;background:radial-gradient(900px 420px at 85% 10%,rgba(181,153,62,.10),transparent 60%),linear-gradient(180deg,#fff 0%,var(--paper) 100%)}
 .hgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
@@ -135,7 +137,9 @@ nav.main a:hover{color:var(--gold-text)}
 @media (max-width:520px){.fair{grid-template-columns:1fr}}
 
 .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
-@media (max-width:920px){.contact{grid-template-columns:1fr}}
+@media (max-width:920px){.contact{grid-template-columns:minmax(0,1fr)}}
+.contact .btn{white-space:normal;max-width:100%;padding-top:8px;padding-bottom:8px}.contact .field select{width:100%;min-width:0}
+.hbar .btn{white-space:nowrap}
 form.f{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:16px}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-size:.85rem;font-weight:700;color:var(--navy)}
@@ -330,16 +334,16 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
       <p class="lead" data-tr="Fuar haftalarında oteller erken doluyor. Fuar alanına yakın otellerde acente fiyatı; fatura firmanıza, teşvik başvurusunda kullanılabilir." data-en="Hotels fill up early in fair weeks. Agency rates at hotels near the fairground; invoiced to your company.">Fuar haftalarında oteller erken doluyor. Fuar alanına yakın otellerde acente fiyatı; fatura firmanıza, teşvik başvurusunda kullanılabilir.</p>
     </div>
     <div class="fair">
-      <a href="/fuar-otelleri/heimtextil"><b>Heimtextil</b><span data-tr="Frankfurt · 12–15 Ocak" data-en="Frankfurt · 12–15 Jan">Frankfurt · 12–15 Ocak</span><em>Örnek: 117 € avantaj</em></a>
-      <a href="/fuar-otelleri/bau"><b>BAU</b><span data-tr="München · 11–15 Ocak" data-en="Munich · 11–15 Jan">München · 11–15 Ocak</span><em>Örnek: 197 € avantaj</em></a>
-      <a href="/fuar-otelleri/pv"><b>Première Vision</b><span data-tr="Paris · 26–28 Ocak" data-en="Paris · 26–28 Jan">Paris · 26–28 Ocak</span><em>Örnek: 443 € avantaj</em></a>
+      <a href="/fuar-otelleri/heimtextil"><b>Heimtextil</b><span data-tr="Frankfurt · 12–15 Ocak" data-en="Frankfurt · 12–15 Jan">Frankfurt · 12–15 Ocak</span><em data-tr="Örnek: 117 € avantaj" data-en="Example: €117 saved">Örnek: 117 € avantaj</em></a>
+      <a href="/fuar-otelleri/bau"><b>BAU</b><span data-tr="München · 11–15 Ocak" data-en="Munich · 11–15 Jan">München · 11–15 Ocak</span><em data-tr="Örnek: 197 € avantaj" data-en="Example: €197 saved">Örnek: 197 € avantaj</em></a>
+      <a href="/fuar-otelleri/pv"><b>Première Vision</b><span data-tr="Paris · 26–28 Ocak" data-en="Paris · 26–28 Jan">Paris · 26–28 Ocak</span><em data-tr="Örnek: 443 € avantaj" data-en="Example: €443 saved">Örnek: 443 € avantaj</em></a>
       <a href="/fuar-otelleri/ambiente"><b>Ambiente</b><span data-tr="Frankfurt · 29 Ocak – 2 Şubat" data-en="Frankfurt · 29 Jan – 2 Feb">Frankfurt · 29 Ocak – 2 Şubat</span></a>
-      <a href="/fuar-otelleri/ism"><b>ISM</b><span data-tr="Köln · 31 Ocak – 3 Şubat" data-en="Cologne · 31 Jan – 3 Feb">Köln · 31 Ocak – 3 Şubat</span><em>Örnek: 233 € avantaj</em></a>
-      <a href="/fuar-otelleri/spielwarenmesse"><b>Spielwarenmesse</b><span data-tr="Nürnberg · 2–6 Şubat" data-en="Nuremberg · 2–6 Feb">Nürnberg · 2–6 Şubat</span><em>Örnek: 325 € avantaj</em></a>
-      <a href="/fuar-otelleri/biofach"><b>BIOFACH</b><span data-tr="Nürnberg · 16–19 Şubat" data-en="Nuremberg · 16–19 Feb">Nürnberg · 16–19 Şubat</span><em>Örnek: 561 € avantaj</em></a>
+      <a href="/fuar-otelleri/ism"><b>ISM</b><span data-tr="Köln · 31 Ocak – 3 Şubat" data-en="Cologne · 31 Jan – 3 Feb">Köln · 31 Ocak – 3 Şubat</span><em data-tr="Örnek: 233 € avantaj" data-en="Example: €233 saved">Örnek: 233 € avantaj</em></a>
+      <a href="/fuar-otelleri/spielwarenmesse"><b>Spielwarenmesse</b><span data-tr="Nürnberg · 2–6 Şubat" data-en="Nuremberg · 2–6 Feb">Nürnberg · 2–6 Şubat</span><em data-tr="Örnek: 325 € avantaj" data-en="Example: €325 saved">Örnek: 325 € avantaj</em></a>
+      <a href="/fuar-otelleri/biofach"><b>BIOFACH</b><span data-tr="Nürnberg · 16–19 Şubat" data-en="Nuremberg · 16–19 Feb">Nürnberg · 16–19 Şubat</span><em data-tr="Örnek: 561 € avantaj" data-en="Example: €561 saved">Örnek: 561 € avantaj</em></a>
       <a href="/fuar-otelleri/lineapelle"><b>Lineapelle</b><span data-tr="Milano · 23–25 Şubat" data-en="Milan · 23–25 Feb">Milano · 23–25 Şubat</span></a>
-      <a href="/fuar-otelleri/ish"><b>ISH</b><span data-tr="Frankfurt · 15–19 Mart" data-en="Frankfurt · 15–19 Mar">Frankfurt · 15–19 Mart</span><em>Örnek: 85 € avantaj</em></a>
-      <a href="/fuar-otelleri/hispack"><b>Hispack</b><span data-tr="Barselona · 4–7 Mayıs" data-en="Barcelona · 4–7 May">Barselona · 4–7 Mayıs</span><em>Örnek: 49 € avantaj</em></a>
+      <a href="/fuar-otelleri/ish"><b>ISH</b><span data-tr="Frankfurt · 15–19 Mart" data-en="Frankfurt · 15–19 Mar">Frankfurt · 15–19 Mart</span><em data-tr="Örnek: 85 € avantaj" data-en="Example: €85 saved">Örnek: 85 € avantaj</em></a>
+      <a href="/fuar-otelleri/hispack"><b>Hispack</b><span data-tr="Barselona · 4–7 Mayıs" data-en="Barcelona · 4–7 May">Barselona · 4–7 Mayıs</span><em data-tr="Örnek: 49 € avantaj" data-en="Example: €49 saved">Örnek: 49 € avantaj</em></a>
     </div>
 
     <div class="g4" style="margin-top:40px">
@@ -435,12 +439,12 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
   <div class="wrap">
     <div class="head"><span class="eyebrow" data-tr="Sık sorulanlar" data-en="FAQ">Sık sorulanlar</span><h2 data-tr="Fuar konaklaması hakkında" data-en="About trade fair accommodation">Fuar konaklaması hakkında</h2></div>
     <div class="sss">
-      <details><summary>Fuar oteli için nasıl teklif alırım?</summary><p>Fuarı, giriş–çıkış tarihlerini ve kişi sayısını WhatsApp, e-posta ya da sitedeki formdan yazmanız yeterli. Fuar alanına yakın 3–4 otelden fiyatımızı, aynı odanın online fiyatıyla yan yana aynı gün iletiyoruz.</p></details>
-      <details><summary>Fiyatlarınız online sitelerden neden daha uygun?</summary><p>TÜRSAB A grubu acente olarak otellere kurumsal anlaşmalı fiyatlarla erişiyoruz. Teklifte aynı odanın online fiyatını da gösteriyoruz; farkı kendiniz görürsünüz.</p></details>
-      <details><summary>Konaklama faturası firmamıza kesilebilir mi?</summary><p>Evet. Tüm odalar firmanızın unvanıyla tek faturada toplanır; fuar katılım desteği başvurularında konaklama gideri belgesi olarak kullanılabilir.</p></details>
-      <details><summary>Ödemeyi nasıl yapıyoruz?</summary><p>Firmanıza özel sipariş sayfasından kredi kartıyla (QNB 3D Secure altyapısı) ya da EFT/havale ile. Kurumsal müşterilerimizde cari hesap ve dönem sonu tek e-fatura da mümkün.</p></details>
-      <details><summary>Uçak, transfer ve vizeyi de ayarlıyor musunuz?</summary><p>Evet. Fuar ekibinizin uçuşu, havalimanı transferi, şehir içi araç ve vize evrak süreci aynı ekipten, tek dosyada yürür.</p></details>
-      <details><summary>Hangi fuarlar için hizmet veriyorsunuz?</summary><p>Avrupa, Orta Doğu ve ABD'deki tüm ticari fuarlar için. Sık talep alınanlar: Heimtextil, Ambiente, ISH (Frankfurt), BAU (München), ISM (Köln), Spielwarenmesse ve BIOFACH (Nürnberg), Première Vision (Paris), Lineapelle (Milano).</p></details>
+      <details><summary data-tr="Fuar oteli için nasıl teklif alırım?" data-en="How do I get a fair hotel quote?">Fuar oteli için nasıl teklif alırım?</summary><p data-tr="Fuarı, giriş–çıkış tarihlerini ve kişi sayısını WhatsApp, e-posta ya da sitedeki formdan yazmanız yeterli. Fuar alanına yakın 3–4 otelden fiyatımızı, aynı odanın online fiyatıyla yan yana aynı gün iletiyoruz." data-en="Send us the fair, your check-in and check-out dates and the number of guests by WhatsApp, email or the form on this site. The same day we send our rates for 3–4 hotels near the fairground, next to the online price of the same room.">Fuarı, giriş–çıkış tarihlerini ve kişi sayısını WhatsApp, e-posta ya da sitedeki formdan yazmanız yeterli. Fuar alanına yakın 3–4 otelden fiyatımızı, aynı odanın online fiyatıyla yan yana aynı gün iletiyoruz.</p></details>
+      <details><summary data-tr="Fiyatlarınız online sitelerden neden daha uygun?" data-en="Why are your rates lower than online sites?">Fiyatlarınız online sitelerden neden daha uygun?</summary><p data-tr="TÜRSAB A grubu acente olarak otellere kurumsal anlaşmalı fiyatlarla erişiyoruz. Teklifte aynı odanın online fiyatını da gösteriyoruz; farkı kendiniz görürsünüz." data-en="As a TÜRSAB Class A licensed agency we have access to negotiated corporate hotel rates. Our quote also shows the online price of the same room, so you see the difference yourself.">TÜRSAB A grubu acente olarak otellere kurumsal anlaşmalı fiyatlarla erişiyoruz. Teklifte aynı odanın online fiyatını da gösteriyoruz; farkı kendiniz görürsünüz.</p></details>
+      <details><summary data-tr="Konaklama faturası firmamıza kesilebilir mi?" data-en="Can the accommodation be invoiced to our company?">Konaklama faturası firmamıza kesilebilir mi?</summary><p data-tr="Evet. Tüm odalar firmanızın unvanıyla tek faturada toplanır; fuar katılım desteği başvurularında konaklama gideri belgesi olarak kullanılabilir." data-en="Yes. All rooms are put on one invoice in your company&#x27;s name.">Evet. Tüm odalar firmanızın unvanıyla tek faturada toplanır; fuar katılım desteği başvurularında konaklama gideri belgesi olarak kullanılabilir.</p></details>
+      <details><summary data-tr="Ödemeyi nasıl yapıyoruz?" data-en="How do we pay?">Ödemeyi nasıl yapıyoruz?</summary><p data-tr="Firmanıza özel sipariş sayfasından kredi kartıyla (QNB 3D Secure altyapısı) ya da EFT/havale ile. Kurumsal müşterilerimizde cari hesap ve dönem sonu tek e-fatura da mümkün." data-en="On an order page prepared for your company, by credit card (QNB 3D Secure) or by bank transfer. For corporate clients, an account with a single invoice at the end of the period is also possible.">Firmanıza özel sipariş sayfasından kredi kartıyla (QNB 3D Secure altyapısı) ya da EFT/havale ile. Kurumsal müşterilerimizde cari hesap ve dönem sonu tek e-fatura da mümkün.</p></details>
+      <details><summary data-tr="Uçak, transfer ve vizeyi de ayarlıyor musunuz?" data-en="Do you also arrange flights, transfers and visas?">Uçak, transfer ve vizeyi de ayarlıyor musunuz?</summary><p data-tr="Evet. Fuar ekibinizin uçuşu, havalimanı transferi, şehir içi araç ve vize evrak süreci aynı ekipten, tek dosyada yürür." data-en="Yes. Your fair team&#x27;s flights, airport transfers, local transport and visa paperwork are handled by the same team in one file.">Evet. Fuar ekibinizin uçuşu, havalimanı transferi, şehir içi araç ve vize evrak süreci aynı ekipten, tek dosyada yürür.</p></details>
+      <details><summary data-tr="Hangi fuarlar için hizmet veriyorsunuz?" data-en="Which fairs do you cover?">Hangi fuarlar için hizmet veriyorsunuz?</summary><p data-tr="Avrupa, Orta Doğu ve ABD&#x27;deki tüm ticari fuarlar için. Sık talep alınanlar: Heimtextil, Ambiente, ISH (Frankfurt), BAU (München), ISM (Köln), Spielwarenmesse ve BIOFACH (Nürnberg), Première Vision (Paris), Lineapelle (Milano)." data-en="All trade fairs in Europe, the Middle East and the USA. Most requested: Heimtextil, Ambiente, ISH (Frankfurt), BAU (Munich), ISM (Cologne), Spielwarenmesse and BIOFACH (Nuremberg), Première Vision (Paris), Lineapelle (Milan).">Avrupa, Orta Doğu ve ABD'deki tüm ticari fuarlar için. Sık talep alınanlar: Heimtextil, Ambiente, ISH (Frankfurt), BAU (München), ISM (Köln), Spielwarenmesse ve BIOFACH (Nürnberg), Première Vision (Paris), Lineapelle (Milano).</p></details>
     </div>
   </div>
 </section>
@@ -582,7 +586,7 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
 (function(){
   var WA_NUM = "908503024913";
   var TXT = { tr: "Merhaba, teklif almak istiyorum.", en: "Hello, I'd like a quote." };
-  var lang = "tr";
+  var lang = "tr", TITLE_TR = document.title;
 
   function waLink(msg){ return "https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(msg || TXT[lang]); }
 
@@ -597,15 +601,24 @@ footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;
     document.getElementById("ben").classList.toggle("on", l === "en");
     document.getElementById("wa1").href = waLink();
     document.getElementById("wa2").href = waLink();
+    // İngilizcede Türkçe fuar sayfaları yerine sayfadaki teklif formuna git
+    document.querySelectorAll('a[href^="/fuar-otelleri"],a[data-href-tr]').forEach(function(a){
+      if(!a.getAttribute("data-href-tr")) a.setAttribute("data-href-tr", a.getAttribute("href"));
+      a.setAttribute("href", l === "en" ? (a.closest("nav,#mnav,footer") ? "#fuarlar" : "#iletisim") : a.getAttribute("data-href-tr"));
+    });
+    document.title = l === "en" ? "GUSTOVA Turizm — Trade Fair Hotels and Corporate Travel at Agency Rates" : TITLE_TR;
     try{ localStorage.setItem("gst_lang", l); }catch(e){}
   }
+  // /en = doğrudan İngilizce açılan adres (fuar mailleri buraya gelir)
+  function enYolu(){ return /^\/en\/?$/.test(location.pathname); }
+  function dilSec(l){ setLang(l); history.replaceState(null, "", (l === "en" ? "/en" : "/") + location.hash); }
 
-  document.getElementById("btr").onclick = function(){ setLang("tr"); };
-  document.getElementById("ben").onclick = function(){ setLang("en"); };
+  document.getElementById("btr").onclick = function(){ dilSec("tr"); };
+  document.getElementById("ben").onclick = function(){ dilSec("en"); };
 
   var saved = null;
   try{ saved = localStorage.getItem("gst_lang"); }catch(e){}
-  setLang(saved === "en" ? "en" : "tr");
+  setLang(enYolu() || saved === "en" ? "en" : "tr");
 
   (function(){
     var bar = document.getElementById("jtbar"), u = new URL(location.href), k = "gst_jt";

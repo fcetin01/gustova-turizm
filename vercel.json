@@ -14,6 +14,10 @@
   ],
   "rewrites": [
     {
+      "source": "/en",
+      "destination": "/"
+    },
+    {
       "source": "/umre-odeme/:t",
       "destination": "/api/umre-odeme?t=:t"
     }
